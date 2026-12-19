@@ -1,0 +1,39 @@
+Leitfaden für Isfatessien.ne – Website (DE / FR)
+=================================================
+
+Öffnen
+------
+Doppelklick auf index.html – die Seite läuft ohne Server und ohne Internet
+(Schriften und Bilder sind lokal enthalten).
+
+Zum Veröffentlichen den ganzen Ordner hochladen (z. B. GitHub Pages,
+Netlify, Uni-Webspace). Die gerissenen Papierkanten der Bänder werden
+erst auf einem Webserver angezeigt (Browser blockieren SVG-Masken bei
+lokal geöffneten Dateien).
+
+Sprache
+-------
+- Standard: Deutsch. Der Schalter oben rechts wechselt zu Französisch.
+- Die Wahl wird im Browser gespeichert.
+- Direktlink auf Französisch: index.html?lang=fr
+
+Struktur
+--------
+index.html      Alle Inhalte (jeder Text existiert als <span class="de"> und <span class="fr">)
+css/style.css   Farben und Design (Variablen oben in :root – z. B. --yellow, --orange, --blue)
+js/main.js      Sprachschalter, Menü, Checklisten, FAQ-Tabs, Bild-Zoom
+images/         Aus dem Canva-Guide extrahierte Bilder, Logos, QR-Codes
+fonts/          League Spartan, Lora, Bebas Neue, Short Stack (Open-Font-Lizenz)
+
+Text ändern
+-----------
+In index.html nach dem Text suchen und die DE- und die FR-Version anpassen.
+
+------------------------------------------------------------------------
+
+Guide de l’Isfatessien.ne – site web (DE / FR)
+
+Ouvrir : double-clic sur index.html (fonctionne hors ligne).
+Langue : allemand par défaut, l’interrupteur en haut à droite passe en
+français (le choix est mémorisé). Lien direct en français : index.html?lang=fr
+Pour publier : mettre en ligne tout le dossier.
