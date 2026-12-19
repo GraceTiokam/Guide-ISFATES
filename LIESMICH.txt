@@ -21,9 +21,17 @@ Struktur
 --------
 index.html      Alle Inhalte (jeder Text existiert als <span class="de"> und <span class="fr">)
 css/style.css   Farben und Design (Variablen oben in :root – z. B. --yellow, --orange, --blue)
-js/main.js      Sprachschalter, Menü, Checklisten, FAQ-Tabs, Bild-Zoom
+js/main.js      Sprachschalter, Menü, Suche (Taste / oder Strg+K), Checklisten,
+                FAQ-Tabs, Bildergalerie (Zoom), Abschnitts-Links kopieren
 images/         Aus dem Canva-Guide extrahierte Bilder, Logos, QR-Codes
 fonts/          League Spartan, Lora, Bebas Neue, Short Stack (Open-Font-Lizenz)
+
+Piktogramme
+-----------
+Alle Symbole sind SVG-Piktogramme (keine Emojis). Sie stehen als <symbol>
+ganz oben in index.html und werden so eingefügt:
+  <svg class="i" aria-hidden="true"><use href="#i-home"/></svg>
+Flaggen: <svg class="flag-i" aria-hidden="true"><use href="#f-fr"/></svg>
 
 Text ändern
 -----------
