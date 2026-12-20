@@ -161,11 +161,12 @@ STYLE_FIXES = [
     (re.compile(r"(?<![-\w])color\s*:\s*(#d9a800|#E07A00)", re.I), "color:var(--orange-t)"),
     (re.compile(r"(?<![-\w])color\s*:\s*#0a8cc4", re.I), "color:var(--blue-t)"),
     (re.compile(r"(?<![-\w])color\s*:\s*#E1000F", re.I), "color:#B0000B"),
-    (re.compile(r"(?<![-\w])color\s*:\s*#1e9e44", re.I), "color:var(--green)"),
+    (re.compile(r"(?<![-\w])color\s*:\s*(#1e9e44|var\(--green\))", re.I), "color:#22603F"),
     (re.compile(r"^color\s*:\s*#fff$", re.I), "color:var(--ink)"),
     (re.compile(r"^color\s*:\s*var\(--yellow\)", re.I), "color:var(--ink);background:var(--yellow);padding:0 .2em;border-radius:3px"),
     (re.compile(r"(?<![-\w])(max-width|width)\s*:\s*(\d+)px", re.I), r"\1:min(100%,\2px)"),
     (re.compile(r"flex\s*:\s*1 1 (\d+)px", re.I), r"flex:1 1 min(100%,\1px)"),
+    (re.compile(r"(?<![-\w])flex\s*:\s*1(?=\s*;|\s*$)", re.I), "flex:1 1 min(100%,220px)"),
 ]
 
 def fix_style(st):
@@ -343,7 +344,7 @@ def nav_html(lang, frm, cur_key, drawer=False):
 def sprite_for(htmltext):
     ids = sorted(set(re.findall(r'href="#((?:i|f)-[a-z0-9-]+)"', htmltext)))
     ids += [i for i in ("i-search", "i-x", "i-right", "i-check", "i-link", "i-refresh", "i-party",
-                        "i-chevl", "i-chevr", "i-up", "i-down", "i-menu") if i not in ids]
+                        "i-chevl", "i-chevr", "i-chevc", "i-arrow", "i-up", "i-down", "i-menu") if i not in ids]
     syms = "".join(SPRITE[i] for i in ids if i in SPRITE)
     return '<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">%s</svg>' % syms
 
@@ -458,7 +459,7 @@ def rubric_cards(lang, frm, rk, exclude=None, cls="cards"):
             continue
         step = '<span class="step-no">%s</span>' % esc(q["step"]) if q.get("step") else ""
         out.append('<li><a class="nav-card" href="%s">%s<span class="nc-t">%s</span><span class="nc-d">%s</span>%s</a></li>' % (
-            page_url(q["key"], lang, frm), step, esc(q["nav"][lang]), esc(q["desc"][lang]), icon("right", "i nc-go")))
+            page_url(q["key"], lang, frm), step, esc(q["nav"][lang]), esc(q["desc"][lang]), icon("chevc", "i nc-go")))
     return '<ul class="%s">%s</ul>' % (cls, "".join(out))
 
 SEARCH = {"fr": [], "de": []}
@@ -556,9 +557,9 @@ def render_page(p, lang):
         cp = BY_KEY["changer-pays"]
         extra += ('<aside class="cross"><a href="%s">%s<span><b>%s</b>%s</span>%s</a>'
                   '<a href="%s">%s<span><b>%s</b>%s</span>%s</a></aside>') % (
-            page_url("changer-pays", lang, frm), icon("transfer"), esc(cp["nav"][lang]), esc(cp["desc"][lang]), icon("right"),
+            page_url("changer-pays", lang, frm), icon("transfer"), esc(cp["nav"][lang]), esc(cp["desc"][lang]), icon("chevc", "i go"),
             page_url("contacts", lang, frm), icon("users"), esc(BY_KEY["contacts"]["title"][lang]),
-            esc(BY_KEY["contacts"]["desc"][lang]), icon("right"))
+            esc(BY_KEY["contacts"]["desc"][lang]), icon("chevc", "i go"))
     main = header + ('<div class="wrap layout%s"><div class="content">%s%s%s%s</div>%s</div>' % (
         " has-side" if side else "", mtoc, "".join(parts), extra, pager(lang, frm, p),
         '<aside class="side" aria-label="%s">%s</aside>' % (t["on_page"], side) if side else ""))
@@ -606,7 +607,7 @@ def render_home(lang):
     jr = []
     for i, (k, ic, ttl, d) in enumerate(JOURNEYS):
         jr.append('<li><a class="journey" href="%s"><span class="j-n">%d</span>%s<span class="j-t">%s</span><span class="j-d">%s</span>%s</a></li>' % (
-            page_url(k, lang, frm), i + 1, icon(ic, "i j-i"), esc(ttl[lang]), esc(d[lang]), icon("right", "i j-go")))
+            page_url(k, lang, frm), i + 1, icon(ic, "i j-i"), esc(ttl[lang]), esc(d[lang]), icon("arrow", "i j-go")))
     journeys = ('<section class="home-sec where" aria-labelledby="where-t"><div class="wrap"><h2 id="where-t">%s</h2>'
                 '<p class="sub">%s</p><ol class="journeys">%s</ol></div></section>') % (t["where"], t["where_sub"], "".join(jr))
     rb = []
@@ -625,8 +626,8 @@ def render_home(lang):
     tl = []
     for k, ic in (("calendrier", "cal"), ("contacts", "users"), ("faq", "help"), ("glossaire", "book")):
         q = BY_KEY[k]
-        tl.append('<li><a class="tool" href="%s">%s<span><b>%s</b>%s</span></a></li>' % (
-            page_url(k, lang, frm), icon(ic), esc(q["nav"][lang]), esc(q["desc"][lang])))
+        tl.append('<li><a class="tool" href="%s">%s<span><b>%s</b>%s</span>%s</a></li>' % (
+            page_url(k, lang, frm), icon(ic), esc(q["nav"][lang]), esc(q["desc"][lang]), icon("arrow", "i go")))
     tools = ('<section class="home-sec tools-sec" aria-labelledby="tools-t"><div class="wrap"><h2 id="tools-t">%s</h2>'
              '<ul class="tools">%s</ul></div></section>') % (t["tools"], "".join(tl))
     legend = TOOLS.legend(lang, icon)
