@@ -161,7 +161,7 @@ STYLE_FIXES = [
     (re.compile(r"(?<![-\w])color\s*:\s*(#d9a800|#E07A00)", re.I), "color:var(--orange-t)"),
     (re.compile(r"(?<![-\w])color\s*:\s*#0a8cc4", re.I), "color:var(--blue-t)"),
     (re.compile(r"(?<![-\w])color\s*:\s*#E1000F", re.I), "color:#B0000B"),
-    (re.compile(r"(?<![-\w])color\s*:\s*#1e9e44", re.I), "color:var(--green)"),
+    (re.compile(r"(?<![-\w])color\s*:\s*(#1e9e44|var\(--green\))", re.I), "color:#22603F"),
     (re.compile(r"^color\s*:\s*#fff$", re.I), "color:var(--ink)"),
     (re.compile(r"^color\s*:\s*var\(--yellow\)", re.I), "color:var(--ink);background:var(--yellow);padding:0 .2em;border-radius:3px"),
     (re.compile(r"(?<![-\w])(max-width|width)\s*:\s*(\d+)px", re.I), r"\1:min(100%,\2px)"),
