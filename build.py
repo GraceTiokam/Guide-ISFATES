@@ -97,6 +97,10 @@ if missing:
 IMG_SIZE = {}
 def img_size(src):
     if src not in IMG_SIZE:
+        if src.endswith(".svg"):
+            m = re.search(r'viewBox="0 0 (\d+) (\d+)"', open(os.path.join(ROOT, src), encoding="utf-8").read(2000))
+            IMG_SIZE[src] = (int(m.group(1)), int(m.group(2))) if m else None
+            return IMG_SIZE[src]
         try:
             with Image.open(os.path.join(ROOT, src)) as im:
                 IMG_SIZE[src] = im.size
@@ -276,15 +280,17 @@ def parse_section(sid, lang, frm, page_key):
         "lead": lead.decode_contents().strip() if lead else "",
         "photo": sec.get("data-photo"),
         "pos": sec.get("data-photo-pos") or "center",
+        "credit": sec.get("data-photo-credit"),
         "soup": soup, "body": body,
     }
 
-def photo_html(src, pos, root, cls, eager=False):
+def photo_html(src, pos, root, cls, eager=False, credit=None):
     size = img_size(src) or (921, 300)
     small = size[0] < 700
-    return ('<figure class="%s%s"><img src="%s%s" alt="" width="%d" height="%d" style="object-position:%s" %s></figure>'
+    cap = '<figcaption class="credit">%s</figcaption>' % esc(credit) if credit else ""
+    return ('<figure class="%s%s"><img src="%s%s" alt="" width="%d" height="%d" style="object-position:%s" %s>%s</figure>'
             % (cls, " no-sm" if small else "", root, src, size[0], size[1], esc(pos),
-               'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'))
+               'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"', cap))
 
 # --------------------------------------------------------------------------
 # Gabarit
@@ -494,7 +500,7 @@ def render_page(p, lang):
             head = '<header class="sec-h">%s<h2 id="%s-t">%s</h2></header>' % (k, s["id"], s["title"])
         photo = ""
         if i > 0 and s["photo"]:
-            photo = photo_html(s["photo"], s["pos"], root, "sec-photo")
+            photo = photo_html(s["photo"], s["pos"], root, "sec-photo", credit=s["credit"])
         lead = '<p class="lead">%s</p>' % s["lead"] if s["lead"] and (i > 0 or not multi and False) else ""
         if i == 0 and s["lead"]:
             lead = ""  # repris dans l'en-tête de page
@@ -511,7 +517,7 @@ def render_page(p, lang):
     lead_txt = (first["lead"] if first and first["lead"] else "") or p.get("intro", {}).get(lang, "")
     hero = ""
     if first and first["photo"]:
-        hero = photo_html(first["photo"], first["pos"], root, "page-photo", eager=True)
+        hero = photo_html(first["photo"], first["pos"], root, "page-photo", eager=True, credit=first["credit"])
     if not hero and parts:
         # sans photo d'en-tête, la première image du contenu est souvent le LCP
         parts[0] = re.sub(r'(<img(?![^>]*class="[^"]*(?:decor|qr-img))[^>]*?)loading="lazy"',
