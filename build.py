@@ -158,6 +158,12 @@ STYLE_FIXES = [
     (re.compile(r"(?<![-\w])color\s*:\s*var\(--orange\)", re.I), "color:var(--orange-t)"),
     (re.compile(r"(?<![-\w])color\s*:\s*var\(--blue\)", re.I), "color:var(--blue-t)"),
     (re.compile(r"font-family\s*:\s*var\(--hand\)\s*;?", re.I), ""),
+    (re.compile(r"(?<![-\w])color\s*:\s*(#d9a800|#E07A00)", re.I), "color:var(--orange-t)"),
+    (re.compile(r"(?<![-\w])color\s*:\s*#0a8cc4", re.I), "color:var(--blue-t)"),
+    (re.compile(r"(?<![-\w])color\s*:\s*#E1000F", re.I), "color:#B0000B"),
+    (re.compile(r"(?<![-\w])color\s*:\s*#1e9e44", re.I), "color:var(--green)"),
+    (re.compile(r"^color\s*:\s*#fff$", re.I), "color:var(--ink)"),
+    (re.compile(r"^color\s*:\s*var\(--yellow\)", re.I), "color:var(--ink);background:var(--yellow);padding:0 .2em;border-radius:3px"),
     (re.compile(r"(?<![-\w])(max-width|width)\s*:\s*(\d+)px", re.I), r"\1:min(100%,\2px)"),
     (re.compile(r"flex\s*:\s*1 1 (\d+)px", re.I), r"flex:1 1 min(100%,\1px)"),
 ]
@@ -232,6 +238,8 @@ def rewrite(soup, lang, frm, page_key):
             w = soup.new_tag("div", attrs={"class": "tbl-wrap", "tabindex": "0", "role": "region",
                                            "aria-label": "Tableau" if lang == "fr" else "Tabelle"})
             t.wrap(w)
+    for w in soup.select(".tbl-wrap"):
+        w["tabindex"] = "0"
 
 def heading_ids(soup, taken):
     out = []
@@ -377,7 +385,7 @@ def layout(lang, frm, key, title, desc, main_html, alt_key=None):
         '<div class="tb-act">'
         '<button type="button" class="tb-btn search-btn" data-search aria-label="%(search)s">%(isearch)s<span class="lbl">%(search)s</span><kbd>/</kbd></button>'
         '<a class="tb-btn lang-btn" href="%(alt)s" hreflang="%(other)s" lang="%(other)s" aria-label="%(switch_lbl)s" data-lang-link="%(other)s">%(OTHER)s</a>'
-        '<button type="button" class="tb-btn menu-btn" aria-expanded="false" aria-controls="drawer">%(imenu)s<span class="lbl">%(menu)s</span></button>'
+        '<button type="button" class="tb-btn menu-btn" aria-expanded="false" aria-controls="drawer" aria-label="%(menu)s">%(imenu)s<span class="lbl">%(menu)s</span></button>'
         '</div></div></header>'
         '<div class="drawer" id="drawer" hidden><div class="drawer-in">'
         '<div class="drawer-head"><span>%(menu)s</span><button type="button" class="tb-btn drawer-close" aria-label="%(close)s">%(ix)s</button></div>'
@@ -399,6 +407,7 @@ def layout(lang, frm, key, title, desc, main_html, alt_key=None):
         '<link rel="alternate" hreflang="%(other)s" href="%(alt)s">\n'
         '<link rel="icon" href="%(root)simages/logo_coqs.png">\n'
         '<link rel="preload" href="%(root)sfonts/league-spartan-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+        '<link rel="preload" href="%(root)sfonts/league-spartan-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
         '<link rel="preload" href="%(root)sfonts/lora-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
         '<link rel="stylesheet" href="%(root)sassets/css/site.css?v=%(v)s">\n'
         '<script>document.documentElement.classList.replace("no-js","js")</script>\n'
@@ -502,6 +511,10 @@ def render_page(p, lang):
     hero = ""
     if first and first["photo"]:
         hero = photo_html(first["photo"], first["pos"], root, "page-photo", eager=True)
+    if not hero and parts:
+        # sans photo d'en-tête, la première image du contenu est souvent le LCP
+        parts[0] = re.sub(r'(<img(?![^>]*class="[^"]*(?:decor|qr-img))[^>]*?)loading="lazy"',
+                          r'\1fetchpriority="high"', parts[0], count=1)
     kicker = ""
     if p.get("step"):
         kicker = '<p class="page-k">%s %s</p>' % (icon(RUB[p["rubric"]][3]), esc(RUB[p["rubric"]][1][lang]))

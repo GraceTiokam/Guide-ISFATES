@@ -5,7 +5,7 @@ import pathlib, re
 from bs4 import BeautifulSoup
 
 root = pathlib.Path(__file__).resolve().parent.parent
-html = (root / 'legacy-index.html').read_text(encoding='utf8')
+html = (root / 'src/_legacy/index.html').read_text(encoding='utf8')
 soup = BeautifulSoup(html, 'html.parser')
 out = root / 'src' / 'sections'
 out.mkdir(parents=True, exist_ok=True)
