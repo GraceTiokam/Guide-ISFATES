@@ -379,7 +379,7 @@ def layout(lang, frm, key, title, desc, main_html, alt_key=None):
     chrome = (
         '<a class="skip" href="#main">%(skip)s</a>'
         '<header class="topbar"><div class="tb-in">'
-        '<a class="brand" href="%(home)s"><img src="%(root)simages/logo_coqs.png" alt="" width="40" height="31">'
+        '<a class="brand" href="%(home)s" aria-label="%(short)s – %(homet)s"><img src="%(root)simages/logo_coqs.png" alt="" width="40" height="31">'
         '<span class="brand-t">%(short)s<small>%(tag)s</small></span></a>'
         '<nav class="mainnav" aria-label="%(mainnav)s">%(nav)s</nav>'
         '<div class="tb-act">'
