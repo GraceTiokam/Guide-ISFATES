@@ -1,47 +1,69 @@
-Leitfaden für Isfatessien.ne – Website (DE / FR)
-=================================================
+Guide de l’Isfatessien·ne – site web (FR / DE)
+==============================================
 
-Öffnen
-------
-Doppelklick auf index.html – die Seite läuft ohne Server und ohne Internet
-(Schriften und Bilder sind lokal enthalten).
+Le site est un ensemble de pages statiques, une par sujet, en français
+(dossier fr/) et en allemand (dossier de/). Il est publié par GitHub Pages
+depuis la racine de la branche main.
 
-Zum Veröffentlichen den ganzen Ordner hochladen (z. B. GitHub Pages,
-Netlify, Uni-Webspace). Die gerissenen Papierkanten der Bänder werden
-erst auf einem Webserver angezeigt (Browser blockieren SVG-Masken bei
-lokal geöffneten Dateien).
+Voir le site en local
+---------------------
+Les liens pointent vers des dossiers (ex. fr/metz/) : il faut un petit
+serveur, un double-clic sur un fichier ne suffit pas.
 
-Sprache
--------
-- Standard: Deutsch. Der Schalter oben rechts wechselt zu Französisch.
-- Die Wahl wird im Browser gespeichert.
-- Direktlink auf Französisch: index.html?lang=fr
+  python3 -m http.server 8000
+  puis ouvrir http://localhost:8000/
 
-Struktur
---------
-index.html      Alle Inhalte (jeder Text existiert als <span class="de"> und <span class="fr">)
-css/style.css   Farben und Design (Variablen oben in :root – z. B. --yellow, --orange, --blue)
-js/main.js      Sprachschalter, Menü, Suche (Taste / oder Strg+K), Checklisten,
-                FAQ-Tabs, Bildergalerie (Zoom), Abschnitts-Links kopieren
-images/         Aus dem Canva-Guide extrahierte Bilder, Logos, QR-Codes
-fonts/          League Spartan, Lora, Bebas Neue, Short Stack (Open-Font-Lizenz)
+Modifier un texte
+-----------------
+Ne jamais modifier fr/ ni de/ à la main : ces dossiers sont régénérés.
 
-Piktogramme
------------
-Alle Symbole sind SVG-Piktogramme (keine Emojis). Sie stehen als <symbol>
-ganz oben in index.html und werden so eingefügt:
-  <svg class="i" aria-hidden="true"><use href="#i-home"/></svg>
-Flaggen: <svg class="flag-i" aria-hidden="true"><use href="#f-fr"/></svg>
+1. Ouvrir le fragment concerné dans src/sections/ (un fichier par sujet,
+   ex. src/sections/visum-frankreich.html). Chaque texte y existe deux fois :
+   <span class="de" lang="de">…</span><span class="fr" lang="fr">…</span>
+   Modifier les deux versions.
+2. Lancer le build :
+     python3 build.py
+   (Python 3.9+, avec les paquets beautifulsoup4 et Pillow :
+    pip install beautifulsoup4 Pillow)
+3. Vérifier en local, puis committer src/ ET les dossiers générés
+   (fr/, de/, assets/search-*.json, index.html).
 
-Text ändern
------------
-In index.html nach dem Text suchen und die DE- und die FR-Version anpassen.
+Mettre à jour la date « Dernière vérification » : src/site.py, LAST_CHECK.
+Calendrier et glossaire : src/tools.py (chaque entrée indique sa page source ;
+si une date ou un montant change, le corriger aussi dans la section).
+
+Structure
+---------
+src/sections/   Contenus bilingues, un fragment par sujet
+src/site.py     Rubriques, pages, adresses FR/DE, titres de navigation
+src/tools.py    Glossaire, calendrier, légende des encadrés
+src/icons.svg   Pictogrammes (<symbol id="i-…">) et drapeaux (f-fr, f-de…)
+build.py        Génère fr/, de/, l’index de recherche et index.html
+assets/css/site.css   Design system (couleurs, typo, composants), mobile d’abord
+assets/js/site.js     Menu, recherche (touche / ou Ctrl+K), listes à cocher,
+                      onglets FAQ, visionneuse d’images, liens de section
+images/, fonts/       Images du guide Canva, polices League Spartan et Lora
+conception/     Dossier de conception (audit, arborescence, design system)
+src/_legacy/    Ancienne page unique (archive, sert à tools/migrate.py)
+
+Ajouter une page : créer src/sections/<id>.html puis l’ajouter à PAGES dans
+src/site.py (clé, rubrique, slugs fr/de, titres). Le build refuse les
+fragments qui ne sont rattachés à aucune page.
+
+Pictogrammes : <svg class="i" aria-hidden="true"><use href="#i-home"/></svg>
+Le build n’insère dans chaque page que les symboles qu’elle utilise.
+
+Encadrés : callout warn (attention / obligation), callout info (à savoir),
+callout ok (conseil), <div class="verify"> ou <span class="vtag"> (à vérifier).
+
+Anciens liens : index.html redirige les anciennes adresses (…/#visum-frankreich,
+?lang=fr) vers la nouvelle page, dans la langue choisie ou celle du navigateur.
 
 ------------------------------------------------------------------------
 
-Guide de l’Isfatessien.ne – site web (DE / FR)
+Leitfaden für Isfatessien·ne – Website (DE / FR)
 
-Ouvrir : double-clic sur index.html (fonctionne hors ligne).
-Langue : allemand par défaut, l’interrupteur en haut à droite passe en
-français (le choix est mémorisé). Lien direct en français : index.html?lang=fr
-Pour publier : mettre en ligne tout le dossier.
+Statische Seiten pro Thema, auf Deutsch (de/) und Französisch (fr/).
+Texte nie direkt in de/ oder fr/ ändern: Fragment in src/sections/ bearbeiten
+(DE- und FR-Version), dann „python3 build.py“ ausführen und alles committen.
+Lokal ansehen: „python3 -m http.server 8000“, dann http://localhost:8000/.
