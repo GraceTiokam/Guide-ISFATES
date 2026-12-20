@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refonte guide ISFATES</title>
+<meta name="claude:search" content="Dossier de conception pour transformer un guide Canva de 64 pages pour étudiants hors UE en site web responsive. Contient l'audit du contenu, l'arborescence, la correspondance des pages, les parcours utilisateurs, la direction artistique, le design system, des wireframes desktop et mobile et la liste des informations à vérifier. Mise en page éditoriale jaune et noire, style rapport UX.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700;800&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--y:#FFD320;--y2:light-dark(#FFF4C2,#3a3210);--ink:light-dark(#131313,#f3f1ea);--bg:light-dark(#ffffff,#151514);--soft:light-dark(#F6F5F0,#1f1f1d);--line:light-dark(#e3e1d8,#34332f);--mut:light-dark(#5e5e5e,#b3b0a6);
+--or:#F18A17;--ort:light-dark(#A85A00,#ffb15c);--bl:#0BAEEF;--blt:light-dark(#0B5C8A,#7fd3f7);--fr:light-dark(#1B3F8D,#9db6f0);--red:light-dark(#C31B25,#ff8a8f);--grn:light-dark(#2E7D5B,#7fd1ab);
+--h:"League Spartan",system-ui,sans-serif;--b:"Lora",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--h);line-height:1.08;margin:0 0 .5em;text-wrap:balance}
+h2{font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:800}
+h4{font-size:1.05rem;font-weight:700}
+p,li{text-wrap:pretty}
+a{color:var(--fr)}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.read{max-width:72ch}
+html{scroll-padding-top:64px}
+.scroll{overflow-x:auto}
+small,.mut{color:var(--mut)}
+code{font-size:.9em;overflow-wrap:anywhere}
+
+/* Cover */
+.cover{background:var(--y);color:#131313;padding-bottom:0}
+.cover .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.cover h1{font-size:clamp(2.2rem,5.4vw,3.9rem);font-weight:800}
+.cover p{font-size:1.1rem;max-width:56ch}
+.status{display:inline-flex;gap:8px;align-items:center;background:#131313;color:var(--y);font-family:var(--h);font-weight:700;border-radius:999px;padding:.35em .9em .25em;font-size:.9rem;margin-bottom:18px}
+.verdict{background:#fff;color:#131313;border:3px solid #131313;border-radius:20px 20px 0 0;border-bottom:0;padding:24px 24px 8px}
+.verdict h2{font-size:1.35rem}
+.verdict ol{padding-left:1.2em;margin:0 0 1em}
+.verdict li{margin:.4em 0}
+@media(max-width:860px){.cover .in{grid-template-columns:1fr}}
+
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1340px;margin:0 auto}
+nav.toc a{flex:none;font-family:var(--h);font-weight:700;font-size:.92rem;color:var(--ink);text-decoration:none;padding:.55em .8em;border-radius:999px;min-height:40px;display:flex;align-items:center}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--y2)}
+:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+
+.sec-k{font-family:var(--h);font-weight:700;color:var(--ort);margin-bottom:.3em;font-size:1rem}
+.alt{background:var(--soft)}
+
+/* key figures */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:24px 0}
+.fig{border-top:4px solid var(--ink);padding-top:10px}
+.fig b{display:block;font-family:var(--h);font-size:2.4rem;line-height:1;font-weight:800}
+.fig span{font-size:.95rem;color:var(--mut)}
+
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:860px){.cols,.cols3{grid-template-columns:1fr}}
+.find{border-left:4px solid var(--or);padding:2px 0 2px 16px;margin:0 0 18px}
+.find h4{margin-bottom:.25em}
+.find p{margin:0}
+
+/* sitemap */
+.tree{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:22px}
+.node{background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:16px 18px}
+.node h3{font-size:1.1rem;display:flex;gap:10px;align-items:baseline}
+.node h3 i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--y);color:#131313;font-size:.95rem}
+.node ul{margin:0;padding-left:1.1em;font-size:.95rem}
+.node li{margin:.2em 0}
+.node .who{font-family:var(--h);font-size:.85rem;color:var(--mut);margin:-.2em 0 .5em}
+.node.tx{border-style:dashed}
+.node.tx h3 i{background:var(--ink);color:var(--bg)}
+.cty-fr{box-shadow:inset 6px 0 0 var(--fr)}.cty-de{box-shadow:inset 6px 0 0 #131313}.cty-lu{box-shadow:inset 6px 0 0 var(--bl)}
+
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-family:var(--h);font-weight:700;background:var(--soft)}
+td b{font-family:var(--h)}
+.tag{display:inline-block;font-family:var(--h);font-weight:700;font-size:.8rem;border-radius:6px;padding:.15em .5em .05em;white-space:nowrap}
+.t-fus{background:var(--y2)}.t-dup{background:light-dark(#FBE3E4,#4a1d20)}.t-new{background:light-dark(#DDF3FD,#123a4c)}
+
+/* journeys */
+.jr{border:2px solid var(--line);border-radius:18px;padding:20px;background:var(--bg)}
+.jr .q{font-family:var(--h);font-weight:700;font-size:1.05rem;margin:.2em 0 .8em}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:.6em 0 0;padding:0;list-style:none}
+.flow li{margin:0;font-family:var(--h);font-size:.85rem;font-weight:700;background:var(--soft);border-radius:8px;padding:.4em .6em .3em}
+.flow li+li::before{content:"→";margin-right:6px;color:var(--ort)}
+
+/* design system */
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.chip{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.chip .c{height:74px;display:flex;align-items:flex-end;padding:8px 10px;font-family:var(--h);font-weight:800;font-size:1.05rem}
+.chip .m{padding:8px 10px;font-size:.85rem;background:var(--bg)}
+.chip .m b{font-family:var(--h)}
+.scale p{margin:.2em 0;font-family:var(--h);line-height:1.15}
+.scale span{font-family:var(--b);font-size:.8rem;color:var(--mut);margin-left:8px;font-weight:400}
+
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.cmp{grid-template-columns:1fr}}
+.demo{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg)}
+.demo>.lbl{font-family:var(--h);font-weight:700;font-size:.8rem;color:var(--mut);margin-bottom:10px;display:block}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;font-family:var(--h);font-weight:700;font-size:1rem;border:2px solid #131313;text-decoration:none;cursor:pointer}
+.btn.p{background:#131313;color:var(--y)}.btn.s{background:var(--y);color:#131313}.btn.g{background:transparent;color:var(--ink);border-color:var(--ink)}
+.al{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:14px 16px;border-radius:12px;margin:0 0 10px;border:1px solid}
+.al svg{width:22px;height:22px;grid-row:span 2;margin-top:2px}
+.al b{font-family:var(--h)}
+.al p{margin:0;font-size:.95rem}
+.al.ob{border-color:var(--red);background:light-dark(#FDF1F1,#2a1416)}.al.ob svg{color:var(--red)}
+.al.dl{border-color:var(--or);background:light-dark(#FFF6EA,#2b2010)}.al.dl svg{color:var(--ort)}
+.al.tp{border-color:var(--grn);background:light-dark(#EEF7F2,#13261d)}.al.tp svg{color:var(--grn)}
+.al.vf{border-style:dashed;border-color:var(--mut);background:var(--soft)}.al.vf svg{color:var(--mut)}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;margin:0 0 14px}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--y);color:#131313;display:grid;place-items:center;font-family:var(--h);font-weight:800;grid-row:span 2}
+.step.done .n{background:var(--grn);color:#fff}
+.step b{font-family:var(--h);padding-top:10px}
+.step p{margin:0;font-size:.95rem;color:var(--mut)}
+details.acc{border:1.5px solid var(--line);border-radius:12px;margin:0 0 8px;background:var(--bg)}
+details.acc summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;cursor:pointer;font-family:var(--h);font-weight:700;list-style:none}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";font-size:1.4rem;line-height:1;flex:none}
+details.acc[open] summary::after{content:"–"}
+details.acc div{padding:0 16px 14px;font-size:.95rem}
+.yr{display:flex;gap:8px;flex-wrap:wrap}
+.yr span{font-family:var(--h);font-weight:800;min-width:48px;height:48px;border-radius:12px;display:grid;place-items:center;padding:0 10px;font-size:1.1rem}
+.yr .fr{background:var(--fr);color:#fff}.yr .de{background:#131313;color:var(--y)}.yr .lu{background:var(--bl);color:#06233a}
+.kf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.kf div{background:var(--bg);padding:12px 14px}
+.kf small{display:block;font-family:var(--h);font-weight:700}
+.kf b{font-family:var(--h);font-size:1.2rem}
+@media(max-width:480px){.kf{grid-template-columns:1fr}}
+.ct{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-size:.95rem}
+.ct b{font-family:var(--h)}
+.src{font-size:.88rem;border-top:1px solid var(--line);padding-top:10px;margin-top:10px;color:var(--mut)}
+
+/* wireframes */
+.wf-row{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:22px}
+@media(max-width:960px){.wf-row{grid-template-columns:1fr}}
+.dev{border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--bg)}
+.dev .bar{height:22px;background:var(--soft);border-bottom:1px solid var(--line);display:flex;gap:5px;align-items:center;padding:0 10px}
+.dev .bar i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.phone{max-width:300px;margin:0 auto;border-radius:30px;border-width:6px}
+.cap{font-family:var(--h);font-weight:700;font-size:.9rem;margin:0 0 8px}
+.w{font-family:var(--h);font-size:11px;line-height:1.3;color:var(--ink)}
+.w .hd{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--y);color:#131313;font-weight:800}
+.w .hd .lg{width:30px;height:20px;border-radius:4px;background:#131313}
+.w .hd .nv{display:flex;gap:10px;margin-left:auto;font-weight:700}
+.w .hd .sr{border:1.5px solid #131313;border-radius:999px;padding:2px 10px;background:#fff7}
+.w .bx{background:var(--soft);border:1px dashed var(--mut);border-radius:6px;display:grid;place-items:center;color:var(--mut);text-align:center;padding:6px}
+.w .t1{font-size:20px;font-weight:800;line-height:1.05;margin:0 0 6px}
+.w .t2{font-size:13px;font-weight:800;margin:0 0 6px}
+.w .ln{height:6px;border-radius:3px;background:var(--line);margin:4px 0}
+.w .ln.s{width:60%}.w .ln.m{width:80%}
+.w .pad{padding:12px}
+.w .g{display:grid;gap:8px}
+.w .card{border:1.5px solid var(--ink);border-radius:8px;padding:8px;background:var(--bg)}
+.w .card b{display:block;font-weight:800}
+.w .yl{background:var(--y);color:#131313}
+.w .pill{display:inline-block;border-radius:999px;padding:2px 8px;background:var(--soft);border:1px solid var(--line);margin:2px}
+.w .an{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--red);color:#fff;font-size:9px;font-weight:800;margin-right:4px;vertical-align:middle}
+.notes{font-size:.95rem}
+.notes li{margin:.45em 0}
+.notes b{font-family:var(--h)}
+
+.rk td:first-child{white-space:nowrap}
+.sev{font-family:var(--h);font-weight:800;font-size:.8rem;border-radius:6px;padding:.15em .5em .05em;white-space:nowrap}
+.s1{background:var(--red);color:#fff}.s2{background:var(--or);color:#131313}.s3{background:var(--line);color:var(--ink)}
+
+.next{background:#131313;color:#fff}
+.next h2{color:var(--y)}
+.next ol{padding-left:1.2em}
+.next li{margin:.55em 0}
+.next b{font-family:var(--h);color:var(--y)}
+.mt{margin-top:2em}.mb0{margin-bottom:0}.small{font-size:.9rem}
+footer{padding:24px max(5vw,16px);font-size:.85rem;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-family:var(--h);font-weight:700}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-al" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></symbol>
+<symbol id="i-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/><path d="m9 11 3 3L22 4"/></symbol>
+</svg>
+
+<header class="band cover">
+<div class="in">
+<div>
+<span class="status">Version 1 · à valider avant développement</span>
+<h1>Guide de l’Isfatessien·ne : du guide Canva au site web</h1>
+<p>Dossier de conception de la refonte. Il s’appuie sur la lecture intégrale du guide Canva « Com - Guide étudiants hors UE » (64 pages, version la plus récente du compte) et sur le site actuel.</p>
+</div>
+<div class="verdict">
+<h2>Ce qu’on propose, en bref</h2>
+<ol>
+<li>Passer d’une page unique de 64 sections à un <b>site de 9 rubriques</b> organisé selon la situation de l’étudiant·e (« je candidate », « j’arrive à Metz »…), et non plus selon l’ordre des pages Canva.</li>
+<li>Réunir les contenus aujourd’hui éparpillés : aides financières, santé, contacts et réinscriptions apparaissent <b>2 à 4 fois</b> dans le guide.</li>
+<li>Refaire le mobile : une colonne, cibles tactiles de 48 px, plus aucun mot tronqué, images et QR codes affichés seulement quand ils servent.</li>
+<li>Corriger <b>18 points de contenu</b> avant la mise en ligne, dont un lien vers un faux domaine « ame1i.fr ».</li>
+</ol>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="Sommaire du dossier"><div class="scroll">
+<a href="#audit">Audit</a><a href="#arbo">Arborescence</a><a href="#map">Correspondance</a><a href="#parcours">Parcours</a><a href="#da">Direction artistique</a><a href="#ds">Design system</a><a href="#wf">Wireframes</a><a href="#tech">Technique</a><a href="#risques">À vérifier</a><a href="#suite">Validation</a>
+</div></nav>
+
+<main>
+<section class="band" id="audit"><div class="in">
+<p class="sec-k">1 · Audit synthétique</p>
+<h2>Un contenu riche et fiable dans l’ensemble, mais pensé pour être feuilleté, pas consulté</h2>
+<div class="read"><p>Le guide couvre tout le parcours d’un·e étudiant·e hors UE, de la candidature au Master, sur trois pays. Son défaut principal n’est pas le fond : c’est l’ordre. Il suit la chronologie de la L1, alors qu’un·e étudiant·e cherche une réponse précise à un moment précis (« combien coûte la validation du visa ? », « qui contacter à Sarrebruck ? »).</p></div>
+<div class="figs">
+<div class="fig"><b>64</b><span>pages A4 en 2 parties (candidature, puis études et installation)</span></div>
+<div class="fig"><b>3</b><span>pays, avec chacun ses démarches (visa, inscription, santé)</span></div>
+<div class="fig"><b>9 + 9</b><span>étapes chronologiques : avant le départ, puis à l’arrivée à Metz</span></div>
+<div class="fig"><b>≈ 60</b><span>liens officiels et adresses de contact</span></div>
+<div class="fig"><b>48 / 85</b><span>images du site font moins de 500 px de large : d’où le flou</span></div>
+</div>
+<div class="cols">
+<div>
+<div class="find"><h4>Contenus en double ou dispersés</h4><p>Aides financières (Partie 1 et Partie 2, avec des montants différents), logement à Metz (2 fois), DIVA (3 fois), réinscription ISFATES / htw / UFA (4 fois), assurance maladie (3 endroits), contacts (4 blocs « à qui m’adresser » séparés).</p></div>
+<div class="find"><h4>Deux langues mêlées dans une même page</h4><p>Le guide passe du français à l’allemand au milieu d’une rubrique, voire d’une phrase (« Antwort : Oui… »). Le site actuel affiche les deux, mais la traduction n’est pas complète partout.</p></div>
+<div class="find"><h4>Des informations datées sans date</h4><p>Une quarantaine de montants, délais et seuils (CVEC, frais Campus France en FCFA, Sperrkonto 2026, Rundfunkbeitrag…) changent chaque année. Aucun ne porte de date de vérification.</p></div>
+</div>
+<div>
+<div class="find"><h4>Un public plus précis que le titre</h4><p>Le guide dit « hors UE », mais la procédure décrite est celle du Cameroun : Campus France Cameroun, montants en FCFA, Centre linguistique de Bonanjo. Il faut l’indiquer clairement et prévoir la place pour d’autres pays.</p></div>
+<div class="find"><h4>Une mise en page de document imprimé</h4><p>Pages de garde, QR codes, encadrés graphiques et illustrations de décor. Sur un téléphone, un QR code ne sert à rien (on est déjà sur le téléphone) et les illustrations agrandies deviennent floues.</p></div>
+<div class="find"><h4>Problèmes du site actuel sur mobile</h4><p>Une page de 320 Ko qui charge 4,3 Mo d’images et les deux langues à la fois. Titres en capitales espacées qui tronquent les mots allemands, texte orange sur blanc illisible (contraste 2,5:1 au lieu de 4,5:1). C’est cette même erreur qui rendait les pastilles L2 / L3 / M1 invisibles.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="arbo"><div class="in">
+<p class="sec-k">2 · Arborescence</p>
+<h2>9 rubriques organisées par situation, plus 6 outils accessibles partout</h2>
+<div class="read"><p>Chaque rubrique répond à une question que l’étudiant·e se pose à un moment donné. Les rubriques par pays portent une couleur (France bleu, Allemagne noir, Luxembourg bleu clair) qu’on retrouve dans tout le site. Chaque page existe en français et en allemand, chacune avec sa propre adresse.</p></div>
+<div class="tree">
+<div class="node"><h3><i>1</i>Comprendre le cursus</h3><p class="who">Avant tout le reste</p><ul><li>L’ISFATES-DFHI en bref (chiffres clés)</li><li>Mon parcours L1 → M2 (sélecteur par filière)</li><li>Contingent français ou allemand</li><li>Diplômes et double reconnaissance</li><li>ECTS, notes et règle des 3 tentatives</li></ul></div>
+<div class="node"><h3><i>2</i>Candidater</h3><p class="who">Étapes 1 à 4 · de février à juin</p><ul><li>Vue d’ensemble : les 9 étapes et le calendrier</li><li>Compte SIM htw saar et documents (checklist)</li><li>Certificat VPD uni-assist</li><li>Admission et immatriculation htw</li><li>Triple inscription ISFATES · htw · UFA</li></ul></div>
+<div class="node cty-fr"><h3><i>3</i>Obtenir le visa pour la France</h3><p class="who">Étapes 5 à 9 · de mai à août</p><ul><li>Campus France (Études en France)</li><li>TLS Contact : frais et dépôt</li><li>L’entretien pédagogique</li><li>France-Visas, rendez-vous et VLS-TS</li><li>Budget de la procédure (FCFA et €)</li><li>Trouver un logement avant le départ</li></ul></div>
+<div class="node cty-fr"><h3><i>4</i>S’installer à Metz</h3><p class="who">L1 · L3 · M2</p><ul><li>Les 9 étapes à l’arrivée (checklist)</li><li>Se loger · Banque et téléphone</li><li>Transports LE MET’</li><li>Démarches : VLS-TS, Ameli, CAF</li><li>Inscription, CVEC, outils numériques UL</li><li>Vie étudiante, DIVA, bons plans</li></ul></div>
+<div class="node cty-de"><h3><i>5</i>Vivre à Sarrebruck</h3><p class="who">L2 · L3 (S6) · M1</p><ul><li>Visa d’études pour l’Allemagne (7 étapes)</li><li>Anmeldung, Rundfunkbeitrag, Kirchensteuer</li><li>Logement et Deutschlandsemesterticket</li><li>Outils htw : Moodle, SIM, Microsoft 365</li><li>Vie étudiante et bons plans</li></ul></div>
+<div class="node cty-lu"><h3><i>6</i>Génie civil au Luxembourg</h3><p class="who">Europäisches Baumanagement · L2</p><ul><li>Le parcours trinational</li><li>Titre de séjour luxembourgeois</li><li>Inscription à l’Université du Luxembourg</li><li>Transports, vie quotidienne, banque</li></ul></div>
+<div class="node"><h3><i>7</i>Argent et aides</h3><p class="who">Regroupé depuis 4 endroits</p><ul><li>Bourse UFA (selon contingent et année)</li><li>Erasmus+ · CAF · autres aides (DAAD, Jeun’Est)</li><li>Frais récurrents par pays (CVEC, Semesterbeitrag…)</li><li>Compte bloqué (Sperrkonto)</li></ul></div>
+<div class="node"><h3><i>8</i>Santé et assurances</h3><p class="who">Regroupé depuis 3 endroits</p><ul><li>France : CPAM, Carte Vitale, mutuelle, C2S</li><li>Allemagne : caisse publique et attestation M10</li><li>Luxembourg : CCSS</li><li>Vivre dans un pays, étudier dans l’autre (S1)</li><li>Responsabilité civile · numéros utiles</li></ul></div>
+<div class="node"><h3><i>9</i>Stage, Master et après</h3><p class="who">S6 · M1 · M2</p><ul><li>Convention et recherche de stage</li><li>Candidater en Master</li><li>Travailler pendant les études (FR · DE · LU)</li><li>Rester après le diplôme (titres de séjour)</li></ul></div>
+<div class="node tx"><h3><i>+</i>Outils accessibles partout</h3><p class="who">Dans l’en-tête et le pied de page</p><ul><li><b>Recherche</b> dans tout le guide</li><li><b>Calendrier</b> des échéances</li><li><b>Contacts</b> : un annuaire unique, filtrable par ville et par sujet</li><li><b>FAQ</b> filtrable par pays et par thème</li><li><b>Glossaire</b> : VPD, VLS-TS, CVEC, M10, Anmeldung…</li><li><b>Mes checklists</b>, gardées dans le navigateur</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="map"><div class="in">
+<p class="sec-k">3 · Correspondance Canva → site</p>
+<h2>Chaque contenu du guide a sa place, aucun n’est supprimé</h2>
+<p class="read">Les numéros de page sont approximatifs, car certaines pages Canva mêlent deux sujets. <span class="tag t-fus">fusion</span> contenu regroupé avec un autre, <span class="tag t-dup">doublon</span> contenu en double à unifier, <span class="tag t-new">nouveau</span> page créée à partir d’éléments dispersés.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Contenu Canva</th><th>Pages</th><th>Rubrique du site</th><th>Traitement</th></tr></thead>
+<tbody>
+<tr><td>Couverture, sommaires des 2 parties</td><td>1–2, 26–27</td><td>Accueil</td><td>Remplacés par le choix « Où en es-tu ? »</td></tr>
+<tr><td>L’ISFATES-DFHI c’est quoi, chiffres clés</td><td>3–4</td><td>1 · Comprendre le cursus</td><td><span class="tag t-fus">fusion</span> avec « Diplômes et atouts » (p. 28)</td></tr>
+<tr><td>Parcours DFHI, Studienverlauf, cursus Luxembourg</td><td>5, 29, 51–52</td><td>1 · Mon parcours L1 → M2</td><td><span class="tag t-new">nouveau</span> sélecteur par filière, en texte et non plus en image</td></tr>
+<tr><td>Contingent français / allemand, ECTS</td><td>30–31</td><td>1 · Comprendre le cursus</td><td>Tableau comparatif accessible</td></tr>
+<tr><td>Les 9 grandes étapes opérationnelles</td><td>6</td><td>2 · Candidater (vue d’ensemble)</td><td>Frise cliquable avec dates</td></tr>
+<tr><td>Compte htw saar, documents, VPD uni-assist, admission</td><td>7–10</td><td>2 · Candidater</td><td>Checklists interactives</td></tr>
+<tr><td>Infos utiles sur l’assurance maladie</td><td>11</td><td>8 · Santé et assurances</td><td><span class="tag t-dup">doublon</span> avec « Démarches à l’arrivée » (p. 38)</td></tr>
+<tr><td>Inscription ISFATES et UFA</td><td>12, 39, 44, 50</td><td>2 · Triple inscription + rappels dans 4, 5 et 6</td><td><span class="tag t-dup">doublon</span> écrit une seule fois, puis réutilisé</td></tr>
+<tr><td>Campus France, TLS, entretien, visa France, France-Visas</td><td>13–19</td><td>3 · Visa pour la France</td><td><span class="tag t-new">nouveau</span> encadré « Budget de la procédure »</td></tr>
+<tr><td>Les bourses, les aides financières</td><td>20–21, 32–33</td><td>7 · Argent et aides</td><td><span class="tag t-dup">doublon</span> montants UFA contradictoires</td></tr>
+<tr><td>Trouver un logement (avant le départ, puis à Metz)</td><td>22, 35</td><td>3 (justificatif pour le visa) et 4 · Se loger</td><td><span class="tag t-dup">doublon</span> une page, un renvoi</td></tr>
+<tr><td>La DIVA, groupe WhatsApp, événements</td><td>23–24, 41–42</td><td>4 · Vie étudiante</td><td><span class="tag t-dup">doublon</span> fusion en une page</td></tr>
+<tr><td>« Bereit für das Abenteuer ? »</td><td>25</td><td>Accueil (mot de bienvenue)</td><td>Texte court</td></tr>
+<tr><td>Feuille de route : 9 étapes à l’arrivée à Metz</td><td>34</td><td>4 · S’installer à Metz</td><td>Checklist avec progression</td></tr>
+<tr><td>Banque et téléphone, LE MET’</td><td>36–37</td><td>4 · S’installer à Metz</td><td>Tableaux comparatifs</td></tr>
+<tr><td>Formalités : VLS-TS, Ameli, CAF</td><td>38</td><td>4 · Démarches + 8 · Santé</td><td>Ordre « quand, où, comment » conservé</td></tr>
+<tr><td>« Wichtig für die drei Länder »</td><td>39</td><td>Bloc « Changer de pays » dans 4, 5 et 6</td><td><span class="tag t-new">nouveau</span> composant réutilisé</td></tr>
+<tr><td>Applications, outils numériques UL</td><td>40</td><td>4 · Inscription et outils</td><td></td></tr>
+<tr><td>Bons plans, découvrir Metz, à qui m’adresser</td><td>43–45</td><td>4 · Bons plans + Contacts</td><td>Contacts versés dans l’annuaire unique</td></tr>
+<tr><td>Saarbrücken : études, visa, installation, logement, outils, contacts, bons plans</td><td>46–50</td><td>5 · Vivre à Sarrebruck</td><td>Contacts versés dans l’annuaire unique</td></tr>
+<tr><td>Luxembourg : études, visa, se déplacer, découvrir</td><td>51–55</td><td>6 · Génie civil au Luxembourg</td><td></td></tr>
+<tr><td>Praktikum et Master</td><td>56–58</td><td>9 · Stage, Master et après</td><td></td></tr>
+<tr><td>FAQ FR · DE · LU</td><td>59–63</td><td>FAQ + réponses intégrées aux rubriques 7, 8 et 9</td><td>Numérotation et langue à corriger</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band alt" id="parcours"><div class="in">
+<p class="sec-k">4 · Parcours utilisateurs prioritaires</p>
+<h2>Quatre situations couvrent l’essentiel des besoins</h2>
+<p class="read">Ces profils sont déduits du contenu et du calendrier du guide. Ce sont des <b>hypothèses</b> : il faudrait les confirmer en interrogeant 5 étudiant·e·s hors UE actuel·le·s (30 minutes chacun·e) avant de développer.</p>
+<div class="cols">
+<div class="jr"><h3>A. Admis·e en L1, encore au pays</h3><p class="q">« Qu’est-ce que je dois faire, dans quel ordre, avant quelle date ? »</p><p class="mut">Sur téléphone, avec une connexion parfois lente. Fort enjeu : un refus de visa fait perdre l’année.</p><ul class="flow"><li>Accueil : « Je prépare ma candidature »</li><li>Frise des 9 étapes</li><li>Étape en cours + checklist</li><li>Calendrier des échéances</li><li>Contact scolarité</li></ul></div>
+<div class="jr"><h3>B. Visa en cours d’obtention</h3><p class="q">« Combien ça coûte et que dois-je apporter au rendez-vous TLS ? »</p><p class="mut">Le dossier doit être complet le jour J : un dossier incomplet mène presque toujours à un refus.</p><ul class="flow"><li>Recherche « TLS »</li><li>Étapes 6 à 9</li><li>Budget de la procédure</li><li>Checklist documents</li><li>Logement (justificatif)</li></ul></div>
+<div class="jr"><h3>C. Premières semaines à Metz</h3><p class="q">« Je viens d’atterrir : par quoi je commence ? »</p><p class="mut">Délai critique : valider le VLS-TS dans les 3 mois, sinon le séjour devient irrégulier.</p><ul class="flow"><li>Accueil : « J’arrive à Metz »</li><li>Les 9 étapes à l’arrivée</li><li>Banque et téléphone</li><li>Démarches : VLS-TS, Ameli, CAF</li><li>À qui m’adresser</li></ul></div>
+<div class="jr"><h3>D. Changement de pays (L2)</h3><p class="q">« Je pars à Sarrebruck ou à Luxembourg : qu’est-ce qui change ? »</p><p class="mut">Démarches à lancer 2 à 3 mois avant, depuis la France : visa allemand, titre de séjour luxembourgeois.</p><ul class="flow"><li>Accueil : « Je change de pays »</li><li>Bloc « Changer de pays »</li><li>Visa DE ou LU</li><li>Logement et Anmeldung</li><li>Contacts sur place</li></ul></div>
+</div>
+<p class="read mt">Autres publics, traités sans parcours dédié : les étudiant·e·s en fin de cursus (rubrique 9), les parents ou garants (budget, logement, contacts) et le personnel de l’ISFATES, qui pourra envoyer le lien direct vers une étape.</p>
+</div></section>
+
+<section class="band" id="da"><div class="in">
+<p class="sec-k">5 · Direction artistique</p>
+<h2>Garder le jaune, la typographie et le ton chaleureux. Abandonner le papier déchiré.</h2>
+<div class="cols">
+<div class="read">
+<p><b>Ce qu’on garde.</b> Le jaune #FFD320, le noir, l’orange et le bleu : ils sont la signature visuelle du DFHI-ISFATES et rendent le guide reconnaissable. Les polices League Spartan (titres, interface) et Lora (texte long), que tu as demandé de conserver. Le tutoiement et le ton bienveillant.</p>
+<p><b>Ce qu’on abandonne.</b> Les bords de papier déchiré, les grandes photos en bandeau, la police manuscrite pour les paragraphes et les capitales très espacées. Ces effets fonctionnent sur une page A4, mais sur un écran ils prennent de la place, alourdissent la page et nuisent à la lecture des mots allemands longs.</p>
+</div>
+<div class="read">
+<p><b>Le principe.</b> Une mise en page éditoriale et institutionnelle : beaucoup de blanc, une seule colonne de lecture de 65 à 70 caractères, et le jaune réservé à ce qui sert à se repérer (en-tête, étape en cours, bouton principal). Une couleur par pays aide à savoir où l’on est.</p>
+<p><b>Les images.</b> Moins d’images, mais nettes. Une photo par rubrique au maximum, affichée à sa taille réelle ou plus petite. Les pictogrammes SVG remplacent les illustrations décoratives. Les infographies (parcours, 9 étapes) sont refaites en HTML : lisibles, traduites et accessibles aux lecteurs d’écran.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="ds"><div class="in">
+<p class="sec-k">6 · Design system</p>
+<h2>Des couleurs testées pour le contraste, et des composants réutilisés partout</h2>
+<h3 class="mt">Couleurs</h3>
+<p class="read">Règle simple : l’orange et le bleu de la marque servent de <b>fond</b>, jamais de couleur de texte sur blanc. Pour le texte, on utilise leur version foncée.</p>
+<div class="sw">
+<div class="chip"><div class="c" style="background:#FFD320;color:#131313">Jaune</div><div class="m"><b>#FFD320</b> · fond principal<br>texte noir : 12,9:1</div></div>
+<div class="chip"><div class="c" style="background:#131313;color:#FFD320">Encre</div><div class="m"><b>#131313</b> · texte, boutons<br>sur blanc : 18,6:1</div></div>
+<div class="chip"><div class="c" style="background:#F18A17;color:#131313">Orange</div><div class="m"><b>#F18A17</b> · fond seulement<br>texte sur blanc : 2,5:1, refusé</div></div>
+<div class="chip"><div class="c" style="background:#A85A00;color:#fff">Orange texte</div><div class="m"><b>#A85A00</b> · liens, chiffres<br>sur blanc : 5,1:1</div></div>
+<div class="chip"><div class="c" style="background:#1B3F8D;color:#fff">France</div><div class="m"><b>#1B3F8D</b> · rubriques FR, liens<br>sur blanc : 9,8:1</div></div>
+<div class="chip"><div class="c" style="background:#0BAEEF;color:#06233a">Luxembourg</div><div class="m"><b>#0BAEEF</b> · fond seulement<br>texte foncé : #0B5C8A, 7,2:1</div></div>
+<div class="chip"><div class="c" style="background:#C31B25;color:#fff">Obligation</div><div class="m"><b>#C31B25</b> · obligatoire, refus<br>sur blanc : 6,0:1</div></div>
+<div class="chip"><div class="c" style="background:#2E7D5B;color:#fff">Conseil</div><div class="m"><b>#2E7D5B</b> · conseils, fait<br>sur blanc : 5,0:1</div></div>
+</div>
+
+<div class="cols mt">
+<div>
+<h3>Typographie</h3>
+<div class="scale">
+<p style="font-size:2.4rem;font-weight:800">Titre de page <span>40 / 28 px mobile · Spartan 800</span></p>
+<p style="font-size:1.6rem;font-weight:800">Titre de section <span>26 / 22 px</span></p>
+<p style="font-size:1.2rem;font-weight:700">Sous-titre <span>19 px · Spartan 700</span></p>
+<p style="font-family:var(--b);font-size:17px">Texte courant en Lora, 17 px, interligne 1,6, 70 caractères maximum. <span>17 px</span></p>
+<p style="font-size:.9rem;font-weight:700">Libellé d’interface <span>14 px minimum</span></p>
+</div>
+<p class="small">Titres en casse normale (plus de capitales espacées). Coupure automatique des mots longs grâce à l’attribut de langue de chaque page (<code>hyphens: auto</code>), pour que « Studierendenausweis » se coupe proprement au lieu de sortir de l’écran.</p>
+</div>
+<div>
+<h3>Espacements et grille</h3>
+<ul class="notes">
+<li><b>Échelle de 4 px</b> : 4 · 8 · 12 · 16 · 24 · 32 · 48 · 72.</li>
+<li><b>Mobile, 320 à 767 px</b> : 1 colonne, marges de 16 px, cibles tactiles de 48 px.</li>
+<li><b>Tablette, 768 à 1023 px</b> : grilles de 2 colonnes, sommaire de page repliable.</li>
+<li><b>Desktop, 1024 px et plus</b> : contenu de 1200 px maximum, sommaire de page fixé à gauche, texte limité à 70 caractères.</li>
+<li><b>Coins arrondis</b> : 12 px pour les composants, 16 px pour les cartes. Plus de contours épais noirs partout : ils sont réservés aux éléments cliquables.</li>
+</ul>
+</div>
+</div>
+
+<h3 class="mt">Composants</h3>
+<div class="cmp">
+<div class="demo"><span class="lbl">Boutons (48 px de haut)</span><a class="btn p" href="#ds">Commencer l’étape 1</a> <a class="btn s" href="#ds">Voir la checklist</a> <a class="btn g" href="#ds">Contacter la scolarité</a></div>
+<div class="demo"><span class="lbl">Années d’études par pays (remplace les pastilles L2 / L3 / M1)</span><div class="yr"><span class="fr" title="France">L1</span><span class="de" title="Allemagne">L2</span><span class="fr">L3</span><span class="de">M1</span><span class="fr">M2</span></div><p class="small mb0">Couleur du pays + texte toujours contrasté. Le nom du pays est donné en texte aux lecteurs d’écran.</p></div>
+<div class="demo"><span class="lbl">Encadrés : 4 types distincts, au lieu d’un seul style</span>
+<div class="al ob"><svg aria-hidden="true"><use href="#i-al"/></svg><b>Obligatoire</b><p>Valide ton VLS-TS en ligne dans les 3 mois suivant ton arrivée.</p></div>
+<div class="al dl"><svg aria-hidden="true"><use href="#i-cal"/></svg><b>Échéance · 30 septembre</b><p>Inscription UFA : sans inscription, pas de bourse.</p></div>
+<div class="al tp"><svg aria-hidden="true"><use href="#i-bulb"/></svg><b>Conseil</b><p>Commence par une banque en ligne pour tes premières dépenses.</p></div>
+<div class="al vf"><svg aria-hidden="true"><use href="#i-chk"/></svg><b>À vérifier sur le site officiel</b><p>Montant indiqué : 105 €. Dernière vérification : à renseigner.</p></div>
+</div>
+<div class="demo"><span class="lbl">Étapes et progression</span>
+<div class="step done"><span class="n">5</span><b>Campus France</b><p>Compte Études en France créé, dossier soumis.</p></div>
+<div class="step"><span class="n">6</span><b>TLS Contact : frais et dépôt</b><p>Entre le 15 mai et le 30 juin, d’après le guide.</p></div>
+<span class="lbl">Chiffres clés d’une étape</span>
+<div class="kf"><div><small>Délai</small><b>4–8 sem.</b></div><div><small>Coût</small><b>≈ 99 €</b></div><div><small>Où</small><b>TLS Contact</b></div></div>
+</div>
+<div class="demo"><span class="lbl">Accordéon et FAQ (zone cliquable de 52 px)</span>
+<details class="acc" open><summary>Ai-je le droit de travailler en France ?</summary><div>Oui, jusqu’à 964 heures par an. La validation de ton VLS-TS suffit.</div></details>
+<details class="acc"><summary>Je n’ai pas de garant pour mon logement</summary><div>Demande la garantie Visale, gratuite pour les moins de 30 ans.</div></details>
+</div>
+<div class="demo"><span class="lbl">Fiche contact et source officielle</span>
+<div class="ct"><b>Scolarité ISFATES</b><span>Inscription, études, contingent</span><a href="mailto:isfates-scolarite@univ-lorraine.fr">isfates-scolarite@univ-lorraine.fr</a></div>
+<p class="src">Source : service-public.gouv.fr · Dernière vérification : à renseigner</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="wf"><div class="in">
+<p class="sec-k">7 · Wireframes</p>
+<h2>L’accueil demande « où en es-tu ? » ; les pages donnent d’abord l’essentiel</h2>
+
+<h3 class="mt">Accueil</h3>
+<div class="wf-row">
+<div><p class="cap">Desktop · 1280 px</p>
+<div class="dev"><div class="bar"><i></i><i></i><i></i></div><div class="w">
+<div class="hd"><span class="lg"></span>Guide Isfatessien·ne<span class="nv"><span>Le cursus</span><span>Candidater</span><span>Visa France</span><span>Vivre sur place ▾</span><span>Argent et santé ▾</span><span>FAQ</span></span><span class="sr">Rechercher…</span><span>FR | DE</span></div>
+<div class="pad" style="display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:center">
+<div><p class="t1">Ton guide, de l’admission à l’installation</p><div class="ln m"></div><div class="ln s"></div><div class="card yl" style="margin-top:8px">Rechercher : visa, CAF, logement…</div></div>
+<div class="bx" style="height:110px">1 photo nette d’étudiant·e·s<br>(pas de bandeau déchiré)</div>
+</div>
+<div class="pad" style="padding-top:0"><p class="t2">Où en es-tu ?</p>
+<div class="g" style="grid-template-columns:repeat(3,1fr)">
+<div class="card"><b>Je prépare ma candidature</b>Étapes 1 à 4</div><div class="card"><b>J’ai mon admission : le visa</b>Étapes 5 à 9</div><div class="card"><b>J’arrive à Metz</b>9 étapes à l’arrivée</div>
+<div class="card"><b>Je pars à Sarrebruck</b>Visa DE, Anmeldung</div><div class="card"><b>Génie civil au Luxembourg</b>Titre de séjour LU</div><div class="card"><b>Stage, Master et après</b>S6 · M1 · M2</div>
+</div></div>
+<div class="pad" style="display:grid;grid-template-columns:2fr 1fr;gap:12px;padding-top:0">
+<div class="card"><b>Prochaines échéances</b><span class="pill">31 mai · dossier htw (HITAS)</span><span class="pill">15 mai – 30 juin · TLS</span><span class="pill">30 sept · inscription UFA</span><span class="pill">3 mois · VLS-TS</span></div>
+<div class="card"><b>Besoin d’aide ?</b>Contacts · FAQ · Glossaire</div>
+</div>
+<div class="pad" style="padding-top:0"><div class="bx" style="height:34px">Frise des 9 étapes de candidature (cliquable)</div></div>
+<div class="pad" style="background:var(--soft);display:flex;justify-content:space-between"><span>Pied de page : contacts, sources officielles, mentions</span><span>Contenu vérifié le … · Signaler une erreur</span></div>
+</div></div></div>
+<div><p class="cap">Mobile · 375 px</p>
+<div class="dev phone"><div class="w">
+<div class="hd"><span class="lg"></span><span class="nv"><span>Rech.</span><span>FR</span><span>Menu</span></span></div>
+<div class="pad"><p class="t1" style="font-size:17px">Ton guide, de l’admission à l’installation</p><div class="card yl">Rechercher…</div></div>
+<div class="pad" style="padding-top:0"><p class="t2">Où en es-tu ?</p><div class="g">
+<div class="card"><b>Je prépare ma candidature</b></div><div class="card"><b>J’ai mon admission : le visa</b></div><div class="card"><b>J’arrive à Metz</b></div><div class="card"><b>Je change de pays</b></div><div class="card"><b>Stage, Master et après</b></div></div></div>
+<div class="pad" style="padding-top:0"><p class="t2">Prochaines échéances</p><div style="display:flex;gap:6px;overflow:hidden"><span class="pill">31 mai</span><span class="pill">30 juin</span><span class="pill">30 sept</span></div></div>
+<div class="pad" style="padding-top:0"><div class="card">Contacts · FAQ · Glossaire</div></div>
+</div></div></div>
+</div>
+<ul class="notes read">
+<li><b>Le choix « Où en es-tu ? »</b> remplace les deux sommaires. Sur mobile, chaque choix est une ligne de 56 px, pas une carte illustrée.</li>
+<li><b>Sur mobile</b>, la photo d’accueil disparaît : la recherche et les choix sont visibles sans faire défiler.</li>
+<li><b>Les échéances</b> sont calculées à partir des dates du guide ; celles déjà passées sont grisées.</li>
+</ul>
+
+<h3 class="mt">Page intérieure · exemple « Étape 8 : demander le visa »</h3>
+<div class="wf-row">
+<div><p class="cap">Desktop · 1280 px</p>
+<div class="dev"><div class="bar"><i></i><i></i><i></i></div><div class="w">
+<div class="hd"><span class="lg"></span>Guide Isfatessien·ne<span class="nv"><span>Le cursus</span><span>Candidater</span><span style="text-decoration:underline">Visa France</span><span>Vivre sur place ▾</span><span>FAQ</span></span><span class="sr">Rechercher…</span></div>
+<div class="pad" style="display:grid;grid-template-columns:150px 1fr 170px;gap:14px">
+<div class="card" style="border-style:dashed"><b>Sur cette page</b>Ce qu’il faut savoir<br>Documents<br>Coûts et délais<br>Après l’arrivée<br>Sources</div>
+<div><span class="mut">Accueil › Visa France › Étape 8 sur 9</span><div class="ln" style="background:var(--y);width:88%;height:5px"></div><p class="t1">Demander le visa long séjour</p><div class="ln m"></div>
+<div class="g" style="grid-template-columns:repeat(3,1fr);margin:8px 0"><div class="card"><b>Délai</b>4 à 8 sem.</div><div class="card"><b>Coût</b>≈ 99 €</div><div class="card"><b>Quand</b>avril–mai</div></div>
+<div class="card" style="border-color:var(--red)"><span class="an">!</span><b style="display:inline">Obligatoire</b> : valider le VLS-TS dans les 3 mois</div>
+<p class="t2" style="margin-top:8px">Documents à préparer (checklist 0 / 8)</p><div class="ln"></div><div class="ln m"></div><div class="ln s"></div>
+<div class="card" style="margin-top:8px;border-style:dashed">Sources officielles · vérifié le …</div>
+<div style="display:flex;justify-content:space-between;margin-top:8px"><span class="pill">← Étape 7 : entretien</span><span class="pill">Étape 9 : France-Visas →</span></div>
+</div>
+<div class="g"><div class="card yl"><b>Contact</b>Scolarité ISFATES</div><div class="card"><b>Voir aussi</b>Budget de la procédure<br>Logement</div></div>
+</div></div></div></div>
+<div><p class="cap">Mobile · 375 px</p>
+<div class="dev phone"><div class="w">
+<div class="hd"><span class="lg"></span><span class="nv"><span>Rech.</span><span>FR</span><span>Menu</span></span></div>
+<div class="pad"><span class="mut">‹ Visa France · Étape 8 / 9</span><div class="ln" style="background:var(--y);width:88%;height:5px"></div><p class="t1" style="font-size:17px">Demander le visa long séjour</p>
+<div class="card" style="margin-bottom:6px">Sur cette page ▾</div>
+<div class="g"><div class="card">Délai : 4 à 8 semaines</div><div class="card">Coût : ≈ 99 €</div></div>
+<div class="card" style="border-color:var(--red);margin-top:6px"><span class="an">!</span>Valider le VLS-TS sous 3 mois</div>
+<div class="card" style="margin-top:6px">Documents (0 / 8) ▾</div><div class="card" style="margin-top:6px">Après l’arrivée ▾</div><div class="card" style="margin-top:6px">Sources ▾</div>
+</div>
+<div class="pad" style="background:var(--soft);display:flex;justify-content:space-between"><span>‹ Étape 7</span><span>Étape 9 ›</span></div>
+</div></div></div>
+</div>
+<ul class="notes read">
+<li><b>L’essentiel d’abord</b> : délai, coût, date, puis l’obligation. Les détails viennent ensuite, repliés sur mobile.</li>
+<li><b>Le sommaire de page</b> est fixé à gauche sur desktop, et devient une liste déroulante en haut de page sur mobile.</li>
+<li><b>Les QR codes</b> ne s’affichent que sur desktop et à l’impression. Sur mobile, ils deviennent des liens.</li>
+<li><b>Pas de barre d’onglets en bas sur mobile</b> : elle entre en conflit avec la barre du navigateur et ferait doublon avec l’en-tête. À la place, des boutons « étape précédente / suivante » en fin de page.</li>
+</ul>
+</div></section>
+
+<section class="band alt" id="tech"><div class="in">
+<p class="sec-k">8 · Recommandations techniques</p>
+<h2>Un site statique, simple à maintenir par l’équipe</h2>
+<div class="cols">
+<ul class="notes">
+<li><b>Générateur de site statique Eleventy</b>, hébergé sur GitHub Pages comme aujourd’hui. Le contenu est rédigé en fichiers Markdown (un par page et par langue) : on modifie un texte sans toucher au code.</li>
+<li><b>Une adresse par page et par langue</b> (<code>/fr/visa-france/</code>, <code>/de/visum-frankreich/</code>) au lieu d’une page unique qui charge les deux langues. Résultat : des liens partageables, un meilleur référencement, et 2 fois moins de texte chargé.</li>
+<li><b>Recherche Pagefind</b> : un index généré à la construction du site, sans serveur, qui fonctionne en français et en allemand.</li>
+<li><b>Peu de JavaScript</b>, seulement pour la recherche, les checklists et le menu. Les accordions utilisent <code>&lt;details&gt;</code>, qui marche sans script.</li>
+</ul>
+<ul class="notes">
+<li><b>Images</b> : générées en WebP à plusieurs tailles (<code>srcset</code>) et jamais affichées plus grandes que leur taille réelle. Les originaux sont à exporter depuis Canva en haute définition ; les illustrations trop petites sont remplacées par des pictogrammes ou retirées.</li>
+<li><b>Performance visée</b> : moins de 60 Ko de HTML par page et la première image préchargée, pour un LCP ≤ 2,5 s, un INP ≤ 200 ms et un CLS ≤ 0,1 (dimensions des images toujours renseignées).</li>
+<li><b>Contrôles automatiques</b> à chaque publication : liens cassés (lychee), accessibilité (axe), Lighthouse sur 3 pages types. Une vérification des liens officiels chaque mois.</li>
+<li><b>Date de vérification</b> obligatoire dans chaque page, affichée en bas. Une page non revue depuis plus de 12 mois est signalée à l’équipe.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="risques"><div class="in">
+<p class="sec-k">9 · Risques, incohérences et informations à vérifier</p>
+<h2>18 points à trancher avec la scolarité avant la mise en ligne</h2>
+<p class="read">Je n’ai modifié aucune de ces informations : elles sont reprises telles quelles du guide. <span class="sev s1">Critique</span> peut induire en erreur ou exposer l’étudiant·e, <span class="sev s2">Important</span> contradiction ou donnée probablement datée, <span class="sev s3">Mineur</span> qualité rédactionnelle.</p>
+<div class="scroll"><table class="stack rk">
+<thead><tr><th>Niveau</th><th>Où</th><th>Constat</th><th>À faire</th></tr></thead>
+<tbody>
+<tr><td><span class="sev s1">Critique</span></td><td>Formalités à l’arrivée (p. 38)</td><td>Le lien Ameli est écrit « etudiant-etranger.ame1i.fr », avec le chiffre 1 à la place du « l ». Ce domaine n’est pas celui de l’Assurance maladie.</td><td>Corriger en <code>etudiant-etranger.ameli.fr</code>.</td></tr>
+<tr><td><span class="sev s1">Critique</span></td><td>Visa en France (p. 16)</td><td>Taxe de validation du VLS-TS indiquée à 200 €. Pour un visa étudiant, le montant habituel est nettement plus bas (50 € selon mes connaissances).</td><td>Vérifier sur service-public.gouv.fr.</td></tr>
+<tr><td><span class="sev s1">Critique</span></td><td>Visa au Luxembourg (p. 53)</td><td>Le lien de la procédure pointe vers auswaertiges-amt.de, le ministère allemand des Affaires étrangères.</td><td>Pointer vers la Direction de l’immigration luxembourgeoise (maee.gouvernement.lu).</td></tr>
+<tr><td><span class="sev s1">Critique</span></td><td>Aides financières (p. 20 et 32)</td><td>Bourse UFA : « de 1 750 € à 3 500 € par an » d’un côté, « de 1 750 € à 3 000 € » de l’autre.</td><td>Garder un seul montant, avec sa source.</td></tr>
+<tr><td><span class="sev s2">Important</span></td><td>Cursus Luxembourg (p. 31, 51, 52)</td><td>Durée du Bachelor Baumanagement : « 4 ans / 240 ECTS », « 7 semestres » et « 210 ECTS » selon la page.</td><td>Confirmer la durée et les crédits exacts.</td></tr>
+<tr><td><span class="sev s2">Important</span></td><td>Outils htw (p. 48)</td><td>WIWI présentée comme « Fakultät für Informatik und Naturwissenschaften », puis comme faculté des Wirtschaftswissenschaften (p. 49).</td><td>Corriger : WIWI = Wirtschaftswissenschaften.</td></tr>
+<tr><td><span class="sev s2">Important</span></td><td>CAF (p. 38)</td><td>« Depuis le 1er juillet 2026, de nouvelles conditions s’appliquent » aux étudiants hors UE, sans préciser lesquelles.</td><td>Vérifier le texte officiel et résumer les conditions.</td></tr>
+<tr><td><span class="sev s2">Important</span></td><td>Tout le guide</td><td>Montants datés sans date : CVEC 105 €, uni-assist 75 €, Campus France 85 000 + TLS 26 000 FCFA, visa ≈ 99 € / 65 000 FCFA, caisse allemande 120–140 €/mois, Rundfunkbeitrag 18,36 €, Sperrkonto 11 904 € (2026), CCSS ≈ 100 €/mois.</td><td>Vérifier chaque montant et afficher une date de vérification.</td></tr>
+<tr><td><span class="sev s2">Important</span></td><td>Tout le guide</td><td>Procédure Campus France décrite pour le Cameroun (FCFA, Centre de Bonanjo) alors que le guide s’adresse à tous les étudiants hors UE.</td><td>L’indiquer en tête de rubrique, ou ajouter les autres pays concernés.</td></tr>
+<tr><td><span class="sev s2">Important</span></td><td>Compte htw (p. 7)</td><td>Date limite du 31 mai indiquée pour les candidats « HITAS » uniquement. Rien pour les autres.</td><td>Préciser la date pour tous les profils.</td></tr>
+<tr><td><span class="sev s2">Important</span></td><td>Sarrebruck (p. 44) et admission (p. 10)</td><td>Note interne publiée : « Mme Ries donne le feu vert pour UL », et adresse e-mail personnelle d’une collaboratrice.</td><td>Retirer la note ; préférer une adresse de service.</td></tr>
+<tr><td><span class="sev s3">Mineur</span></td><td>Inscription UFA (p. 12)</td><td>Phrase tronquée : « Pensez à vous inscrire en ligne avec votre. »</td><td>Compléter : « avec votre login UFA ».</td></tr>
+<tr><td><span class="sev s3">Mineur</span></td><td>ECTS (p. 31)</td><td>Liens invisibles vers school.feelfrancais.com, un site sans rapport avec le guide.</td><td>Supprimer.</td></tr>
+<tr><td><span class="sev s3">Mineur</span></td><td>VPD uni-assist (p. 9)</td><td>Le lien affiché est le manuel du portail SIM, pas le guide uni-assist annoncé.</td><td>Mettre le bon lien.</td></tr>
+<tr><td><span class="sev s3">Mineur</span></td><td>FAQ (p. 59–63)</td><td>Numérotation 1, 3, 4 (pas de 2) ; « Antwort » devant des réponses en français.</td><td>Renuméroter et harmoniser la langue.</td></tr>
+<tr><td><span class="sev s3">Mineur</span></td><td>Tout le guide</td><td>Alternance du « tu » et du « vous ».</td><td>Choisir le tutoiement, plus proche du ton du guide.</td></tr>
+<tr><td><span class="sev s3">Mineur</span></td><td>Plusieurs pages</td><td>Coquilles : « contigent », « Doppelabschlus », « Baumangement », « Zertfikat », « adminiqtratives », « extracommunauteire ».</td><td>Corriger pendant l’intégration.</td></tr>
+<tr><td><span class="sev s3">Mineur</span></td><td>Images</td><td>48 des 85 images font moins de 500 px de large et sont affichées en pleine largeur.</td><td>Exporter les originaux depuis Canva, ou les retirer.</td></tr>
+</tbody></table></div>
+<p class="read small">Autres informations réglementaires à revoir au moment de l’intégration (je ne les ai pas trouvées erronées) : droit au travail en France (964 h) et en Allemagne (140 jours entiers ou 280 demi-journées), titre de séjour après le diplôme (12 mois en France, 18 mois en Allemagne), AideFi et changement de statut au Luxembourg.</p>
+</div></section>
+
+<section class="band next" id="suite"><div class="in read">
+<h2>Ce que j’ai besoin que tu valides</h2>
+<ol>
+<li><b>L’arborescence en 9 rubriques</b> et le choix « Où en es-tu ? » sur l’accueil.</li>
+<li><b>La direction artistique</b> : garder le jaune et les polices, abandonner le papier déchiré, les bandeaux photo et la police manuscrite.</li>
+<li><b>Le passage à plusieurs pages</b> (une adresse par page et par langue) avec Eleventy, au lieu de la page unique actuelle.</li>
+<li><b>Les 18 points à vérifier</b> : qui à la scolarité peut confirmer les montants et les contradictions ?</li>
+<li><b>Les images en haute définition</b> : peux-tu exporter depuis Canva les photos originales, ou préfères-tu que je retire celles qui sont floues ?</li>
+</ol>
+<p>Une fois ces points validés : maquette haute fidélité de l’accueil et d’une page intérieure, puis développement rubrique par rubrique, avec des tests mobile, accessibilité et performance à chaque étape.</p>
+</div></section>
+</main>
+<footer>Dossier préparé à partir du guide Canva « Com - Guide étudiants hors UE » (64 pages) et du site gracetiokam.github.io/Guide-ISFATES. Les profils d’utilisateurs sont des hypothèses à confirmer par des entretiens.</footer>
+</body>
+</html>
