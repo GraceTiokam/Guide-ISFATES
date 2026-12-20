@@ -142,7 +142,7 @@ def glossary(lang, url, esc):
         if letter not in letters:
             letters.append(letter)
             anchor = ' id="l-%s"' % letter
-        items.append('<div class="gl-item"%s><dt>%s</dt><dd><p>%s</p><a class="more" href="%s">%s →</a></dd></div>' % (
+        items.append('<div class="gl-item"%s><dt>%s</dt><dd><p>%s</p><a class="more" href="%s">%s<svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></a></dd></div>' % (
             anchor, esc(term), esc(fr if lang == "fr" else de), url(key), l["src"]))
     az = "".join('<a href="#l-%s">%s</a>' % (c, c) for c in letters)
     return ('<section class="sec"><p class="page-intro">%s</p><nav class="az" aria-label="A–Z">%s</nav>'
@@ -156,11 +156,11 @@ def calendar(lang, url, esc, icon):
         lis = []
         for fr, de, key, kind in entries:
             badge = '<span class="tag tag-deadline">%s %s</span>' % (icon("alert"), l["deadline"]) if kind == "deadline" else ""
-            lis.append('<li class="cal-e%s">%s<p>%s</p><a class="more" href="%s">%s →</a></li>' % (
+            lis.append('<li class="cal-e%s">%s<p>%s</p><a class="more" href="%s">%s<svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>' % (
                 " is-deadline" if kind == "deadline" else "", badge, esc(fr if lang == "fr" else de), url(key), l["src"]))
         blocks.append('<li class="cal-p"><h2 class="cal-h">%s %s</h2><ul>%s</ul></li>' % (
             icon("cal"), esc(pfr if lang == "fr" else pde), "".join(lis)))
-    dur = "".join('<li><p>%s</p><a class="more" href="%s">%s →</a></li>' % (
+    dur = "".join('<li><p>%s</p><a class="more" href="%s">%s<svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>' % (
         esc(fr if lang == "fr" else de), url(key), l["src"]) for fr, de, key in DURATIONS)
     return ('<section class="sec"><div class="verify"><p><b>%s</b> %s</p></div>'
             '<ol class="calendar">%s</ol><h2>%s</h2><ul class="durations">%s</ul></section>') % (

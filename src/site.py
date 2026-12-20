@@ -7,8 +7,8 @@ navigation : aucune information administrative n'est écrite ici.
 """
 
 # Date de dernière vérification affichée en pied de chaque page.
-LAST_CHECK = {"fr": "décembre 2026", "de": "Dezember 2026"}
-LAST_CHECK_ISO = "2026-12"
+LAST_CHECK = {"fr": "octobre 2026", "de": "Oktober 2026"}
+LAST_CHECK_ISO = "2026-10"
 
 SITE = {
     "fr": {"name": "Guide de l’Isfatessien·ne", "short": "Guide ISFATES-DFHI",
