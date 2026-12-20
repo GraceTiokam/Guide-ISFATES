@@ -709,3 +709,10 @@ h1,h2,h3,h4,h5,.timeline b,.road b,.nc-t,.j-t,.tool b{overflow-wrap:normal;word-
 .keydate .kd-v{font:800 clamp(1.2rem,4vw,1.55rem)/1.15 var(--head);margin:.15em 0 .25em}
 .keydate .kd-n{font-size:.9rem}
 img[src$="faq_illu.svg"]{display:block;width:100%;max-width:420px;height:auto;margin-inline:auto}
+
+/* ---------- Fiches Masters ---------- */
+.facts-dl{display:grid;grid-template-columns:auto 1fr;gap:.35em .9em;margin:0;font-size:.93rem}
+.facts-dl dt{font:700 .85rem/1.5 var(--head);color:var(--ink-2)}
+.facts-dl dd{margin:0}
+@media (max-width:420px){.facts-dl{grid-template-columns:1fr}.facts-dl dd{margin-bottom:.4em}}
+.facts .card h4,.masters .card h4{display:flex;gap:8px;align-items:flex-start}

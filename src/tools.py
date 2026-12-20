@@ -58,6 +58,10 @@ GLOSSARY = [
 # Calendrier : (période FR, période DE, [(texte FR, texte DE, clé de page, type)])
 # type : "deadline" (échéance), "info"
 CALENDAR = [
+    ("Janvier", "Januar", [
+        ("15 janvier : date limite de candidature au Master Management européen de la construction (rentrée d’été).",
+         "15. Januar: Bewerbungsfrist für den Master Europäisches Baumanagement (Start im Sommersemester).", "master", "deadline"),
+    ]),
     ("Mars – avril", "März – April", [
         ("Demande de logement en ligne au Studierendenwerk Saarland, dès mars.",
          "Wohnungsantrag online beim Studierendenwerk Saarland, ab März.", "saar-logement", "info"),
@@ -73,6 +77,8 @@ CALENDAR = [
          "Campus France: Das Verfahren beginnt in der Regel um den Monat Mai.", "campus-france", "info"),
         ("31 mai : date limite de dépôt du dossier pour les étudiant·e·s du programme HITAS.",
          "31. Mai: Frist zur Einreichung für Studierende aus dem HITAS-Programm.", "compte-htw", "deadline"),
+        ("15 juin : date limite de candidature aux Masters du DFHI qui commencent au semestre d’hiver.",
+         "15. Juni: Bewerbungsfrist für die DFHI-Master mit Start im Wintersemester.", "master", "deadline"),
         ("TLS Contact : étape qui se déroule généralement entre le 15 mai et le 30 juin (voir les communications officielles de Campus France).",
          "TLS Contact: Dieser Schritt findet in der Regel zwischen dem 15. Mai und dem 30. Juni statt (siehe offizielle Mitteilungen von Campus France).", "tls", "info"),
         ("Après l’entretien Campus France : e-mail de fin d’instruction dans un délai maximum de 15 jours ouvrables.",
