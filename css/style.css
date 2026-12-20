@@ -310,7 +310,7 @@ details.acc .acc-body{padding:4px 22px 18px}
 .circle:first-child{margin-top:0}
 .circle.blue{background:var(--blue);color:#fff}
 .circle.navy{background:#002B8C;color:#fff}
-.circle.orange{background:var(--orange)}
+.circle.orange{background:var(--orange);color:var(--ink)}
 .circle.sm{width:78px;height:78px;font-size:1.8rem}
 
 /* Chapter cover (grid paper) */
