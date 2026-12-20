@@ -78,6 +78,10 @@ CALENDAR = [
         ("Après l’entretien Campus France : e-mail de fin d’instruction dans un délai maximum de 15 jours ouvrables.",
          "Nach dem Gespräch bei Campus France: E-Mail zum Abschluss der Prüfung innerhalb von höchstens 15 Werktagen.", "tls", "info"),
     ]),
+    ("Vacances entre la L1 et la L2", "Ferien zwischen L1 und L2", [
+        ("Visa pour l’Allemagne : fais ta demande pendant ces vacances. Compte environ 4 semaines à partir du rendez-vous, parfois plus.",
+         "Visum für Deutschland: Stelle deinen Antrag in diesen Ferien. Rechne mit etwa 4 Wochen ab dem Termin, manchmal länger.", "saar-visa", "deadline"),
+    ]),
     ("Août – septembre", "August – September", [
         ("Avant le 30 août : réinscription à l’UFA recommandée, notamment pour le contingent français qui souhaite bénéficier d’un préfinancement.",
          "Vor dem 30. August: Rückmeldung bei der DFH empfohlen, insbesondere für das französische Kontingent, das eine Vorfinanzierung erhalten möchte.", "metz-etudes", "info"),

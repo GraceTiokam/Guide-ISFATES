@@ -108,7 +108,7 @@ with open(os.path.join(ROOT, "src", "icons.svg"), encoding="utf-8") as f:
     SPRITE = {m.group(1): m.group(0) for m in re.finditer(r'<symbol id="([^"]+)".*?</symbol>', f.read(), re.S)}
 
 DECOR = {"team_illu.png", "dokumente_icon.png", "pruefung_illu.png", "apps_illu.jpg", "route_illu.jpg",
-         "absolventen_illu.jpg", "faq_illu.jpg", "reisekarte.jpg", "laptop_pass.jpg", "haende_pass.jpg",
+         "absolventen_illu.jpg", "faq_illu.svg", "reisekarte.jpg", "laptop_pass.jpg", "haende_pass.jpg",
          "pont_adolphe.jpg", "lemet_busse.jpg", "wohnheim.jpg", "saar_nacht.jpg", "intl_events.jpg",
          "htw_herbst.jpg", "diva_soirees.jpg", "diva_veranstaltungen.jpg", "diva_entdeckungen.jpg",
          "diva_rencontres.jpg", "europa_galerie.jpg", "st_johanner_markt.jpg", "saarbruecker_schloss.jpg",
@@ -409,7 +409,7 @@ def layout(lang, frm, key, title, desc, main_html, alt_key=None):
         '<link rel="icon" href="%(root)simages/logo_coqs.png">\n'
         '<link rel="preload" href="%(root)sfonts/league-spartan-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
         '<link rel="preload" href="%(root)sfonts/league-spartan-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
-        '<link rel="preload" href="%(root)sfonts/lora-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+        '<link rel="preload" href="%(root)sfonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
         '<link rel="stylesheet" href="%(root)sassets/css/site.css?v=%(v)s">\n'
         '<script>document.documentElement.classList.replace("no-js","js")</script>\n'
         '</head>\n<body data-page="%(key)s">\n%(sprite)s\n%(body)s\n'
