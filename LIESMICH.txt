@@ -42,7 +42,7 @@ build.py        Génère fr/, de/, l’index de recherche et index.html
 assets/css/site.css   Design system (couleurs, typo, composants), mobile d’abord
 assets/js/site.js     Menu, recherche (touche / ou Ctrl+K), listes à cocher,
                       onglets FAQ, visionneuse d’images, liens de section
-images/, fonts/       Images du guide Canva, polices League Spartan et Lora
+images/, fonts/       Images du guide Canva, polices League Spartan et Jost
 conception/     Dossier de conception (audit, arborescence, design system)
 src/_legacy/    Ancienne page unique (archive, sert à tools/migrate.py)
 

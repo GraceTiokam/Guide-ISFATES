@@ -191,7 +191,7 @@ PAGES = [
       slug={"fr": "sarrebruck/visa", "de": "saarbruecken/visum"},
       title={"fr": "Visa étudiant en Allemagne", "de": "Studentenvisum für Deutschland"},
       nav={"fr": "Visa pour l’Allemagne", "de": "Visum für Deutschland"},
-      desc={"fr": "Les étapes de la demande de visa.", "de": "Die Schritte zum Visum."},
+      desc={"fr": "À demander pendant les vacances entre la L1 et la L2.", "de": "In den Ferien zwischen L1 und L2 beantragen."},
       sections=["visum-deutschland"]),
     P(key="saar-installation", rubric="sarrebruck",
       slug={"fr": "sarrebruck/installation", "de": "saarbruecken/ankommen"},
