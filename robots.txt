@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gracetiokam.github.io/Guide-ISFATES/sitemap.xml

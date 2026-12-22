@@ -26,7 +26,8 @@ Ne jamais modifier fr/ ni de/ à la main : ces dossiers sont régénérés.
    (Python 3.9+, avec les paquets beautifulsoup4 et Pillow :
     pip install beautifulsoup4 Pillow)
 3. Vérifier en local, puis committer src/ ET les dossiers générés
-   (fr/, de/, assets/search-*.json, index.html).
+   (fr/, de/, assets/search-*.json, index.html, 404.html, sitemap.xml,
+   robots.txt).
 
 Mettre à jour la date « Dernière vérification » : src/site.py, LAST_CHECK.
 Calendrier et glossaire : src/tools.py (chaque entrée indique sa page source ;
@@ -37,6 +38,7 @@ Structure
 src/sections/   Contenus bilingues, un fragment par sujet
 src/site.py     Rubriques, pages, adresses FR/DE, titres de navigation
 src/tools.py    Glossaire, calendrier, légende des encadrés
+src/fiches.py   Fiches « En bref », public concerné, mots-clés de recherche
 src/icons.svg   Pictogrammes (<symbol id="i-…">) et drapeaux (f-fr, f-de…)
 build.py        Génère fr/, de/, l’index de recherche et index.html
 assets/css/site.css   Design system (couleurs, typo, composants), mobile d’abord
@@ -53,8 +55,22 @@ fragments qui ne sont rattachés à aucune page.
 Pictogrammes : <svg class="i" aria-hidden="true"><use href="#i-home"/></svg>
 Le build n’insère dans chaque page que les symboles qu’elle utilise.
 
-Encadrés : callout warn (attention / obligation), callout info (à savoir),
-callout ok (conseil), <div class="verify"> ou <span class="vtag"> (à vérifier).
+Encadrés (le build ajoute le libellé, ne pas le retaper) : callout seul
+(obligatoire), callout warn (attention), callout info (à savoir), callout ok
+(conseil), <div class="verify"> ou <span class="vtag"> (à vérifier).
+
+Listes à cocher : l’état est enregistré par position dans la liste. Ajouter les
+nouveaux éléments à la fin, ne jamais en insérer ni en réordonner. Le compteur
+« 0 / N » est calculé par le build.
+
+Images : après l’ajout d’une photo, lancer « python3 tools/webp.py ». Le build
+utilise la version WebP quand elle existe.
+
+Fiches : ne remplir "checked" qu’après avoir relu la source officielle. Une
+information non confirmée reste marquée « à vérifier ».
+
+Après une modification de site.css ou site.js : augmenter ASSET_V dans build.py.
+sitemap.xml, robots.txt et 404.html sont aussi générés par le build.
 
 Anciens liens : index.html redirige les anciennes adresses (…/#visum-frankreich,
 ?lang=fr) vers la nouvelle page, dans la langue choisie ou celle du navigateur.
