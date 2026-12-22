@@ -292,19 +292,28 @@
   dlg.innerHTML = '<div class="search-box" role="dialog" aria-modal="true" aria-label="' + t('Rechercher dans le guide', 'Im Leitfaden suchen') + '">' +
     '<div class="search-field">' + icon('search') +
     '<input type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list" ' +
-    'aria-label="' + t('Rechercher dans le guide', 'Im Leitfaden suchen') + '" placeholder="' + t('Visa, CAF, logement…', 'Visum, CAF, Wohnung …') + '">' +
+    'aria-label="' + t('Rechercher dans le guide', 'Im Leitfaden suchen') + '" placeholder="' + t('Visa, CAF, 101 000…', 'Visum, CAF, 101 000 …') + '">' +
     '<button type="button" class="tb-btn search-close" aria-label="' + t('Fermer', 'Schließen') + '">' + icon('x') + '</button></div>' +
     '<ul class="search-results" id="searchResults" role="listbox" aria-label="' + t('Résultats', 'Ergebnisse') + '"></ul>' +
+    '<p class="sr-only" role="status"></p>' +
     '<div class="search-hint">' + t('↑ ↓ pour choisir · Entrée pour ouvrir · Échap pour fermer', '↑ ↓ zum Auswählen · Enter zum Öffnen · Esc zum Schließen') + '</div></div>';
   body.appendChild(dlg);
-  var sInput = dlg.querySelector('input'), sList = dlg.querySelector('.search-results'), sClose = dlg.querySelector('.search-close');
+  var sInput = dlg.querySelector('input'), sList = dlg.querySelector('.search-results'), sClose = dlg.querySelector('.search-close'), sStatus = dlg.querySelector('[role=status]');
   var index = null, loading = null, sReturn = null, sSel = 0;
-  function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘ʼ]/g, "'").replace(/[\u00a0\u202f\u2009]/g, ' '); }
+  /* « 101 000 », « 101.000 » et « 101000 » sont équivalents */
+  function digits(s) { return s.replace(/(\d)[ .](?=\d{3}(?!\d))/g, '$1'); }
+  var STOP = ' le la les l un une des de du d a au aux en et ou est sur pour dans par mon ma mes ton ta tes je tu qu que quel quelle quels quelles combien coute comment der die das den dem ein eine einen und oder ist im in an am auf fur zu zum zur mit von vom mein meine ich wie viel kostet was wann wo ';
+  function terms(s) {
+    var all = digits(norm(s)).split(/[^a-z0-9ß&€œæ.@-]+/).map(function (w) { return w.replace(/^[.-]+|[.-]+$/g, ''); }).filter(Boolean);
+    var kept = all.filter(function (w) { return STOP.indexOf(' ' + w + ' ') < 0; });
+    return kept.length ? kept : all;
+  }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function loadIndex() {
     if (index || loading) return loading;
     loading = fetch(BASE + 'assets/search-' + LANG + '.json').then(function (r) { return r.json(); }).then(function (data) {
-      index = data.map(function (it) { it.nt = norm(it.t + ' ' + it.p); it.nx = norm(it.x); return it; });
+      index = data.map(function (it) { it.nt = norm(it.t + ' ' + it.p); it.nx = norm(it.x); it.nk = digits(norm(it.k || '')); it.nd = digits(it.nx); return it; });
       render();
     }).catch(function () {
       sList.innerHTML = '<li class="search-empty">' + t('Recherche indisponible hors connexion.', 'Suche offline nicht verfügbar.') + '</li>';
@@ -312,43 +321,53 @@
     return loading;
   }
   function snippet(it, q) {
-    var i = q ? it.nx.indexOf(q) : -1;
-    if (i < 0) return esc(it.x.slice(0, 120)) + '…';
-    var start = Math.max(0, i - 50);
-    return (start > 0 ? '…' : '') + esc(it.x.slice(start, i)) + '<mark>' + esc(it.x.slice(i, i + q.length)) + '</mark>' + esc(it.x.slice(i + q.length, i + q.length + 80)) + '…';
+    var m = q && new RegExp(/^\d{4,}$/.test(q) ? q.split('').join('[ .]?') : q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).exec(it.nx);
+    if (!m) return esc(it.x.slice(0, 120)) + (it.x.length > 120 ? '…' : '');
+    var i = m.index, end = i + m[0].length, start = Math.max(0, i - 50);
+    return (start > 0 ? '…' : '') + esc(it.x.slice(start, i)) + '<mark>' + esc(it.x.slice(i, end)) + '</mark>' + esc(it.x.slice(end, end + 80)) + (end + 80 < it.x.length ? '…' : '');
+  }
+  function match(it, w) {
+    var s = it.nt.indexOf(w) >= 0 ? 10 : 0;
+    if (it.nk && (' ' + it.nk).search('[^a-z0-9]' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) >= 0) s += 6;
+    var n = it.nd.split(w).length - 1;
+    return s + (n ? Math.min(5, n) : 0);
   }
   function render() {
     if (!index) { sList.innerHTML = '<li class="search-empty">…</li>'; return; }
-    var q = norm(sInput.value.trim());
-    if (!q) {
+    var words = terms(sInput.value), res = [];
+    sStatus.textContent = ''; sInput.removeAttribute('aria-activedescendant');
+    if (!words.length) {
       sList.innerHTML = '<li class="search-empty">' + t('Tape un mot : visa, CAF, logement, Anmeldung…', 'Gib ein Wort ein: Visum, CAF, Wohnung, Anmeldung …') + '</li>';
       return;
     }
-    var words = q.split(/\s+/), res = [];
     index.forEach(function (it) {
       var score = 0, ok = true;
       words.forEach(function (w) {
-        if (it.nt.indexOf(w) >= 0) score += 10;
-        else if (it.nx.indexOf(w) >= 0) score += 1 + Math.min(4, it.nx.split(w).length - 2);
-        else ok = false;
+        var s = match(it, w) || (w.length > 4 && /[sx]$/.test(w) ? match(it, w.slice(0, -1)) : 0);
+        if (s) score += s; else ok = false;
       });
       if (ok) res.push({ it: it, score: score });
     });
     res.sort(function (a, b) { return b.score - a.score; });
     sSel = 0;
     if (!res.length) {
-      sList.innerHTML = '<li class="search-empty">' + esc(t('Aucun résultat pour « ' + sInput.value + ' »', 'Keine Treffer für „' + sInput.value + '“')) + '</li>';
+      sList.innerHTML = '<li class="search-empty">' + esc(t('Aucun résultat pour « ' + sInput.value + ' ». Essaie un seul mot ou un sigle.', 'Keine Treffer für „' + sInput.value + '“. Versuche es mit einem einzelnen Wort oder einer Abkürzung.')) + '</li>';
+      sStatus.textContent = t('Aucun résultat', 'Keine Treffer');
       return;
     }
     sList.innerHTML = res.slice(0, 30).map(function (r, i) {
-      return '<li><a href="' + BASE + r.it.u + '" role="option" aria-selected="' + (i === 0) + '">' + icon('right') +
+      return '<li role="presentation"><a id="sr-' + i + '" tabindex="-1" href="' + BASE + r.it.u + '" role="option" aria-selected="' + (i === 0) + '">' + icon('right') +
         '<span><b>' + esc(r.it.t) + '</b>' + (r.it.p !== r.it.t ? '<em>' + esc(r.it.p) + '</em>' : '') + '<small>' + snippet(r.it, words[0]) + '</small></span></a></li>';
     }).join('');
+    sInput.setAttribute('aria-activedescendant', 'sr-0');
+    var n = Math.min(30, res.length);
+    sStatus.textContent = t(n + (n > 1 ? ' résultats' : ' résultat'), n + ' Treffer');
   }
   function moveSel(d) {
     var as = $$('a', sList); if (!as.length) return;
     sSel = (sSel + d + as.length) % as.length;
     as.forEach(function (a, i) { a.setAttribute('aria-selected', i === sSel ? 'true' : 'false'); });
+    sInput.setAttribute('aria-activedescendant', as[sSel].id);
     as[sSel].scrollIntoView({ block: 'nearest' });
   }
   function openSearch() {

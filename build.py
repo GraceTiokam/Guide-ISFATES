@@ -28,9 +28,11 @@ def _load(name):
 
 CFG = _load("site")
 TOOLS = _load("tools")
+FICHE = _load("fiches")
+BASE_URL = "https://gracetiokam.github.io/Guide-ISFATES/"
 LANGS = ("fr", "de")
 OTHER = {"fr": "de", "de": "fr"}
-ASSET_V = "1"
+ASSET_V = "2"
 
 T = {
     "fr": {
@@ -38,11 +40,12 @@ T = {
         "search": "Rechercher", "search_ph": "Rechercher dans le guide…",
         "switch": "Deutsch", "switch_lbl": "Diese Seite auf Deutsch",
         "on_page": "Sur cette page", "in_rubric": "Dans cette rubrique",
-        "prev": "Précédent", "next": "Suivant", "checked": "Dernière vérification",
+        "prev": "Page précédente", "next": "Page suivante", "prev_s": "Étape précédente", "next_s": "Étape suivante",
+        "back": "Retour au parcours", "pager": "Page précédente et page suivante", "checked": "Dernière vérification",
         "disclaimer": "Informations données à titre indicatif : vérifie montants, délais et procédures sur les sites officiels avant chaque démarche.",
         "breadcrumb": "Fil d’Ariane", "mainnav": "Navigation principale",
         "footer_nav": "Plan du site", "tools": "Outils", "top": "Haut de page",
-        "where": "Où en es-tu ?", "where_sub": "Choisis ta situation, le guide te montre par où commencer.",
+        "where": "Où en es-tu ?", "where_sub": "Sept phases, de la candidature au Master : choisis la tienne.",
         "rubrics": "Toutes les rubriques", "steps": "étapes", "open": "Ouvrir",
         "legend": "Légende des encadrés", "photo": "Photo",
         "start": "Commencer", "see_all": "Voir toute la rubrique",
@@ -53,11 +56,12 @@ T = {
         "search": "Suchen", "search_ph": "Im Leitfaden suchen …",
         "switch": "Français", "switch_lbl": "Cette page en français",
         "on_page": "Auf dieser Seite", "in_rubric": "In diesem Bereich",
-        "prev": "Zurück", "next": "Weiter", "checked": "Zuletzt geprüft",
+        "prev": "Vorherige Seite", "next": "Nächste Seite", "prev_s": "Vorherige Etappe", "next_s": "Nächste Etappe",
+        "back": "Zurück zur Übersicht", "pager": "Vorherige und nächste Seite", "checked": "Zuletzt geprüft",
         "disclaimer": "Angaben ohne Gewähr: Beträge, Fristen und Verfahren vor jedem Schritt auf den offiziellen Websites prüfen.",
         "breadcrumb": "Brotkrumennavigation", "mainnav": "Hauptnavigation",
         "footer_nav": "Seitenübersicht", "tools": "Werkzeuge", "top": "Nach oben",
-        "where": "Wo stehst du gerade?", "where_sub": "Wähle deine Situation – der Leitfaden zeigt dir, wo du anfängst.",
+        "where": "Wo stehst du gerade?", "where_sub": "Sieben Phasen von der Bewerbung bis zum Master: Wähle deine aus.",
         "rubrics": "Alle Bereiche", "steps": "Etappen", "open": "Öffnen",
         "legend": "Legende", "photo": "Foto",
         "start": "Loslegen", "see_all": "Ganzen Bereich ansehen",
@@ -178,6 +182,9 @@ def fix_style(st):
         st = rx.sub(rep, st)
     return st.strip().strip(";").strip()
 
+CALLOUT = {"fr": {"must": "Obligatoire", "warn": "Attention", "info": "À savoir", "ok": "Conseil"},
+           "de": {"must": "Pflicht", "warn": "Achtung", "info": "Gut zu wissen", "ok": "Tipp"}}
+
 def localize(soup, lang):
     other = OTHER[lang]
     for el in soup.select('[lang="%s"]' % other):
@@ -233,6 +240,18 @@ def rewrite(soup, lang, frm, page_key):
             cls.append("qr-img")
         if cls:
             img["class"] = cls
+    for c in soup.select("[data-count-for]"):
+        lst = soup.select_one('.todo[data-key="%s"]' % c["data-count-for"])
+        if lst is None:
+            sys.exit("Compteur sans liste : %s" % c["data-count-for"])
+        c.string = "0 / %d" % len(lst.select("input[type=checkbox]"))
+    for co in soup.select(".callout"):
+        kind = next((k for k in ("warn", "info", "ok") if k in co["class"]), "must")
+        box = next((c for c in co.find_all(["p", "div"], recursive=False)), None)
+        if box is not None:
+            lab = soup.new_tag("strong", attrs={"class": "co-l"})
+            lab.string = CALLOUT[lang][kind]
+            box.insert(0, lab)
     for el in soup.select(".hand"):
         el["class"] = [c for c in el["class"] if c != "hand"] + ["note"]
     for el in soup.select(".torn"):
@@ -301,11 +320,10 @@ def rubric_pages(rk):
 NAV_GROUPS = [
     ("cursus", None), ("candidature", None), ("visa-france", None),
     ("live", ["metz", "sarrebruck", "luxembourg"]),
-    ("money", ["argent", "sante"]),
+    ("argent", None), ("sante", None),
     ("stage-master", None), ("aide", None),
 ]
-NAV_LABEL = {"live": {"fr": "Vivre sur place", "de": "Vor Ort leben"},
-             "money": {"fr": "Argent & santé", "de": "Geld & Gesundheit"}}
+NAV_LABEL = {"live": {"fr": "Vivre sur place", "de": "Vor Ort leben"}}
 
 def nav_html(lang, frm, cur_key, drawer=False):
     t = T[lang]
@@ -364,17 +382,17 @@ def footer_html(lang, frm):
             esc(labels[lang]), "".join('<li><a href="%s">%s</a></li>' % (page_url(p["key"], lang, frm), esc(p["nav"][lang])) for p in pages)))
     return (
         '<footer class="site-footer"><div class="wrap">'
-        '<div class="f-top"><a class="f-brand" href="%s"><img src="%simages/logo_coqs.png" alt="" width="48" height="38">'
+        '<div class="f-top"><a class="f-brand" href="%s"><img src="%simages/logo_coqs-192.png" alt="" width="48" height="38">'
         '<span>%s<small>ISFATES-DFHI · Université de Lorraine · htw saar</small></span></a>'
         '<p class="f-areas">Management <span class="dot o"></span> %s <span class="dot b"></span> %s</p></div>'
         '<nav class="f-nav" aria-label="%s">%s</nav>'
         '<p class="f-note">%s %s</p>'
-        '<p class="f-meta"><span>%s : %s</span> <a href="https://www.dfhi-isfates.eu" rel="noopener" target="_blank">www.dfhi-isfates.eu %s</a></p>'
+        '<p class="f-meta"><span>%s%s %s</span> <a href="https://www.dfhi-isfates.eu" rel="noopener" target="_blank">www.dfhi-isfates.eu %s</a></p>'
         '</div></footer>'
     ) % (page_url("home", lang, frm), root, esc(CFG.SITE[lang]["name"]),
          "Ingénierie" if lang == "fr" else "Ingenieurwesen", "Informatique" if lang == "fr" else "Informatik",
          t["footer_nav"], "".join(cols), icon("alert"), esc(t["disclaimer"]),
-         t["checked"], CFG.LAST_CHECK[lang], icon("ext"))
+         t["checked"], " :" if lang == "fr" else ":", CFG.LAST_CHECK[lang], icon("ext"))
 
 def layout(lang, frm, key, title, desc, main_html, alt_key=None):
     t = T[lang]
@@ -382,16 +400,17 @@ def layout(lang, frm, key, title, desc, main_html, alt_key=None):
     other = OTHER[lang]
     alt_key = alt_key or key
     alt_url = page_url(alt_key, other, frm)
+    abs_url = {l: BASE_URL + page_path(alt_key, l)[:-len("index.html")] for l in LANGS}
     head_title = title + " | " + CFG.SITE[lang]["short"] if key != "home" else CFG.SITE[lang]["name"] + " – " + CFG.SITE[lang]["tag"] + " | ISFATES-DFHI"
     chrome = (
         '<a class="skip" href="#main">%(skip)s</a>'
         '<header class="topbar"><div class="tb-in">'
-        '<a class="brand" href="%(home)s" aria-label="%(short)s – %(homet)s"><img src="%(root)simages/logo_coqs.png" alt="" width="40" height="31">'
+        '<a class="brand" href="%(home)s"><img src="%(root)simages/logo_coqs-192.png" alt="" width="40" height="31">'
         '<span class="brand-t">%(short)s<small>%(tag)s</small></span></a>'
         '<nav class="mainnav" aria-label="%(mainnav)s">%(nav)s</nav>'
         '<div class="tb-act">'
         '<button type="button" class="tb-btn search-btn" data-search aria-label="%(search)s">%(isearch)s<span class="lbl">%(search)s</span><kbd>/</kbd></button>'
-        '<a class="tb-btn lang-btn" href="%(alt)s" hreflang="%(other)s" lang="%(other)s" aria-label="%(switch_lbl)s" data-lang-link="%(other)s">%(OTHER)s</a>'
+        '<a class="tb-btn lang-btn" href="%(alt)s" hreflang="%(other)s" lang="%(other)s" title="%(switch_lbl)s" data-lang-link="%(other)s">%(OTHER)s<span class="sr-only"> – %(switch_lbl)s</span></a>'
         '<button type="button" class="tb-btn menu-btn" aria-expanded="false" aria-controls="drawer" aria-label="%(menu)s">%(imenu)s<span class="lbl">%(menu)s</span></button>'
         '</div></div></header>'
         '<div class="drawer" id="drawer" hidden><div class="drawer-in">'
@@ -411,8 +430,13 @@ def layout(lang, frm, key, title, desc, main_html, alt_key=None):
         '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         '<title>%(title)s</title>\n<meta name="description" content="%(desc)s">\n'
         '<meta name="theme-color" content="#FFD320">\n'
-        '<link rel="alternate" hreflang="%(other)s" href="%(alt)s">\n'
-        '<link rel="icon" href="%(root)simages/logo_coqs.png">\n'
+        '<link rel="canonical" href="%(url)s">\n'
+        '<link rel="alternate" hreflang="fr" href="%(url_fr)s">\n<link rel="alternate" hreflang="de" href="%(url_de)s">\n'
+        '<link rel="alternate" hreflang="x-default" href="%(base)s">\n'
+        '<meta property="og:type" content="website">\n<meta property="og:title" content="%(title)s">\n'
+        '<meta property="og:description" content="%(desc)s">\n<meta property="og:url" content="%(url)s">\n'
+        '<meta property="og:image" content="%(base)simages/cover_students.jpg">\n<meta property="og:locale" content="%(loc)s">\n'
+        '<link rel="icon" href="%(root)simages/logo_coqs-192.png">\n'
         '<link rel="preload" href="%(root)sfonts/league-spartan-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
         '<link rel="preload" href="%(root)sfonts/league-spartan-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
         '<link rel="preload" href="%(root)sfonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
@@ -421,7 +445,8 @@ def layout(lang, frm, key, title, desc, main_html, alt_key=None):
         '</head>\n<body data-page="%(key)s">\n%(sprite)s\n%(body)s\n'
         '<script src="%(root)sassets/js/site.js?v=%(v)s" defer></script>\n</body>\n</html>\n'
     ) % dict(lang=lang, root=root, title=esc(head_title), desc=esc(desc), other=other, alt=alt_url,
-             v=ASSET_V, key=key, sprite=sprite_for(body), body=body)
+             url=abs_url[lang], url_fr=abs_url["fr"], url_de=abs_url["de"], base=BASE_URL,
+             loc="fr_FR" if lang == "fr" else "de_DE", v=ASSET_V, key=key, sprite=sprite_for(body), body=body)
     return page
 
 # --------------------------------------------------------------------------
@@ -449,14 +474,16 @@ def pager(lang, frm, p):
     if i > 0:
         q = seq[i - 1]
         out.append('<a class="pg prev" href="%s" rel="prev">%s<span><small>%s</small>%s</span></a>' % (
-            page_url(q["key"], lang, frm), icon("chevl"), t["prev"], esc(q["title"][lang])))
+            page_url(q["key"], lang, frm), icon("chevl"), t["prev_s" if q.get("step") and p.get("step") else "prev"], esc(q["title"][lang])))
     else:
         out.append("<span></span>")
     if i < len(seq) - 1:
         q = seq[i + 1]
         out.append('<a class="pg next" href="%s" rel="next"><span><small>%s</small>%s</span>%s</a>' % (
-            page_url(q["key"], lang, frm), t["next"], esc(q["title"][lang]), icon("chevr")))
-    return '<nav class="pager" aria-label="%s / %s">%s</nav>' % (t["prev"], t["next"], "".join(out))
+            page_url(q["key"], lang, frm), t["next_s" if q.get("step") else "next"], esc(q["title"][lang]), icon("chevr")))
+    if p.get("step"):
+        out.append('<a class="pg-back" href="%s">%s %s</a>' % (page_url("candidature", lang, frm), icon("clipboard"), t["back"]))
+    return '<nav class="pager" aria-label="%s">%s</nav>' % (t["pager"], "".join(out))
 
 def rubric_cards(lang, frm, rk, exclude=None, cls="cards"):
     out = []
@@ -469,6 +496,73 @@ def rubric_cards(lang, frm, rk, exclude=None, cls="cards"):
     return '<ul class="%s">%s</ul>' % (cls, "".join(out))
 
 SEARCH = {"fr": [], "de": []}
+
+def audience_html(key, lang):
+    aud = FICHE.AUDIENCE.get(key)
+    if not aud:
+        return ""
+    i = 1 if lang == "fr" else 2
+    return '<ul class="aud" aria-label="%s">%s</ul>' % (FICHE.LABELS[lang]["aud"], "".join(
+        "<li>%s%s</li>" % (flag(a[0]) if a[0] else icon("users"), esc(a[i])) for a in aud))
+
+def search_extra(key, lang):
+    f, i = FICHE.FICHES.get(key, {}), 0 if lang == "fr" else 1
+    return " ".join([FICHE.KEYWORDS.get(key, "")] + [f[k][i] for k in ("what", "when", "where", "docs", "cost", "result") if k in f]
+                    + [a[i + 1] for a in FICHE.AUDIENCE.get(key, [])]).strip()
+
+def page_checked(key):
+    f = FICHE.FICHES.get(key, {})
+    return CFG.LAST_CHECK if f.get("partial") else f.get("checked", CFG.LAST_CHECK)
+
+def fiche_html(key, lang):
+    """Résumé « En bref » des pages de démarche (src/fiches.py)."""
+    f = FICHE.FICHES.get(key)
+    if not f:
+        return ""
+    l, i = FICHE.LABELS[lang], 0 if lang == "fr" else 1
+    rows = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (l[k], esc(f[k][i]))
+                   for k in ("what", "when", "where", "docs", "cost", "result") if k in f)
+    links = "".join('<li><a href="%s" target="_blank" rel="noopener">%s%s</a></li>' % (esc(u), esc((fr, de)[i]), icon("ext"))
+                    for u, fr, de in f["src"])
+    note = "%s %s" % (l["checked"], f["checked"][lang]) if f.get("checked") else l["unchecked"]
+    return ('<section class="fiche" aria-labelledby="fiche-t"><h2 id="fiche-t">%s</h2><dl>%s</dl>'
+            '<div class="fiche-src"><b>%s</b> <span>(%s)</span><ul>%s</ul></div></section>') % (
+        l["title"], rows, l["open"], note, links)
+
+def typo(html, fr):
+    """Espaces insécables dans le texte affiché (jamais dans les balises ni les scripts)."""
+    parts = re.split(r"(<script.*?</script>|<[^>]+>)", html, flags=re.S)
+    for i in range(0, len(parts), 2):
+        s = re.sub(r"\b(Étapes?|étapes?|Etappen?) (?=\d)", "\\1\u00a0", parts[i])
+        if fr:
+            s = re.sub(r"« ", "«\u00a0", s)
+            s = re.sub(r" (?=[»:;?!])", "\u00a0", s)
+            s = re.sub(r"(?<=[a-zàâçéèêîôû]):(?=\s|$)", "\u00a0:", s)
+        parts[i] = s
+    return "".join(parts)
+
+def use_webp(html):
+    """Remplace src="…/images/x.jpg|png" par la version WebP quand elle existe (tools/webp.py)."""
+    def sub(m):
+        return m.group(1) + ".webp" if os.path.exists(os.path.join(ROOT, "images", m.group(2) + ".webp")) else m.group(0)
+    return re.sub(r'((?<=\ssrc=")(?:\.\./)*images/([\w-]+))\.(?:jpg|png)(?=")', sub, html)
+
+def heading_levels(html, single):
+    """Hiérarchie des titres lue par les lecteurs d'écran, sans changer l'apparence :
+    pas de saut de niveau, et h3 = niveau 2 sur les pages à section unique."""
+    prev = 1
+    def sub(m):
+        nonlocal prev
+        n = int(m.group(1))
+        lvl = min(n - 1 if single and n > 2 else n, prev + 1)
+        prev = lvl
+        return m.group(0) if lvl == n else '<h%d aria-level="%d"' % (n, lvl)
+    return re.sub(r"<h([2-6])(?=[\s>])", sub, html)
+
+def shorten(s, n=160):
+    if len(s) <= n:
+        return s
+    return s[:n - 1].rsplit(" ", 1)[0].rstrip(" ,;:–—") + "…"
 
 def text_of(el):
     c = BeautifulSoup(str(el), "html.parser")
@@ -511,7 +605,7 @@ def render_page(p, lang):
         SEARCH[lang].append({
             "u": page_url(p["key"], lang, "x") .replace("../", "", 1) + "#" + s["id"],
             "t": s["title_txt"] or p["title"][lang], "p": p["title"][lang],
-            "x": text_of(body) if body else "",
+            "x": text_of(body) if body else "", "k": search_extra(p["key"], lang) if i == 0 else "",
         })
     first = secs[0] if secs else None
     lead_txt = (first["lead"] if first and first["lead"] else "") or p.get("intro", {}).get(lang, "")
@@ -529,10 +623,10 @@ def render_page(p, lang):
         cc = RUB[p["rubric"]][4]
         kicker = '<p class="page-k">%s %s</p>' % (flag(cc) if cc else icon(RUB[p["rubric"]][3]), esc(RUB[p["rubric"]][1][lang]))
     header = ('<header class="page-h%s"><div class="wrap ph-in"><div class="ph-text">%s%s<h1>%s</h1>%s'
-              '<p class="checked">%s %s : %s</p></div>%s</div></header>') % (
+              '%s<p class="checked">%s %s%s %s</p></div>%s</div></header>') % (
         " has-photo" if hero else "", breadcrumb(lang, frm, p), kicker, esc(p["title"][lang]),
-        '<p class="page-lead">%s</p>' % lead_txt if lead_txt else "", icon("check"), t["checked"],
-        CFG.LAST_CHECK[lang], hero)
+        '<p class="page-lead">%s</p>' % lead_txt if lead_txt else "", audience_html(p["key"], lang), icon("check"), t["checked"], " :" if lang == "fr" else ":",
+        page_checked(p["key"])[lang], hero)
     # sommaire
     toc_html = ""
     if len(toc) > 1:
@@ -555,8 +649,14 @@ def render_page(p, lang):
             esc(RUB[p["rubric"]][1][lang]), rubric_cards(lang, frm, p["rubric"], exclude=p["key"]))
     if p.get("special") == "glossary":
         parts.append(TOOLS.glossary(lang, lambda k: page_url(k, lang, frm), esc))
+        for term, dfr, dde, _ in TOOLS.GLOSSARY:
+            SEARCH[lang].append({"u": "%s/%s/#l-%s" % (lang, p["slug"][lang], term[0].upper()), "t": term,
+                                 "p": p["title"][lang], "x": dfr if lang == "fr" else dde})
     if p.get("special") == "calendar":
         parts.append(TOOLS.calendar(lang, lambda k: page_url(k, lang, frm), esc, icon))
+        for pfr, pde, entries in TOOLS.CALENDAR:
+            SEARCH[lang].append({"u": "%s/%s/" % (lang, p["slug"][lang]), "t": pfr if lang == "fr" else pde,
+                                 "p": p["title"][lang], "x": " ".join(e[0 if lang == "fr" else 1] for e in entries)})
     if p["key"] == "visa-france":
         extra = '<section class="sec hub-next">%s</section>' % rubric_cards(lang, frm, "visa-france", exclude=p["key"], cls="cards steps-cards")
     if p["key"] in ("metz", "sarrebruck", "luxembourg"):
@@ -567,23 +667,37 @@ def render_page(p, lang):
             page_url("contacts", lang, frm), icon("users"), esc(BY_KEY["contacts"]["title"][lang]),
             esc(BY_KEY["contacts"]["desc"][lang]), icon("chevc", "i go"))
     main = header + ('<div class="wrap layout%s"><div class="content">%s%s%s%s</div>%s</div>' % (
-        " has-side" if side else "", mtoc, "".join(parts), extra, pager(lang, frm, p),
+        " has-side" if side else "", fiche_html(p["key"], lang) + mtoc, heading_levels("".join(parts), not multi), extra, pager(lang, frm, p),
         '<aside class="side" aria-label="%s">%s</aside>' % (t["on_page"], side) if side else ""))
-    desc = (BeautifulSoup(lead_txt, "html.parser").get_text(" ", strip=True) if lead_txt else p["desc"][lang])[:300]
+    desc = (BeautifulSoup(lead_txt, "html.parser").get_text(" ", strip=True) if lead_txt else p["desc"][lang])
+    desc = shorten(re.sub(r"\s+", " ", desc))
     return layout(lang, frm, p["key"], p["title"][lang], desc, main)
 
 # --------------------------------------------------------------------------
 # Accueil
 # --------------------------------------------------------------------------
 JOURNEYS = [
-    ("candidature", "clipboard", {"fr": "Je prépare ma candidature", "de": "Ich bereite meine Bewerbung vor"},
+    ("candidature", "clipboard", {"fr": "Avant le départ", "de": "Vor der Abreise"},
+     {"fr": "Je prépare ma candidature", "de": "Ich bereite meine Bewerbung vor"},
      {"fr": "Admis·e en L1 et encore dans ton pays : les étapes 1 à 4.", "de": "Zugelassen für das 1. Jahr und noch im Heimatland: Etappen 1 bis 4."}),
-    ("visa-france", "passport", {"fr": "Je demande mon visa", "de": "Ich beantrage mein Visum"},
-     {"fr": "Campus France, TLS Contact, France-Visas : les étapes 5 à 9.", "de": "Campus France, TLS Contact, France-Visas: Etappen 5 bis 9."}),
-    ("metz", "plane", {"fr": "J’arrive à Metz", "de": "Ich komme in Metz an"},
-     {"fr": "Logement, banque, démarches : par quoi commencer.", "de": "Wohnung, Bank, Behörden: womit du anfängst."}),
-    ("changer-pays", "transfer", {"fr": "Je change de pays", "de": "Ich wechsle das Land"},
-     {"fr": "Départ pour Sarrebruck ou Luxembourg : ce qui change.", "de": "Wechsel nach Saarbrücken oder Luxemburg: was sich ändert."}),
+    ("visa-france", "passport", {"fr": "Préparation administrative", "de": "Behördliche Vorbereitung"},
+     {"fr": "Je demande mon visa", "de": "Ich beantrage mein Visum"},
+     {"fr": "Campus France, entretien, France-Visas : les étapes 5 à 9.", "de": "Campus France, Gespräch, France-Visas: Etappen 5 bis 9."}),
+    ("metz", "plane", {"fr": "Arrivée en France", "de": "Ankunft in Frankreich"},
+     {"fr": "J’arrive à Metz", "de": "Ich komme in Metz an"},
+     {"fr": "Les 9 étapes des premières semaines, dans l’ordre.", "de": "Die 9 Schritte der ersten Wochen, der Reihe nach."}),
+    ("metz-demarches", "home", {"fr": "Installation", "de": "Einrichten"},
+     {"fr": "Je fais mes démarches", "de": "Ich erledige die Behördengänge"},
+     {"fr": "Valider le visa, assurance maladie, CAF.", "de": "Visum validieren, Krankenversicherung, CAF."}),
+    ("metz-vie", "users", {"fr": "Vie étudiante", "de": "Studierendenleben"},
+     {"fr": "Je découvre la vie à Metz", "de": "Ich entdecke das Leben in Metz"},
+     {"fr": "La DIVA, les événements, les bonnes adresses.", "de": "Die DIVA, Veranstaltungen, gute Adressen."}),
+    ("changer-pays", "transfer", {"fr": "Mobilité", "de": "Mobilität"},
+     {"fr": "Je pars en Allemagne ou au Luxembourg", "de": "Ich gehe nach Deutschland oder Luxemburg"},
+     {"fr": "Sarrebruck pour la plupart des filières, Luxembourg pour le génie civil.", "de": "Saarbrücken für die meisten Studiengänge, Luxemburg für Bauingenieurwesen."}),
+    ("stage", "briefcase", {"fr": "Poursuite d’études", "de": "Wie es weitergeht"},
+     {"fr": "Je prépare mon stage ou mon Master", "de": "Ich plane Praktikum oder Master"},
+     {"fr": "Stage du semestre 6, puis les cinq Masters du DFHI.", "de": "Praktikum im 6. Semester, danach die fünf DFHI-Master."}),
 ]
 
 def render_home(lang):
@@ -611,9 +725,9 @@ def render_home(lang):
          icon("search"), t["search_ph"].rstrip("…").rstrip(" …"), page_url("calendrier", lang, frm), icon("cal"),
          esc(BY_KEY["calendrier"]["nav"][lang]), root)
     jr = []
-    for i, (k, ic, ttl, d) in enumerate(JOURNEYS):
-        jr.append('<li><a class="journey" href="%s"><span class="j-n">%d</span>%s<span class="j-t">%s</span><span class="j-d">%s</span>%s</a></li>' % (
-            page_url(k, lang, frm), i + 1, icon(ic, "i j-i"), esc(ttl[lang]), esc(d[lang]), icon("arrow", "i j-go")))
+    for i, (k, ic, ph, ttl, d) in enumerate(JOURNEYS):
+        jr.append('<li><a class="journey" href="%s"><span class="j-n">%d</span>%s<span class="j-t"><small>%s</small>%s</span><span class="j-d">%s</span>%s</a></li>' % (
+            page_url(k, lang, frm), i + 1, icon(ic, "i j-i"), esc(ph[lang]), esc(ttl[lang]), esc(d[lang]), icon("arrow", "i j-go")))
     journeys = ('<section class="home-sec where" aria-labelledby="where-t"><div class="wrap"><h2 id="where-t">%s</h2>'
                 '<p class="sub">%s</p><ol class="journeys">%s</ol></div></section>') % (t["where"], t["where_sub"], "".join(jr))
     rb = []
@@ -671,16 +785,45 @@ def render_root():
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         '<title>Guide de l’Isfatessien·ne · Leitfaden | ISFATES-DFHI</title>\n'
         '<meta name="description" content="Guide pratique ISFATES-DFHI pour les étudiant·e·s hors UE · Praktischer Leitfaden für Studierende aus Nicht-EU-Ländern.">\n'
-        '<link rel="alternate" hreflang="fr" href="fr/">\n<link rel="alternate" hreflang="de" href="de/">\n'
-        '<link rel="icon" href="images/logo_coqs.png">\n'
+        '<link rel="canonical" href="' + BASE_URL + '">\n'
+        '<link rel="alternate" hreflang="fr" href="' + BASE_URL + 'fr/">\n<link rel="alternate" hreflang="de" href="' + BASE_URL + 'de/">\n'
+        '<link rel="alternate" hreflang="x-default" href="' + BASE_URL + '">\n'
+        '<link rel="icon" href="images/logo_coqs-192.png">\n'
         '<style>body{font:18px/1.5 system-ui,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;background:#FFD320;color:#131313}'
         'main{text-align:center;padding:24px}a{display:inline-block;margin:8px;padding:14px 22px;border-radius:12px;background:#131313;color:#fff;text-decoration:none;font-weight:700}</style>\n'
         '<script>%s</script>\n</head>\n<body><main><h1>Guide ISFATES-DFHI</h1>'
         '<p><a href="fr/" hreflang="fr" lang="fr">Français</a><a href="de/" hreflang="de" lang="de">Deutsch</a></p></main></body>\n</html>\n'
     ) % js
 
+def render_404():
+    # servie par GitHub Pages pour toute adresse inconnue : chemins absolus obligatoires
+    p = "/" + BASE_URL.split("/", 3)[3]
+    return (
+        '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex">\n'
+        '<title>Page introuvable · Seite nicht gefunden | Guide ISFATES-DFHI</title>\n'
+        '<link rel="icon" href="%(p)simages/logo_coqs-192.png">\n<link rel="stylesheet" href="%(p)sassets/css/site.css?v=%(v)s">\n</head>\n'
+        '<body><main class="p404"><img src="%(p)simages/logo_coqs-192.png" alt="" width="96" height="75">'
+        '<h1>Page introuvable<span lang="de">Seite nicht gefunden</span></h1>'
+        '<p>L’adresse a changé ou n’existe pas. Repars de l’accueil : la recherche et toutes les rubriques y sont.</p>'
+        '<p lang="de">Diese Adresse gibt es nicht (mehr). Auf der Startseite findest du die Suche und alle Bereiche.</p>'
+        '<p><a class="linkbtn" href="%(p)sfr/" hreflang="fr">Accueil en français</a>'
+        '<a class="linkbtn" href="%(p)sde/" hreflang="de" lang="de">Deutsche Startseite</a></p></main></body>\n</html>\n'
+    ) % {"p": p, "v": ASSET_V}
+
+def render_sitemap():
+    out = []
+    for key in ["home"] + [p["key"] for p in PAGES]:
+        u = {l: BASE_URL + page_path(key, l)[:-len("index.html")] for l in LANGS}
+        alts = "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (l, u[l]) for l in LANGS)
+        out += ["<url><loc>%s</loc>%s</url>" % (u[l], alts) for l in LANGS]
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n%s\n</urlset>\n') % "\n".join(out)
+
 # --------------------------------------------------------------------------
 def write(path, text):
+    if path.endswith(".html"):
+        text = typo(use_webp(text), path.startswith("fr/"))
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
@@ -698,6 +841,9 @@ def main():
             write(page_path(p["key"], lang), render_page(p, lang)); n += 1
         write("assets/search-%s.json" % lang, json.dumps(SEARCH[lang], ensure_ascii=False, separators=(",", ":")))
     write("index.html", render_root())
+    write("404.html", render_404())
+    write("sitemap.xml", render_sitemap())
+    write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % BASE_URL)
     print("%d pages générées" % n)
 
 if __name__ == "__main__":

@@ -11,8 +11,8 @@ la section d'origine.
 GLOSSARY = [
     ("ANEF", "Portail « Étrangers en France » sur lequel tu valides ton VLS-TS dans les 3 mois suivant ton arrivée, puis renouvelles ton titre de séjour.",
      "Portal „Étrangers en France“, auf dem du dein VLS-TS innerhalb von 3 Monaten nach der Ankunft validierst und später deinen Aufenthaltstitel verlängerst.", "metz-demarches"),
-    ("Anmeldung", "Déclaration de ton adresse à Sarrebruck, à faire dès ton arrivée et au plus tard dans les premières semaines.",
-     "Anmeldung deiner Adresse in Saarbrücken – gleich nach der Ankunft, spätestens in den ersten Wochen.", "saar-installation"),
+    ("Anmeldung", "Déclaration de ton adresse à Sarrebruck, à faire dans les deux semaines suivant ton emménagement.",
+     "Anmeldung deiner Adresse in Saarbrücken, innerhalb von zwei Wochen nach dem Einzug.", "saar-installation"),
     ("CAF", "Caisse d’allocations familiales : organisme des aides sociales en France, à contacter après avoir trouvé ton logement.",
      "Caisse d’allocations familiales: zuständig für Sozialleistungen in Frankreich, nach der Wohnungssuche zu kontaktieren.", "metz-demarches"),
     ("Carte Vitale", "Carte de l’assurance maladie française. Elle facilite la prise en charge et le remboursement des soins ; tu la commandes depuis ton compte ameli une fois ton numéro de sécurité sociale attribué.",
@@ -34,6 +34,10 @@ GLOSSARY = [
      "Europäisches Leistungspunktesystem: 1 Studienjahr = 60 Credits, 1 Semester = 30 Credits.", "contingent"),
     ("HITAS", "Programme dont les étudiant·e·s ont une date limite de dépôt du dossier sur la plateforme htw saar fixée au 31 mai.",
      "Programm, für dessen Studierende die Frist zur Einreichung auf der htw-saar-Plattform am 31. Mai liegt.", "compte-htw"),
+    ("Études en France (EEF)", "Plateforme en ligne de Campus France, obligatoire dans certains pays, dont le Cameroun, avant la demande de visa étudiant.",
+     "Onlineplattform von Campus France; in manchen Ländern, darunter Kamerun, vor dem Antrag auf ein Studierendenvisum vorgeschrieben.", "campus-france"),
+    ("France-Visas", "Site officiel français où tu remplis ta demande de visa, après l’entretien Campus France.",
+     "Offizielle französische Website, auf der du nach dem Gespräch bei Campus France deinen Visumantrag ausfüllst.", "france-visas"),
     ("Klausurphase", "Période d’examens en fin de semestre à la htw saar.", "Prüfungsphase am Ende des Semesters an der htw saar.", "saar-outils"),
     ("M10", "Transmission numérique de ton assurance maladie à la htw saar : tu reçois un e-mail de la htw saar qui te la demande.",
      "Digitale Meldung deiner Krankenversicherung an die htw saar: Du erhältst dazu eine E-Mail der htw saar.", "sante"),
@@ -41,12 +45,14 @@ GLOSSARY = [
      "Zusatzversicherung: Die Sozialversicherung erstattet etwa 70 % der Behandlungskosten, die Mutuelle deckt die restlichen 30 %.", "sante"),
     ("Rundfunkbeitrag", "Redevance qui finance en Allemagne les médias publics (radio, télévision, en ligne).",
      "Beitrag, der in Deutschland die öffentlich-rechtlichen Medien (Radio, Fernsehen, online) finanziert.", "saar-installation"),
-    ("SIM-Portal", "Portail de la htw saar sur lequel tu crées ton compte de candidature et télécharges tes documents.",
+    ("SIM-Portal", "Portail de la htw saar sur lequel tu crées ton compte de candidature et téléverses tes documents.",
      "Portal der htw saar, auf dem du dein Bewerberkonto anlegst und deine Unterlagen hochlädst.", "compte-htw"),
     ("Sperrkonto", "Compte bloqué : l’un des moyens de prouver tes ressources pour le visa allemand.",
      "Gesperrtes Konto: eine Möglichkeit, deine Finanzierung für das deutsche Visum nachzuweisen.", "saar-visa"),
     ("Studierendenwerk Saarland", "Organisme chargé du logement, de la restauration (Mensa), des aides financières et des conseils sociaux à Sarrebruck.",
      "Zuständig für Wohnen, Verpflegung (Mensa), finanzielle Hilfen und Sozialberatung in Saarbrücken.", "contacts"),
+    ("TLS Contact", "Prestataire qui encaisse les frais de procédure Campus France, puis reçoit ta demande de visa. Il ne décide pas du visa.",
+     "Dienstleister, der die Gebühren für das Campus-France-Verfahren annimmt und später deinen Visumantrag entgegennimmt. Über das Visum entscheidet er nicht.", "tls"),
     ("UFA / DFH", "Université franco-allemande (Deutsch-Französische Hochschule) : elle verse une aide financière pendant tes années dans le pays partenaire.",
      "Deutsch-Französische Hochschule (Université franco-allemande): Sie zahlt eine finanzielle Förderung für deine Jahre im Partnerland.", "argent"),
     ("VLS-TS", "Visa long séjour valant titre de séjour, obligatoire pour tout séjour d’études de plus de 90 jours en France.",
@@ -67,22 +73,22 @@ CALENDAR = [
          "Wohnungsantrag online beim Studierendenwerk Saarland, ab März.", "saar-logement", "info"),
         ("Luxembourg : démarche de séjour à lancer avant le départ de France, idéalement dès mars-avril de la L1.",
          "Luxemburg: Aufenthaltsverfahren vor der Abreise aus Frankreich beginnen, idealerweise ab März–April der L1.", "lux-visa", "info"),
-        ("Début avril : l’inscription administrative sur le SIM-Portal de la htw saar devient possible.",
-         "Anfang April: Die administrative Einschreibung im SIM-Portal der htw saar wird möglich.", "compte-htw", "info"),
-        ("Visa pour la France : dépose ta demande en avril – mai pour une rentrée en septembre.",
-         "Visum für Frankreich: Stelle deinen Antrag im April – Mai für einen Studienbeginn im September.", "visa", "info"),
+        ("Mi-avril : ouverture des candidatures en Bachelor sur le SIM-Portal de la htw saar (rentrée 2027/28 : jusqu’au 31 mai 2027).",
+         "Mitte April: Die Bachelor-Bewerbung im SIM-Portal der htw saar öffnet (Wintersemester 2027/28: bis 31. Mai 2027).", "compte-htw", "info"),
     ]),
     ("Mai – juin", "Mai – Juni", [
         ("Campus France : la procédure est généralement lancée aux alentours du mois de mai.",
          "Campus France: Das Verfahren beginnt in der Regel um den Monat Mai.", "campus-france", "info"),
-        ("31 mai : date limite de dépôt du dossier pour les étudiant·e·s du programme HITAS.",
-         "31. Mai: Frist zur Einreichung für Studierende aus dem HITAS-Programm.", "compte-htw", "deadline"),
+        ("31 mai : fin des candidatures en Bachelor sur le portail htw saar, y compris pour le programme HITAS.",
+         "31. Mai: Ende der Bachelor-Bewerbung im Portal der htw saar, auch für das HITAS-Programm.", "compte-htw", "deadline"),
         ("15 juin : date limite de candidature aux Masters du DFHI qui commencent au semestre d’hiver.",
          "15. Juni: Bewerbungsfrist für die DFHI-Master mit Start im Wintersemester.", "master", "deadline"),
-        ("TLS Contact : étape qui se déroule généralement entre le 15 mai et le 30 juin (voir les communications officielles de Campus France).",
-         "TLS Contact: Dieser Schritt findet in der Regel zwischen dem 15. Mai und dem 30. Juni statt (siehe offizielle Mitteilungen von Campus France).", "tls", "info"),
+        ("Paiement des frais de procédure chez TLS Contact : généralement entre le 15 mai et le 30 juin. Tu as 72 heures après l’autorisation de paiement pour prendre rendez-vous.",
+         "Zahlung der Verfahrensgebühren bei TLS Contact: in der Regel zwischen dem 15. Mai und dem 30. Juni. Nach der Zahlungsfreigabe hast du 72 Stunden, um einen Termin zu buchen.", "tls", "info"),
         ("Après l’entretien Campus France : e-mail de fin d’instruction dans un délai maximum de 15 jours ouvrables.",
          "Nach dem Gespräch bei Campus France: E-Mail zum Abschluss der Prüfung innerhalb von höchstens 15 Werktagen.", "tls", "info"),
+        ("Ensuite : formulaire France-Visas, puis dépôt de la demande de visa au rendez-vous attribué par TLS Contact (un seul rendez-vous).",
+         "Danach: Formular bei France-Visas, dann Abgabe des Visumantrags am von TLS Contact zugeteilten Termin (nur ein Termin).", "france-visas", "info"),
     ]),
     ("Vacances entre la L1 et la L2", "Ferien zwischen L1 und L2", [
         ("Visa pour l’Allemagne : fais ta demande pendant ces vacances. Compte environ 4 semaines à partir du rendez-vous, parfois plus.",
@@ -99,10 +105,10 @@ CALENDAR = [
     ("Après ton arrivée", "Nach der Ankunft", [
         ("France : valide ton VLS-TS en ligne dans les 3 mois suivant ton entrée en France.",
          "Frankreich: Validiere dein VLS-TS online innerhalb von 3 Monaten nach deiner Einreise.", "metz-demarches", "deadline"),
-        ("Allemagne : Anmeldung dès ton arrivée, au plus tard dans les premières semaines.",
-         "Deutschland: Anmeldung gleich nach der Ankunft, spätestens in den ersten Wochen.", "saar-installation", "deadline"),
-        ("Luxembourg : déclaration d’arrivée à la commune dans les 8 jours suivant ton installation.",
-         "Luxemburg: Anmeldung bei der Gemeinde innerhalb von 8 Tagen nach dem Einzug.", "lux-visa", "deadline"),
+        ("Allemagne : Anmeldung dans les deux semaines suivant ton emménagement.",
+         "Deutschland: Anmeldung innerhalb von zwei Wochen nach dem Einzug.", "saar-installation", "deadline"),
+        ("Luxembourg : déclaration d’arrivée à la commune, dans les 3 jours selon Guichet.lu pour les ressortissants de pays tiers (à vérifier).",
+         "Luxemburg: Anmeldung bei der Gemeinde, laut Guichet.lu für Drittstaatsangehörige innerhalb von 3 Tagen (zu prüfen).", "lux-visa", "deadline"),
     ]),
     ("Fin novembre – début décembre", "Ende November – Anfang Dezember", [
         ("Élections de la DIVA : tu peux te porter candidat·e à un poste de responsable.",
@@ -117,8 +123,8 @@ CALENDAR = [
 ]
 
 DURATIONS = [
-    ("uni-assist (VPD) : environ 6 à 8 semaines de traitement.", "uni-assist (VPD): etwa 6 bis 8 Wochen Bearbeitungszeit.", "uni-assist"),
-    ("Visa pour la France : délai moyen de 4 à 8 semaines.", "Visum für Frankreich: durchschnittlich 4 bis 8 Wochen.", "visa"),
+    ("uni-assist (VPD) : en général 4 à 6 semaines de traitement ; demande-le au moins 8 semaines avant la fin des candidatures.", "uni-assist (VPD): in der Regel 4 bis 6 Wochen Bearbeitungszeit; mindestens 8 Wochen vor Bewerbungsschluss beantragen.", "uni-assist"),
+    ("Visa pour la France : souvent 4 à 8 semaines, sans garantie.", "Visum für Frankreich: oft 4 bis 8 Wochen, ohne Garantie.", "visa"),
     ("Master : commence tes recherches environ un an avant la fin de ton Bachelor.", "Master: Beginne deine Suche etwa ein Jahr vor dem Ende deines Bachelors.", "master"),
 ]
 
@@ -126,16 +132,16 @@ L = {
     "fr": {"src": "Voir la page", "deadline": "Échéance", "durations": "Délais à prévoir",
            "intro": "Les dates ci-dessous sont celles citées dans le guide. Elles peuvent changer d’une année à l’autre : vérifie-les toujours auprès de l’organisme concerné.",
            "gl_intro": "Les sigles et mots allemands ou français que tu croiseras dans le guide. Chaque définition renvoie à la page où le sujet est traité.",
-           "legend": "Comment lire le guide", "obl": "Attention", "obl_d": "Point important ou obligation : à ne pas manquer.",
-           "info": "À savoir", "info_d": "Information utile pour comprendre une démarche.",
+           "legend": "Comment lire le guide", "must": "Obligatoire", "must_d": "Démarche imposée : tu ne peux pas y échapper.", "obl": "Attention", "obl_d": "Risque ou point sensible à surveiller.",
+           "info": "À savoir", "info_d": "Information complémentaire pour comprendre une démarche.",
            "ok": "Conseil", "ok_d": "Astuce d’ancien·ne·s étudiant·e·s.",
            "ver": "À vérifier", "ver_d": "Information qui change souvent ou à confirmer auprès de l’organisme.",
            "save": "Les listes à cocher restent enregistrées dans ton navigateur."},
     "de": {"src": "Zur Seite", "deadline": "Frist", "durations": "Bearbeitungszeiten einplanen",
            "intro": "Die folgenden Termine stammen aus dem Leitfaden. Sie können sich von Jahr zu Jahr ändern: Prüfe sie immer bei der zuständigen Stelle.",
            "gl_intro": "Die Abkürzungen und deutschen oder französischen Begriffe, denen du im Leitfaden begegnest. Jede Erklärung verweist auf die Seite zum Thema.",
-           "legend": "So liest du den Leitfaden", "obl": "Achtung", "obl_d": "Wichtiger Punkt oder Pflicht: nicht verpassen.",
-           "info": "Gut zu wissen", "info_d": "Nützliche Information, um einen Schritt zu verstehen.",
+           "legend": "So liest du den Leitfaden", "must": "Pflicht", "must_d": "Vorgeschriebener Schritt, den du erledigen musst.", "obl": "Achtung", "obl_d": "Risiko oder heikler Punkt.",
+           "info": "Gut zu wissen", "info_d": "Zusätzliche Information, um einen Schritt zu verstehen.",
            "ok": "Tipp", "ok_d": "Tipp von ehemaligen Studierenden.",
            "ver": "Zu prüfen", "ver_d": "Angabe, die sich oft ändert oder bei der Stelle bestätigt werden muss.",
            "save": "Die Checklisten werden in deinem Browser gespeichert."},
@@ -180,10 +186,11 @@ def calendar(lang, url, esc, icon):
 def legend(lang, icon):
     l = L[lang]
     return ('<section class="home-sec legend-sec" aria-labelledby="lg-t"><div class="wrap"><h2 id="lg-t">%s</h2><ul class="legend">'
+            '<li class="lg-must">%s<b>%s</b><span>%s</span></li>'
             '<li class="lg-warn">%s<b>%s</b><span>%s</span></li>'
             '<li class="lg-info">%s<b>%s</b><span>%s</span></li>'
             '<li class="lg-ok">%s<b>%s</b><span>%s</span></li>'
             '<li class="lg-ver">%s<b>%s</b><span>%s</span></li>'
             '</ul><p class="small">%s %s</p></div></section>') % (
-        l["legend"], icon("warn"), l["obl"], l["obl_d"], icon("bulb"), l["info"], l["info_d"],
+        l["legend"], icon("alert"), l["must"], l["must_d"], icon("warn"), l["obl"], l["obl_d"], icon("bulb"), l["info"], l["info_d"],
         icon("check"), l["ok"], l["ok_d"], icon("search"), l["ver"], l["ver_d"], icon("check"), l["save"])
