@@ -32,7 +32,7 @@ FICHE = _load("fiches")
 BASE_URL = "https://gracetiokam.github.io/Guide-ISFATES/"
 LANGS = ("fr", "de")
 OTHER = {"fr": "de", "de": "fr"}
-ASSET_V = "4"
+ASSET_V = "5"
 
 T = {
     "fr": {
