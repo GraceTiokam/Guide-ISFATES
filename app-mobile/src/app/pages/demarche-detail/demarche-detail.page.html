@@ -1,0 +1,99 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/demarches"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Démarche</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <main class="page">
+    @if (demarche(); as demarche) {
+      <span class="etiquette" [appCouleurPays]="demarche.pays">
+        {{ trouverPays(demarche.pays).nom }}
+      </span>
+      <h1>{{ demarche.titre }}</h1>
+      <p class="resume">{{ demarche.resume }}</p>
+
+      <dl class="carte">
+        <dt>Quand</dt>
+        <dd>{{ demarche.quand }}</dd>
+        <dt>Où</dt>
+        <dd>{{ demarche.ou }}</dd>
+        @if (demarche.cout) {
+          <dt>Coût</dt>
+          <dd>{{ demarche.cout }}</dd>
+        }
+      </dl>
+
+      <h2 class="titre-section">Étapes</h2>
+      <ol class="etapes">
+        @for (etape of demarche.etapes; track $index) {
+          <li>{{ etape }}</li>
+        }
+      </ol>
+
+      @if (demarche.documents.length > 0) {
+        <h2 class="titre-section">
+          Documents prêts : {{ suivi().documentsPrets.length }} sur {{ demarche.documents.length }}
+        </h2>
+        <ion-list class="liste">
+          @for (document of demarche.documents; track document) {
+            <ion-item>
+              <ion-checkbox
+                labelPlacement="end"
+                justify="start"
+                [checked]="suivi().documentsPrets.includes(document)"
+                (ionChange)="demarchesService.basculerDocument(demarche.id, document)"
+              >
+                <span class="document">{{ document }}</span>
+              </ion-checkbox>
+            </ion-item>
+          }
+        </ion-list>
+      }
+
+      @if (demarche.lien; as lien) {
+        <ion-button
+          class="lien bouton-discret"
+          fill="outline"
+          expand="block"
+          target="_blank"
+          rel="noopener"
+          [href]="lien.url"
+        >
+          {{ lien.libelle }}
+          <ion-icon slot="end" name="open-outline" aria-hidden="true"></ion-icon>
+        </ion-button>
+      }
+      <p class="discret">
+        Les montants et les délais changent : vérifie-les toujours sur le site officiel.
+      </p>
+    } @else if (demarchesService.demarches().length > 0) {
+      <p>Cette démarche n’existe pas ou plus.</p>
+    }
+  </main>
+</ion-content>
+
+@if (demarche(); as demarche) {
+  <ion-footer class="ion-no-border">
+    <ion-toolbar>
+      <ion-button
+        expand="block"
+        [class.bouton-principal]="!suivi().terminee"
+        [class.bouton-discret]="suivi().terminee"
+        [fill]="suivi().terminee ? 'outline' : 'solid'"
+        (click)="demarchesService.basculerTerminee(demarche.id)"
+      >
+        @if (suivi().terminee) {
+          <ion-icon slot="start" name="arrow-undo-outline" aria-hidden="true"></ion-icon>
+          Terminée : remettre à faire
+        } @else {
+          <ion-icon slot="start" name="checkmark" aria-hidden="true"></ion-icon>
+          Marquer comme terminée
+        }
+      </ion-button>
+    </ion-toolbar>
+  </ion-footer>
+}

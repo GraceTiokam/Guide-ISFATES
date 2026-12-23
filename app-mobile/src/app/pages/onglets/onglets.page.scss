@@ -1,0 +1,24 @@
+ion-tab-bar {
+  --border: 1px solid var(--trait);
+  height: 64px;
+}
+
+ion-tab-button {
+  --padding-start: 2px;
+  --padding-end: 2px;
+  font-size: 0.8rem;
+
+  ion-icon {
+    padding: 4px 14px;
+    font-size: 1.4rem;
+    border-radius: 16px;
+  }
+
+  &.tab-selected {
+    font-weight: 700;
+
+    ion-icon {
+      background: var(--jaune);
+    }
+  }
+}

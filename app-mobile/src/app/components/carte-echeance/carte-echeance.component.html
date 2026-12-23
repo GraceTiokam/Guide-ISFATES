@@ -1,0 +1,48 @@
+<article class="echeance">
+  <p class="date">
+    @if (echeance().periode; as periode) {
+      <span class="periode">{{ periode }}</span>
+    } @else {
+      <span class="jour">{{ echeance().date | date: 'd' }}</span>
+      <span class="mois">{{ echeance().date | date: 'MMM' }}</span>
+    }
+  </p>
+
+  <div class="contenu">
+    <h3>{{ echeance().titre }}</h3>
+    @if (!echeance().periode) {
+      <p class="delai">{{ echeance().date | joursRestants }}</p>
+    }
+    @if (echeance().description) {
+      <p>{{ echeance().description }}</p>
+    }
+    @if (!echeance().periode && jourFerie(); as ferie) {
+      <p class="ferie">
+        <ion-icon name="alert-circle-outline" aria-hidden="true"></ion-icon>
+        Jour férié ({{ ferie.nom }}) : anticipe, les bureaux sont fermés.
+      </p>
+    }
+    @if (echeance().demarcheId; as demarcheId) {
+      <ion-button
+        class="bouton-discret"
+        fill="clear"
+        size="small"
+        [routerLink]="['/demarches', demarcheId]"
+      >
+        Voir la démarche
+        <ion-icon slot="end" name="chevron-forward" aria-hidden="true"></ion-icon>
+      </ion-button>
+    }
+  </div>
+
+  @if (echeance().personnelle) {
+    <ion-button
+      class="supprimer"
+      fill="clear"
+      [attr.aria-label]="'Supprimer ' + echeance().titre"
+      (click)="supprimer.emit(echeance())"
+    >
+      <ion-icon slot="icon-only" name="trash-outline" aria-hidden="true"></ion-icon>
+    </ion-button>
+  }
+</article>

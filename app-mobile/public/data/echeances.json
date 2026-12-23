@@ -1,0 +1,112 @@
+[
+  {
+    "id": "master-construction",
+    "titre": "Candidature au Master Management européen de la construction",
+    "mois": 1,
+    "jour": 15,
+    "periode": null,
+    "pays": ["FR", "DE", "LU"],
+    "description": "Date limite pour la rentrée d’été.",
+    "demarcheId": null
+  },
+  {
+    "id": "logement-sarrebruck",
+    "titre": "Demande de logement au Studierendenwerk Saarland",
+    "mois": 3,
+    "jour": 31,
+    "periode": "Dès mars",
+    "pays": ["DE"],
+    "description": "Plus tu t’inscris tôt, plus tu as de chances d’obtenir une place.",
+    "demarcheId": null
+  },
+  {
+    "id": "sejour-luxembourg",
+    "titre": "Démarche de séjour au Luxembourg",
+    "mois": 4,
+    "jour": 30,
+    "periode": "Mars – avril",
+    "pays": ["LU"],
+    "description": "À lancer avant ton départ, pendant la L1.",
+    "demarcheId": "sejour-luxembourg"
+  },
+  {
+    "id": "campus-france",
+    "titre": "Lancement de la procédure Campus France",
+    "mois": 5,
+    "jour": 15,
+    "periode": "Courant mai",
+    "pays": ["FR"],
+    "description": "Dès que tu as reçu ton admission.",
+    "demarcheId": "campus-france"
+  },
+  {
+    "id": "bachelor-htw",
+    "titre": "Fin des candidatures en Bachelor",
+    "mois": 5,
+    "jour": 31,
+    "periode": null,
+    "pays": ["DE"],
+    "description": "Portail de la htw saar, programme HITAS compris. Ouverture vers la mi-avril.",
+    "demarcheId": "compte-htw"
+  },
+  {
+    "id": "masters-dfhi",
+    "titre": "Candidature aux Masters du DFHI",
+    "mois": 6,
+    "jour": 15,
+    "periode": null,
+    "pays": ["FR", "DE", "LU"],
+    "description": "Date limite pour les Masters qui commencent au semestre d’hiver.",
+    "demarcheId": null
+  },
+  {
+    "id": "paiement-tls",
+    "titre": "Paiement des frais chez TLS Contact",
+    "mois": 6,
+    "jour": 30,
+    "periode": "15 mai – 30 juin",
+    "pays": ["FR"],
+    "description": "Tu as 72 heures après l’autorisation de paiement pour prendre rendez-vous.",
+    "demarcheId": "campus-france"
+  },
+  {
+    "id": "visa-allemagne",
+    "titre": "Demande de visa pour l’Allemagne",
+    "mois": 7,
+    "jour": 31,
+    "periode": "Vacances L1 – L2",
+    "pays": ["DE"],
+    "description": "Compte environ 4 semaines à partir du rendez-vous.",
+    "demarcheId": "visa-allemagne"
+  },
+  {
+    "id": "ufa-prefinancement",
+    "titre": "Réinscription conseillée à l’UFA",
+    "mois": 8,
+    "jour": 30,
+    "periode": null,
+    "pays": ["FR", "DE", "LU"],
+    "description": "Pour profiter d’un préfinancement de la bourse, surtout dans le contingent français.",
+    "demarcheId": "inscriptions"
+  },
+  {
+    "id": "ufa-limite",
+    "titre": "Dernier jour pour t’inscrire à l’UFA",
+    "mois": 9,
+    "jour": 30,
+    "periode": null,
+    "pays": ["FR", "DE", "LU"],
+    "description": "Sans inscription, pas de bourse.",
+    "demarcheId": "inscriptions"
+  },
+  {
+    "id": "elections-diva",
+    "titre": "Élections de la DIVA",
+    "mois": 12,
+    "jour": 5,
+    "periode": "Fin nov. – début déc.",
+    "pays": ["FR", "DE", "LU"],
+    "description": "Tu peux te porter candidat·e à un poste de responsable de l’association étudiante.",
+    "demarcheId": null
+  }
+]

@@ -1,0 +1,78 @@
+/* Le bouton flottant ne doit pas couvrir la dernière ligne. */
+.page {
+  padding-bottom: 96px;
+}
+
+.vues ion-segment-button {
+  --color: var(--texte-secondaire);
+  --color-checked: var(--encre);
+  --indicator-color: var(--encre);
+  min-height: 48px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.attente {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.message {
+  margin-top: var(--marge);
+}
+
+.note {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--trait);
+
+  h3,
+  p {
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  p {
+    color: var(--texte-secondaire);
+    font-size: 0.95rem;
+  }
+}
+
+.quand {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  text-align: right;
+
+  strong {
+    color: var(--encre);
+  }
+}
+
+ion-fab-button {
+  --background: var(--jaune);
+  --background-activated: #e6be1d;
+  --background-hover: #e6be1d;
+  --color: var(--encre);
+}

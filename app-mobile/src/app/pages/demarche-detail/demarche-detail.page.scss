@@ -1,0 +1,107 @@
+h1 {
+  margin: 12px 0 8px;
+  font-family: var(--police-titre);
+  font-size: clamp(1.6rem, 7vw, 2rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.etiquette {
+  display: inline-block;
+  padding: 4px 12px;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  background: var(--couleur-pays);
+  border-radius: 20px;
+}
+
+.resume {
+  margin: 0 0 var(--marge);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin: 0;
+  line-height: 1.4;
+}
+
+dt {
+  color: var(--texte-secondaire);
+}
+
+dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.etapes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+
+  li {
+    position: relative;
+    min-height: 32px;
+    padding: 4px 0 18px 46px;
+    line-height: 1.45;
+    counter-increment: etape;
+  }
+
+  li::before {
+    content: counter(etape);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    font-weight: 700;
+    background: var(--jaune);
+    border-radius: 50%;
+  }
+
+  /* Trait reliant une étape à la suivante */
+  li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 32px;
+    bottom: 0;
+    left: 15px;
+    width: 2px;
+    background: var(--jaune);
+  }
+}
+
+ion-checkbox {
+  width: 100%;
+  min-height: 44px;
+}
+
+.document {
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.lien {
+  margin: 24px 0 12px;
+}
+
+ion-footer ion-toolbar {
+  --background: var(--surface);
+  --border-color: var(--trait);
+  --border-width: 1px 0 0;
+  --padding-start: var(--marge);
+  --padding-end: var(--marge);
+
+  ion-button {
+    max-width: 608px;
+    margin: 8px auto;
+  }
+}

@@ -1,0 +1,64 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <img slot="start" class="logo" src="images/logo-dfhi.png" alt="" width="51" height="40" />
+    <ion-title>Guide ISFATES</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <app-choix-pays></app-choix-pays>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <main class="page">
+    @if (prochaineEcheance(); as echeance) {
+      <a class="prochaine" routerLink="/agenda">
+        <h2>Prochaine échéance</h2>
+        <p class="delai">
+          @if (echeance.periode) {
+            {{ echeance.periode }}
+          } @else {
+            {{ echeance.date | joursRestants }}
+          }
+        </p>
+        <p class="titre">{{ echeance.titre }}</p>
+        @if (!echeance.periode) {
+          <p>{{ echeance.date | date: 'EEEE d MMMM y' }}</p>
+        }
+      </a>
+    }
+
+    @if (prochainFerie(); as ferie) {
+      <a class="ferie" routerLink="/agenda" [queryParams]="{ vue: 'feries' }">
+        <strong>{{ ferie.nom }}, {{ ferie.date | date: 'EEEE d MMMM' }}</strong>
+        <span>Prochain jour férié {{ pays().localisation }}  : les bureaux sont fermés.</span>
+      </a>
+    }
+
+    <h2 class="titre-section">Tes démarches {{ pays().localisation }}</h2>
+    <div class="avancement">
+      <ion-progress-bar [value]="avancement()" aria-label="Démarches terminées"></ion-progress-bar>
+      <p>
+        {{ demarchesService.nombreTerminees() }} sur
+        {{ demarchesService.demarchesDuPays().length }} terminées
+      </p>
+    </div>
+
+    @if (aFaire().length > 0) {
+      <ion-list class="liste">
+        @for (demarche of aFaire(); track demarche.id) {
+          <ion-item [routerLink]="['/demarches', demarche.id]" [detail]="true" button>
+            <ion-label class="ion-text-wrap">
+              <h3>{{ demarche.titre }}</h3>
+              <p>{{ demarche.quand }}</p>
+            </ion-label>
+          </ion-item>
+        }
+      </ion-list>
+      <ion-button class="bouton-discret" fill="clear" expand="block" routerLink="/demarches">
+        Voir toutes les démarches
+      </ion-button>
+    } @else if (demarchesService.nombreTerminees() > 0) {
+      <p class="carte">Bravo, tu as terminé toutes tes démarches {{ pays().localisation }}.</p>
+    }
+  </main>
+</ion-content>

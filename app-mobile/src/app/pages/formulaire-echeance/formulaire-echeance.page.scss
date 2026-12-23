@@ -1,0 +1,23 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+ion-input,
+ion-select {
+  --background: var(--surface);
+  --border-color: #8a877e;
+  --border-radius: 12px;
+  --highlight-color-focused: var(--encre);
+  --highlight-color-valid: var(--encre);
+}
+
+.erreur {
+  margin: -12px 0 0;
+  color: var(--alerte);
+}
+
+.message {
+  margin: 0;
+}

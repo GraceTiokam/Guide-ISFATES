@@ -1,0 +1,57 @@
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--trait);
+
+  div {
+    flex: 1;
+  }
+
+  h3,
+  p {
+    margin: 0;
+    line-height: 1.35;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  p {
+    color: var(--texte-secondaire);
+  }
+
+  ion-button {
+    width: 48px;
+    height: 48px;
+    margin: 0;
+  }
+}
+
+.reponse {
+  margin: 0;
+  padding: 4px var(--marge) var(--marge);
+  line-height: 1.5;
+}
+
+dl {
+  margin: 0;
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin: 0 0 14px;
+  color: var(--texte-secondaire);
+  line-height: 1.45;
+}

@@ -1,0 +1,75 @@
+/* Charte graphique : jaune et encre du DFHI, League Spartan (titres) et Jost (texte). */
+
+@font-face {
+  font-family: 'League Spartan';
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/league-spartan-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'League Spartan';
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/league-spartan-latin-800-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Jost';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/jost-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Jost';
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/jost-latin-700-normal.woff2') format('woff2');
+}
+
+:root {
+  /* Marque */
+  --jaune: #ffd320;
+  --jaune-pale: #fff4c2;
+  --encre: #131313;
+  --texte-secondaire: #595959;
+  --trait: #e4e1d8;
+  --surface: #ffffff;
+  --fond: #fbf8ef;
+
+  /* États : chaque couple respecte un contraste de 4,5:1 */
+  --alerte: #965000;
+  --alerte-fond: #fde6cc;
+  --succes: #22694b;
+
+  /* Pays */
+  --pays-fr: #1b3f8d;
+  --pays-de: #b3161f;
+  --pays-lu: #0a6a85;
+
+  /* Typographie et formes */
+  --police-titre: 'League Spartan', system-ui, sans-serif;
+  --rayon: 16px;
+  --marge: 16px;
+
+  /* Thème Ionic */
+  --ion-font-family: 'Jost', system-ui, sans-serif;
+  --ion-background-color: var(--fond);
+  --ion-background-color-rgb: 251, 248, 239;
+  --ion-text-color: var(--encre);
+  --ion-text-color-rgb: 19, 19, 19;
+  --ion-toolbar-background: var(--jaune);
+  --ion-toolbar-color: var(--encre);
+  --ion-item-background: var(--surface);
+  --ion-tab-bar-background: var(--surface);
+  --ion-tab-bar-color: var(--texte-secondaire);
+  --ion-tab-bar-color-selected: var(--encre);
+
+  --ion-color-primary: #131313;
+  --ion-color-primary-rgb: 19, 19, 19;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #000000;
+  --ion-color-primary-tint: #2b2b2b;
+}

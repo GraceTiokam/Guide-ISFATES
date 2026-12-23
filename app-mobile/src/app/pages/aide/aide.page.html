@@ -1,0 +1,60 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Aide</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <app-choix-pays></app-choix-pays>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <main class="page">
+    <h2 class="titre-section">Contacts</h2>
+    <ul>
+      @for (contact of contacts(); track contact.email) {
+        <li class="contact">
+          <div>
+            <h3>{{ contact.nom }}</h3>
+            <p>{{ contact.role }}</p>
+          </div>
+          @if (contact.telephone) {
+            <ion-button
+              fill="clear"
+              [href]="'tel:' + contact.telephone.replace(' ', '')"
+              [attr.aria-label]="'Appeler ' + contact.nom"
+            >
+              <ion-icon slot="icon-only" name="call-outline" aria-hidden="true"></ion-icon>
+            </ion-button>
+          }
+          <ion-button
+            fill="clear"
+            [href]="'mailto:' + contact.email"
+            [attr.aria-label]="'Écrire à ' + contact.nom"
+          >
+            <ion-icon slot="icon-only" name="mail-outline" aria-hidden="true"></ion-icon>
+          </ion-button>
+        </li>
+      }
+    </ul>
+
+    <h2 class="titre-section">Questions fréquentes</h2>
+    <ion-accordion-group class="liste">
+      @for (question of questions(); track question.question) {
+        <ion-accordion [value]="question.question">
+          <ion-item slot="header">
+            <ion-label class="ion-text-wrap">{{ question.question }}</ion-label>
+          </ion-item>
+          <p slot="content" class="reponse">{{ question.reponse }}</p>
+        </ion-accordion>
+      }
+    </ion-accordion-group>
+
+    <h2 class="titre-section">Glossaire</h2>
+    <dl>
+      @for (entree of aide().glossaire; track entree.terme) {
+        <dt>{{ entree.terme }}</dt>
+        <dd>{{ entree.definition }}</dd>
+      }
+    </dl>
+  </main>
+</ion-content>

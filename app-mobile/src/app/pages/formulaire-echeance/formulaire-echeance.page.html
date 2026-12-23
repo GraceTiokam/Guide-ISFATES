@@ -1,0 +1,65 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Nouvelle échéance</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="fermer()">Annuler</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form class="page" (ngSubmit)="enregistrer()">
+    <ion-input
+      name="titre"
+      label="Titre"
+      labelPlacement="stacked"
+      fill="outline"
+      mode="md"
+      placeholder="Rendez-vous au Bürgeramt"
+      enterkeyhint="next"
+      [maxlength]="80"
+      [(ngModel)]="saisie.titre"
+    ></ion-input>
+
+    <ion-input
+      name="date"
+      type="date"
+      label="Date"
+      labelPlacement="stacked"
+      fill="outline"
+      mode="md"
+      [min]="dateMinimale"
+      [(ngModel)]="saisie.date"
+    ></ion-input>
+
+    @if (saisie.date && saisie.date < dateMinimale) {
+      <p class="erreur" role="alert">Choisis une date à partir d’aujourd’hui.</p>
+    }
+
+    <ion-select
+      name="pays"
+      label="Pays"
+      labelPlacement="stacked"
+      fill="outline"
+      mode="md"
+      interface="action-sheet"
+      cancelText="Annuler"
+      [(ngModel)]="saisie.pays"
+    >
+      @for (pays of listePays; track pays.code) {
+        <ion-select-option [value]="pays.code">{{ pays.nom }}</ion-select-option>
+      }
+    </ion-select>
+
+    @if (jourFerie; as ferie) {
+      <div class="message" role="status">
+        <ion-icon name="alert-circle-outline" aria-hidden="true"></ion-icon>
+        <p>Jour férié ({{ ferie.nom }}) : les bureaux sont fermés ce jour-là.</p>
+      </div>
+    }
+
+    <ion-button class="bouton-principal" type="submit" expand="block" [disabled]="!estValide">
+      Ajouter à l’agenda
+    </ion-button>
+  </form>
+</ion-content>

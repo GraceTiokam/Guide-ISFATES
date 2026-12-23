@@ -1,0 +1,49 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Démarches</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <app-choix-pays></app-choix-pays>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <main class="page">
+    <ion-searchbar
+      placeholder="Rechercher : visa, logement…"
+      aria-label="Rechercher une démarche"
+      [(ngModel)]="recherche"
+    ></ion-searchbar>
+
+    @for (groupe of groupes(); track groupe.titre) {
+      <h2 class="titre-section">{{ groupe.titre }}</h2>
+      <ion-list class="liste">
+        @for (demarche of groupe.demarches; track demarche.id) {
+          @let terminee = demarchesService.suivi(demarche.id).terminee;
+          <ion-item
+            button
+            [detail]="true"
+            [routerLink]="['/demarches', demarche.id]"
+            [class.terminee]="terminee"
+          >
+            <ion-icon
+              slot="start"
+              [name]="terminee ? 'checkmark-circle' : 'ellipse-outline'"
+              [attr.aria-label]="terminee ? 'Terminée' : 'À faire'"
+            ></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <h3>{{ demarche.titre }}</h3>
+              <p>{{ demarche.quand }}</p>
+            </ion-label>
+          </ion-item>
+        }
+      </ion-list>
+    } @empty {
+      @if (recherche()) {
+        <p class="discret">
+          Aucune démarche ne correspond à « {{ recherche() }} ». Essaie un autre mot ou un autre pays.
+        </p>
+      }
+    }
+  </main>
+</ion-content>

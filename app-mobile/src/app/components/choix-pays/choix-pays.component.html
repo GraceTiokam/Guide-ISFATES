@@ -1,0 +1,12 @@
+<ion-segment
+  mode="ios"
+  aria-label="Pays"
+  [value]="paysService.code()"
+  (ionChange)="choisir($event)"
+>
+  @for (pays of listePays; track pays.code) {
+    <ion-segment-button [value]="pays.code">
+      <ion-label>{{ pays.nom }}</ion-label>
+    </ion-segment-button>
+  }
+</ion-segment>

@@ -1,0 +1,7 @@
+{
+  "name": "Guide ISFATES",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

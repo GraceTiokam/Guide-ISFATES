@@ -1,0 +1,330 @@
+[
+  {
+    "id": "compte-htw",
+    "titre": "Candidater à la htw saar",
+    "pays": "DE",
+    "phase": "avant",
+    "resume": "Créer ton compte sur le SIM-Portal et déposer ta candidature en Bachelor.",
+    "quand": "De mi-avril au 31 mai",
+    "ou": "SIM-Portal de la htw saar",
+    "cout": null,
+    "etapes": [
+      "Mets ton navigateur en allemand, puis crée ton compte candidat.",
+      "Postule pour la première année du cursus binational DFHI-ISFATES.",
+      "Remplis tous les champs marqués d’un astérisque : ils bloquent l’envoi final.",
+      "Garde le numéro de candidature reçu après la validation."
+    ],
+    "documents": [
+      "Certificat de langue allemande (B2 minimum)",
+      "CV en allemand (Lebenslauf)",
+      "Lettre de motivation",
+      "Certificat de scolarité",
+      "Bulletins de seconde, première et terminale",
+      "Relevés de notes du probatoire et du baccalauréat",
+      "Diplôme du baccalauréat",
+      "Certificat uni-assist (VPD)"
+    ],
+    "lien": { "libelle": "Ouvrir le SIM-Portal", "url": "https://sim.htwsaar.de/bewerbung" }
+  },
+  {
+    "id": "uni-assist",
+    "titre": "Obtenir le VPD d’uni-assist",
+    "pays": "DE",
+    "phase": "avant",
+    "resume": "Faire convertir tes notes dans le système allemand. Le certificat est valable un an.",
+    "quand": "Au moins 8 semaines avant la fin des candidatures",
+    "ou": "Ton compte My assist",
+    "cout": "75 € pour le premier vœu, 30 € par vœu supplémentaire",
+    "etapes": [
+      "Fais traduire tes documents en allemand ou en anglais.",
+      "Crée ton compte My assist et téléverse les documents.",
+      "Paie les frais en ligne par carte bancaire.",
+      "Attends le VPD en PDF : le traitement prend en général 4 à 6 semaines."
+    ],
+    "documents": [
+      "Bulletins traduits",
+      "Relevés de notes traduits",
+      "Diplôme du baccalauréat traduit"
+    ],
+    "lien": { "libelle": "Ouvrir My assist", "url": "https://my.uni-assist.de/" }
+  },
+  {
+    "id": "inscriptions",
+    "titre": "Faire la triple inscription",
+    "pays": "FR",
+    "phase": "avant",
+    "resume": "T’inscrire à la htw saar, à l’Université de Lorraine et à l’UFA, à chaque rentrée.",
+    "quand": "UFA : jusqu’au 30 septembre",
+    "ou": "Portails des trois établissements",
+    "cout": null,
+    "etapes": [
+      "Finalise d’abord ton inscription à la htw saar.",
+      "Suis les instructions reçues par e-mail pour l’Université de Lorraine.",
+      "Inscris-toi en ligne à l’UFA avant le 30 septembre : sans elle, pas de bourse UFA."
+    ],
+    "documents": ["Passeport", "Certificat de langue", "Justificatif d’assurance maladie"],
+    "lien": { "libelle": "Ouvrir le portail de l’UFA", "url": "https://login.dfh-ufa.org/?lang=fr" }
+  },
+  {
+    "id": "campus-france",
+    "titre": "Monter ton dossier Campus France",
+    "pays": "FR",
+    "phase": "avant",
+    "resume": "La procédure Études en France est obligatoire avant la demande de visa. Procédure décrite : celle du Cameroun.",
+    "quand": "Dès que tu as ton admission, en général en mai",
+    "ou": "Plateforme Études en France",
+    "cout": "101 000 FCFA (Campus France et TLS Contact)",
+    "etapes": [
+      "Crée ton compte et note ton identifiant.",
+      "Remplis « Mon dossier pré-consulaire » et relis tout avant de soumettre.",
+      "Après l’autorisation de paiement, prends rendez-vous chez TLS Contact sous 72 heures.",
+      "Passe l’entretien pédagogique avec ta convocation et ta pièce d’identité.",
+      "Attends la fin d’instruction : 15 jours ouvrables au maximum."
+    ],
+    "documents": [
+      "Lettre d’admission définitive",
+      "Diplôme et relevé de notes du baccalauréat",
+      "Relevé de notes du probatoire",
+      "Bulletins de seconde, première et terminale",
+      "CV, lettre de motivation et photo d’identité"
+    ],
+    "lien": {
+      "libelle": "Ouvrir Études en France",
+      "url": "https://etudesenfrance.diplomatie.gouv.fr/"
+    }
+  },
+  {
+    "id": "visa-france",
+    "titre": "Demander le visa étudiant",
+    "pays": "FR",
+    "phase": "avant",
+    "resume": "Le VLS-TS est le visa long séjour obligatoire pour des études de plus de 90 jours en France.",
+    "quand": "Après l’entretien Campus France",
+    "ou": "France-Visas, puis TLS Contact",
+    "cout": "50 € avec la procédure Études en France, sinon 99 €",
+    "etapes": [
+      "Remplis la demande sur France-Visas.",
+      "Télécharge ton attestation d’acceptation dans Études en France.",
+      "Attends la convocation : un seul rendez-vous est accordé.",
+      "Dépose les originaux et les photocopies de chaque pièce."
+    ],
+    "documents": [
+      "Passeport valide et sa copie",
+      "Lettre d’admission ISFATES",
+      "Justificatif de ressources",
+      "Justificatif de logement en France",
+      "Attestation d’assurance maladie",
+      "Photos d’identité aux normes françaises",
+      "Formulaire daté et signé",
+      "Récépissé France-Visas imprimé",
+      "Réservation de billet d’avion"
+    ],
+    "lien": { "libelle": "Ouvrir France-Visas", "url": "https://france-visas.gouv.fr/" }
+  },
+  {
+    "id": "vls-ts",
+    "titre": "Valider ton VLS-TS",
+    "pays": "FR",
+    "phase": "arrivee",
+    "resume": "Sans validation en ligne, ton visa ne vaut pas titre de séjour.",
+    "quand": "Dans les 3 mois suivant ton arrivée",
+    "ou": "Portail Étrangers en France (ANEF)",
+    "cout": "100 €",
+    "etapes": [
+      "Renseigne les informations du visa.",
+      "Indique ton adresse en France.",
+      "Paie la taxe en ligne.",
+      "Télécharge et conserve ton attestation."
+    ],
+    "documents": ["Passeport", "Visa", "Adresse en France"],
+    "lien": {
+      "libelle": "Ouvrir le portail ANEF",
+      "url": "https://administration-etrangers-en-france.interieur.gouv.fr"
+    }
+  },
+  {
+    "id": "assurance-maladie-france",
+    "titre": "T’affilier à l’assurance maladie",
+    "pays": "FR",
+    "phase": "arrivee",
+    "resume": "L’affiliation est gratuite. La Sécurité sociale rembourse environ 70 % des soins.",
+    "quand": "Dès que tu as ton certificat de scolarité",
+    "ou": "etudiant-etranger.ameli.fr",
+    "cout": "Gratuit",
+    "etapes": [
+      "Inscris-toi en ligne pour obtenir un numéro provisoire.",
+      "Télécharge ton attestation de droits.",
+      "Avec le numéro définitif, crée ton compte ameli et commande la carte Vitale.",
+      "Pense à une mutuelle pour les 30 % restants."
+    ],
+    "documents": [
+      "Passeport",
+      "Titre de séjour",
+      "Certificat de scolarité",
+      "Acte de naissance",
+      "RIB"
+    ],
+    "lien": { "libelle": "Ouvrir ameli", "url": "https://etudiant-etranger.ameli.fr" }
+  },
+  {
+    "id": "caf",
+    "titre": "Vérifier tes droits à la CAF",
+    "pays": "FR",
+    "phase": "arrivee",
+    "resume": "Depuis le 1er juillet 2026, les étudiants hors UE n’ont en principe droit aux APL que s’ils ont une bourse sur critères sociaux ou une activité professionnelle.",
+    "quand": "Après avoir trouvé ton logement",
+    "ou": "caf.fr",
+    "cout": "Gratuit",
+    "etapes": [
+      "Fais une simulation.",
+      "Vérifie ton éligibilité.",
+      "Dépose ta demande en ligne."
+    ],
+    "documents": ["Bail ou attestation de logement", "Titre de séjour", "RIB"],
+    "lien": { "libelle": "Ouvrir caf.fr", "url": "https://www.caf.fr" }
+  },
+  {
+    "id": "visa-allemagne",
+    "titre": "Demander le visa allemand",
+    "pays": "DE",
+    "phase": "avant",
+    "resume": "Compte environ 4 semaines à partir du rendez-vous, parfois plus.",
+    "quand": "Pendant les vacances entre la L1 et la L2",
+    "ou": "Portail consulaire, puis ambassade d’Allemagne à Paris",
+    "cout": "Montant indiqué par l’ambassade",
+    "etapes": [
+      "Crée ton compte sur le portail consulaire et téléverse les justificatifs.",
+      "Attends la vérification préalable du dossier.",
+      "Prends rendez-vous à Paris avec le lien reçu.",
+      "Présente les originaux, paie les frais et donne tes empreintes."
+    ],
+    "documents": [
+      "Passeport valide et sa copie",
+      "Titre de séjour français et sa copie",
+      "Justificatif d’inscription en Allemagne",
+      "Justificatif de ressources (11 904 € par an en 2026)",
+      "Photo biométrique",
+      "Formulaire de demande"
+    ],
+    "lien": { "libelle": "Ouvrir le portail consulaire", "url": "https://digital.diplo.de" }
+  },
+  {
+    "id": "anmeldung",
+    "titre": "Déclarer ton adresse (Anmeldung)",
+    "pays": "DE",
+    "phase": "arrivee",
+    "resume": "L’attestation de domicile est demandée par la banque et l’administration.",
+    "quand": "Dans les 2 semaines suivant ton emménagement",
+    "ou": "Bürgeramt de Sarrebruck ou en ligne",
+    "cout": null,
+    "etapes": [
+      "Demande la Wohnungsgeberbestätigung à ton bailleur.",
+      "Va au Bürgeramt sans rendez-vous le mercredi de 7 h 30 à 11 h 30, ou réserve un créneau en ligne.",
+      "Conserve l’attestation remise."
+    ],
+    "documents": [
+      "Passeport",
+      "Attestation du bailleur (Wohnungsgeberbestätigung)",
+      "Contrat de location"
+    ],
+    "lien": { "libelle": "Ouvrir saarbruecken.de", "url": "https://www.saarbruecken.de" }
+  },
+  {
+    "id": "assurance-maladie-allemagne",
+    "titre": "Choisir ta Krankenkasse",
+    "pays": "DE",
+    "phase": "arrivee",
+    "resume": "Une assurance maladie est obligatoire pour t’inscrire dans un établissement allemand.",
+    "quand": "Avant ton inscription à la htw saar",
+    "ou": "Une caisse publique : TK, AOK, BARMER…",
+    "cout": "Environ 140 à 150 € par mois",
+    "etapes": [
+      "Choisis ta caisse.",
+      "Demande la transmission numérique M10 à la htw saar.",
+      "Si tu es déjà assuré·e à l’étranger, fais déclarer l’exemption par une caisse publique allemande."
+    ],
+    "documents": ["Passeport", "Attestation d’assurance actuelle"],
+    "lien": null
+  },
+  {
+    "id": "rundfunkbeitrag",
+    "titre": "Payer le Rundfunkbeitrag",
+    "pays": "DE",
+    "phase": "arrivee",
+    "resume": "Redevance audiovisuelle due pour chaque logement. En colocation, une seule personne paie.",
+    "quand": "Après ton Anmeldung",
+    "ou": "rundfunkbeitrag.de",
+    "cout": "18,36 € par mois et par logement (2026)",
+    "etapes": [
+      "Demande à ta résidence ou à tes colocataires si le logement est déjà déclaré.",
+      "Sinon, inscris le logement en ligne.",
+      "Partagez les frais entre occupants."
+    ],
+    "documents": [],
+    "lien": { "libelle": "Ouvrir rundfunkbeitrag.de", "url": "https://www.rundfunkbeitrag.de" }
+  },
+  {
+    "id": "sejour-luxembourg",
+    "titre": "Obtenir le droit de séjour au Luxembourg",
+    "pays": "LU",
+    "phase": "avant",
+    "resume": "Génie civil uniquement. Ton titre français ou allemand ne suffit pas au-delà de 90 jours.",
+    "quand": "Dès mars-avril de la L1, avant l’entrée au Luxembourg",
+    "ou": "Direction générale de l’immigration",
+    "cout": "Variable selon la procédure",
+    "etapes": [
+      "Demande à l’ISFATES si tu relèves de la mobilité simplifiée ou de l’autorisation de séjour temporaire.",
+      "Réunis les pièces et dépose la demande avant ton départ.",
+      "Attends la réponse avant d’entrer au Luxembourg."
+    ],
+    "documents": [
+      "Passeport valide",
+      "Lettre d’admission de l’Université du Luxembourg",
+      "Justificatif de ressources",
+      "Justificatif de logement au Luxembourg",
+      "Attestation d’assurance maladie",
+      "Extrait de casier judiciaire traduit et apostillé"
+    ],
+    "lien": {
+      "libelle": "Ouvrir Guichet.lu",
+      "url": "https://guichet.public.lu/fr/citoyens/immigration.html"
+    }
+  },
+  {
+    "id": "commune-luxembourg",
+    "titre": "Déclarer ton arrivée à la commune",
+    "pays": "LU",
+    "phase": "arrivee",
+    "resume": "Délai de 3 jours selon Guichet.lu pour les ressortissants de pays tiers : à vérifier pour ta situation.",
+    "quand": "Dans les 3 jours suivant ton arrivée",
+    "ou": "Administration communale de ton lieu de résidence",
+    "cout": null,
+    "etapes": [
+      "Présente-toi à la commune avec tes documents.",
+      "Demande si un contrôle médical et un titre de séjour sont nécessaires dans les 3 mois.",
+      "Conserve le certificat remis."
+    ],
+    "documents": ["Passeport", "Autorisation de séjour", "Bail ou attestation de logement"],
+    "lien": {
+      "libelle": "Ouvrir Guichet.lu",
+      "url": "https://guichet.public.lu/fr/citoyens/immigration.html"
+    }
+  },
+  {
+    "id": "ccss",
+    "titre": "T’affilier à la sécurité sociale (CCSS)",
+    "pays": "LU",
+    "phase": "arrivee",
+    "resume": "L’affiliation volontaire étudiante ouvre les remboursements de la CNS.",
+    "quand": "À ton arrivée",
+    "ou": "Centre commun de la sécurité sociale",
+    "cout": "Environ 100 € par mois",
+    "etapes": [
+      "Demande l’affiliation volontaire pour étudiants.",
+      "Conserve ta confirmation d’affiliation.",
+      "Envoie ensuite tes factures de soins à la CNS."
+    ],
+    "documents": ["Passeport", "Certificat d’inscription"],
+    "lien": null
+  }
+]

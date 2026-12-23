@@ -1,0 +1,23 @@
+ion-searchbar {
+  --background: var(--surface);
+  --border-radius: 12px;
+  --box-shadow: 0 0 0 1px var(--trait);
+  --placeholder-opacity: 0.75;
+  padding: 0;
+}
+
+ion-item ion-icon {
+  margin-inline-end: 14px;
+  color: var(--texte-secondaire);
+}
+
+.terminee {
+  ion-icon {
+    color: var(--succes);
+  }
+
+  h3 {
+    color: var(--texte-secondaire);
+    text-decoration: line-through;
+  }
+}

@@ -1,0 +1,96 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Agenda</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <app-choix-pays></app-choix-pays>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <main class="page">
+    <ion-segment
+      class="vues"
+      mode="md"
+      aria-label="Contenu de l’agenda"
+      [value]="vue()"
+      (ionChange)="changerVue($event)"
+    >
+      <ion-segment-button value="echeances">
+        <ion-label>Échéances</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="feries">
+        <ion-label>Jours fériés</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    @if (vue() === 'echeances') {
+      @for (echeance of echeancesService.aVenir(); track echeance.id) {
+        <app-carte-echeance
+          [echeance]="echeance"
+          [jourFerie]="joursFeriesService.trouver(echeance.date, echeance.pays)"
+          (supprimer)="supprimer($event)"
+        ></app-carte-echeance>
+      }
+      <p class="discret note">
+        Ces dates peuvent changer d’une année à l’autre : vérifie-les auprès de l’organisme.
+      </p>
+    } @else {
+      @switch (joursFeriesService.etat()) {
+        @case ('chargement') {
+          <p class="attente">
+            <ion-spinner name="crescent" aria-hidden="true"></ion-spinner>
+            Chargement des jours fériés…
+          </p>
+        }
+        @case ('erreur') {
+          <div class="message">
+            <ion-icon name="cloud-offline-outline" aria-hidden="true"></ion-icon>
+            <p>Les jours fériés n’ont pas pu être chargés. Vérifie ta connexion.</p>
+          </div>
+          <ion-button
+            class="bouton-principal"
+            expand="block"
+            (click)="joursFeriesService.charger()"
+          >
+            Réessayer
+          </ion-button>
+        }
+        @case ('hors-ligne') {
+          <div class="message">
+            <ion-icon name="cloud-offline-outline" aria-hidden="true"></ion-icon>
+            <p>Tu es hors connexion : voici les dernières dates enregistrées.</p>
+          </div>
+        }
+      }
+
+      <ul>
+        @for (jour of joursFeriesService.aVenir(); track jour.date + jour.nomLocal) {
+          <li>
+            <div>
+              <h3>{{ jour.nom }}</h3>
+              @if (jour.pays !== 'FR') {
+                <p>{{ jour.nomLocal }}</p>
+              }
+            </div>
+            <p class="quand">
+              <strong>{{ jour.date | date: 'EEE d MMM y' }}</strong>
+              {{ jour.date | joursRestants }}
+            </p>
+          </li>
+        }
+      </ul>
+      @if (joursFeriesService.aVenir().length > 0) {
+        <p class="discret note">
+          Avec les jours propres à la Moselle et à la Sarre. Source : Nager.Date.
+        </p>
+      }
+    }
+  </main>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button aria-label="Ajouter une échéance" (click)="ouvrirFormulaire()">
+      <ion-icon name="add" aria-hidden="true"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

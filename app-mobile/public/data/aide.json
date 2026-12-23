@@ -1,0 +1,38 @@
+{
+  "questions": [
+    { "pays": "FR", "question": "Ai-je le droit de travailler en France ?", "reponse": "Oui, jusqu’à 60 % de la durée annuelle du travail, soit 964 heures par an. La confirmation de validation de ton VLS-TS suffit." },
+    { "pays": "FR", "question": "Je n’ai pas de garant pour mon logement. Que faire ?", "reponse": "Demande la garantie Visale, gérée par Action Logement. Elle est gratuite et largement acceptée par les résidences et les propriétaires." },
+    { "pays": "FR", "question": "Que se passe-t-il après mon Master ?", "reponse": "Tu peux demander une carte de séjour « recherche d’emploi / création d’entreprise », valable 12 mois et non renouvelable." },
+    { "pays": "DE", "question": "Ai-je le droit de travailler en Allemagne ?", "reponse": "Oui, jusqu’à 140 jours complets ou 280 demi-journées par année civile. Les jobs étudiants à l’université (HiWi) ne sont en général pas comptés." },
+    { "pays": "DE", "question": "Comment débloquer mon Sperrkonto ?", "reponse": "Ouvre un compte courant allemand, puis présente à la banque ton certificat d’immatriculation et ton attestation de domicile (Anmeldung)." },
+    { "pays": "DE", "question": "Puis-je rester en Allemagne après mes études ?", "reponse": "Oui, tu peux demander un titre de séjour pour la recherche d’emploi, valable jusqu’à 18 mois." },
+    { "pays": "LU", "question": "Puis-je habiter en France et étudier au Luxembourg ?", "reponse": "C’est risqué : un visa luxembourgeois ne permet pas de résider en France, en Belgique ou en Allemagne, et ta bourse de mobilité peut être réduite. Privilégie un logement au Luxembourg." },
+    { "pays": "LU", "question": "Ai-je droit à l’AideFi ?", "reponse": "En règle générale non : elle est réservée aux résidents luxembourgeois. Tu dois justifier de tes propres ressources." }
+  ],
+  "contacts": [
+    { "nom": "Scolarité ISFATES", "role": "Inscription et études", "pays": "FR", "email": "isfates-scolarite@univ-lorraine.fr", "telephone": null },
+    { "nom": "DRIE – Guichet d’accueil", "role": "Premières démarches en France", "pays": "FR", "email": "drie-welcome-lorraine@univ-lorraine.fr", "telephone": null },
+    { "nom": "DFHI / ISFATES à Sarrebruck", "role": "Cursus franco-allemand", "pays": "DE", "email": "dfhi@htwsaar.de", "telephone": "+49 681 5867-916" },
+    { "nom": "International Office htw saar", "role": "Étudiants internationaux", "pays": "DE", "email": "study@htwsaar.de", "telephone": null },
+    { "nom": "Studierendenwerk Saarland", "role": "Logement étudiant", "pays": "DE", "email": "wohnen@stw-saarland.de", "telephone": null },
+    { "nom": "ISFATES – coordination Luxembourg", "role": "Séjour en L2 génie civil", "pays": "LU", "email": "isfates-contact@univ-lorraine.fr", "telephone": null }
+  ],
+  "glossaire": [
+    { "terme": "ANEF", "definition": "Portail « Étrangers en France » sur lequel tu valides ton VLS-TS, puis renouvelles ton titre de séjour." },
+    { "terme": "Anmeldung", "definition": "Déclaration de ton adresse à Sarrebruck, dans les deux semaines suivant ton emménagement." },
+    { "terme": "CAF", "definition": "Caisse d’allocations familiales : organisme des aides sociales en France." },
+    { "terme": "CCSS", "definition": "Centre commun de la sécurité sociale, au Luxembourg." },
+    { "terme": "Contingent", "definition": "Parcours administratif, français ou allemand. Il détermine tes années dans le pays partenaire." },
+    { "terme": "CVEC", "definition": "Contribution vie étudiante et de campus, à payer chaque année au CROUS selon ton contingent." },
+    { "terme": "DIVA", "definition": "L’association étudiante du DFHI-ISFATES." },
+    { "terme": "ECTS", "definition": "Système européen de crédits : 1 semestre = 30 crédits, 1 an = 60 crédits." },
+    { "terme": "M10", "definition": "Transmission numérique de ton assurance maladie à la htw saar." },
+    { "terme": "Rundfunkbeitrag", "definition": "Redevance qui finance les médias publics en Allemagne." },
+    { "terme": "SIM-Portal", "definition": "Portail de candidature de la htw saar." },
+    { "terme": "Sperrkonto", "definition": "Compte bloqué : l’un des moyens de prouver tes ressources pour le visa allemand." },
+    { "terme": "TLS Contact", "definition": "Prestataire qui reçoit ta demande de visa. Il ne décide pas du visa." },
+    { "terme": "UFA / DFH", "definition": "Université franco-allemande : elle verse une aide pendant tes années dans le pays partenaire." },
+    { "terme": "VLS-TS", "definition": "Visa long séjour valant titre de séjour, obligatoire pour des études de plus de 90 jours en France." },
+    { "terme": "VPD", "definition": "Vorprüfungsdokumentation : certificat d’uni-assist demandé par la htw saar." }
+  ]
+}

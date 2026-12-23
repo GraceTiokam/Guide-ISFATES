@@ -1,0 +1,95 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Lieux utiles</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <app-choix-pays></app-choix-pays>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <main class="page">
+    <ion-button
+      class="bouton-principal"
+      expand="block"
+      [disabled]="geolocalisation.etat() === 'recherche'"
+      (click)="geolocalisation.localiser()"
+    >
+      @if (geolocalisation.etat() === 'recherche') {
+        <ion-spinner slot="start" name="crescent" aria-hidden="true"></ion-spinner>
+        Recherche de ta position…
+      } @else {
+        <ion-icon slot="start" name="locate" aria-hidden="true"></ion-icon>
+        {{ geolocalisation.position() ? 'Actualiser ma position' : 'Trier autour de moi' }}
+      }
+    </ion-button>
+
+    <div class="etat" aria-live="polite">
+      @switch (geolocalisation.etat()) {
+        @case ('refusee') {
+          <div class="message">
+            <ion-icon name="alert-circle-outline" aria-hidden="true"></ion-icon>
+            <p>
+              L’accès à ta position est refusé. Autorise-le dans les réglages de ton téléphone pour
+              voir les distances.
+            </p>
+          </div>
+        }
+        @case ('indisponible') {
+          <div class="message">
+            <ion-icon name="alert-circle-outline" aria-hidden="true"></ion-icon>
+            <p>Position introuvable. Active la localisation, puis réessaie.</p>
+          </div>
+        }
+        @case ('trouvee') {
+          <p class="discret">Du plus proche au plus éloigné, à vol d’oiseau.</p>
+        }
+      }
+    </div>
+
+    <div class="filtres" role="group" aria-label="Filtrer par catégorie">
+      @for (filtre of categories; track filtre.code) {
+        <ion-chip
+          role="button"
+          tabindex="0"
+          [class.actif]="categorie() === filtre.code"
+          [attr.aria-pressed]="categorie() === filtre.code"
+          (click)="basculerCategorie(filtre.code)"
+          (keydown.enter)="basculerCategorie(filtre.code)"
+          (keydown.space)="$event.preventDefault(); basculerCategorie(filtre.code)"
+        >
+          {{ filtre.libelle }}
+        </ion-chip>
+      }
+    </div>
+
+    <ul>
+      @for (lieu of lieux(); track lieu.id) {
+        <li class="lieu">
+          <ion-icon class="icone" [name]="icone(lieu)" aria-hidden="true"></ion-icon>
+          <div>
+            <h2>{{ lieu.nom }}</h2>
+            @if (lieu.distanceKm !== null) {
+              <p class="distance">{{ lieu.distanceKm | distance }}</p>
+            }
+            <p>{{ lieu.adresse }}</p>
+            @if (lieu.conseil) {
+              <p>{{ lieu.conseil }}</p>
+            }
+          </div>
+          <ion-button
+            class="itineraire"
+            target="_blank"
+            rel="noopener"
+            [href]="lienItineraire(lieu)"
+            [attr.aria-label]="'Itinéraire vers ' + lieu.nom"
+          >
+            <ion-icon slot="icon-only" name="navigate-outline" aria-hidden="true"></ion-icon>
+          </ion-button>
+        </li>
+      } @empty {
+        <li class="discret">Aucun lieu de cette catégorie dans ce pays.</li>
+      }
+    </ul>
+  </main>
+</ion-content>
