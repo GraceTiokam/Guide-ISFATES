@@ -32,7 +32,7 @@ FICHE = _load("fiches")
 BASE_URL = "https://gracetiokam.github.io/Guide-ISFATES/"
 LANGS = ("fr", "de")
 OTHER = {"fr": "de", "de": "fr"}
-ASSET_V = "2"
+ASSET_V = "3"
 
 T = {
     "fr": {
@@ -387,12 +387,13 @@ def footer_html(lang, frm):
         '<p class="f-areas">Management <span class="dot o"></span> %s <span class="dot b"></span> %s</p></div>'
         '<nav class="f-nav" aria-label="%s">%s</nav>'
         '<p class="f-note">%s %s</p>'
-        '<p class="f-meta"><span>%s%s %s</span> <a href="https://www.dfhi-isfates.eu" rel="noopener" target="_blank">www.dfhi-isfates.eu %s</a></p>'
+        '<p class="f-meta"><span>%s%s %s</span> <a href="https://www.dfhi-isfates.eu" rel="noopener" target="_blank">www.dfhi-isfates.eu %s</a> <a class="f-cr" href="%s#credits-photos">%s</a></p>'
         '</div></footer>'
     ) % (page_url("home", lang, frm), root, esc(CFG.SITE[lang]["name"]),
          "Ingénierie" if lang == "fr" else "Ingenieurwesen", "Informatique" if lang == "fr" else "Informatik",
          t["footer_nav"], "".join(cols), icon("alert"), esc(t["disclaimer"]),
-         t["checked"], " :" if lang == "fr" else ":", CFG.LAST_CHECK[lang], icon("ext"))
+         t["checked"], " :" if lang == "fr" else ":", CFG.LAST_CHECK[lang], icon("ext"),
+         page_url("contacts", lang, frm), "Crédits photos" if lang == "fr" else "Bildnachweise")
 
 def layout(lang, frm, key, title, desc, main_html, alt_key=None):
     t = T[lang]

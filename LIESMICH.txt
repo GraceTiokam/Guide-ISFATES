@@ -66,6 +66,10 @@ nouveaux éléments à la fin, ne jamais en insérer ni en réordonner. Le compt
 Images : après l’ajout d’une photo, lancer « python3 tools/webp.py ». Le build
 utilise la version WebP quand elle existe.
 
+Crédits photos : pas de mention sur les images. Ajouter chaque photo libre à la
+liste « Crédits photos » en bas de src/sections/kontakte-saar.html (obligation
+des licences CC BY et CC BY-SA).
+
 Fiches : ne remplir "checked" qu’après avoir relu la source officielle. Une
 information non confirmée reste marquée « à vérifier ».
 
