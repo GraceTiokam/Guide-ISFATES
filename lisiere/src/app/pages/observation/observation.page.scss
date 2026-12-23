@@ -1,0 +1,32 @@
+app-photo-carnet {
+  display: block;
+  margin-bottom: var(--e4);
+  --format: 4 / 3;
+  --onglet-largeur: 18px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--e2) var(--e5);
+  margin-block: var(--e5);
+}
+
+dt {
+  color: var(--encre-douce);
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  white-space: pre-line;
+}
+
+.actions {
+  display: flex;
+  gap: var(--e2);
+  margin-top: var(--e5);
+}

@@ -1,0 +1,55 @@
+ion-tab-bar {
+  --border: 1px solid var(--trait);
+  height: 60px;
+}
+
+ion-tab-button {
+  position: relative;
+  font-size: var(--t-petit);
+
+  &.tab-selected {
+    font-weight: 700;
+
+    // Repère lichen : l'onglet courant ne repose pas que sur la nuance de texte.
+    &::before {
+      position: absolute;
+      top: 0;
+      left: calc(50% - 20px);
+      width: 40px;
+      height: 4px;
+      border-radius: 0 0 4px 4px;
+      background: var(--lichen);
+      content: '';
+    }
+  }
+}
+
+// Sur grand écran, la barre du bas devient une colonne à gauche.
+@media (min-width: 900px) {
+  ion-tabs.onglets {
+    flex-direction: row-reverse;
+  }
+
+  ion-tab-bar {
+    --border: 0;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 112px;
+    height: 100%;
+    padding-top: var(--e5);
+    border-right: 1px solid var(--trait);
+  }
+
+  ion-tab-button {
+    flex: 0 0 72px;
+    width: 100%;
+
+    &.tab-selected::before {
+      top: 16px;
+      left: 0;
+      width: 4px;
+      height: 40px;
+      border-radius: 0 4px 4px 0;
+    }
+  }
+}

@@ -1,0 +1,66 @@
+form {
+  display: grid;
+  gap: var(--e5);
+}
+
+.champ {
+  display: grid;
+  justify-items: start;
+  gap: var(--e1);
+
+  > ion-button[expand='block'] {
+    justify-self: stretch;
+  }
+}
+
+.duo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--e4);
+}
+
+ion-button {
+  margin-inline: 0;
+}
+
+ion-button[fill='clear'] {
+  --padding-start: 0;
+}
+
+.actions-photo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--e4);
+}
+
+ion-input,
+ion-textarea {
+  --background: var(--papier);
+  --border-color: var(--encre-douce);
+  --border-radius: 8px;
+}
+
+.apercu {
+  width: 100%;
+  max-height: 320px;
+  border-radius: var(--rayon-photo);
+  object-fit: cover;
+}
+
+.erreur {
+  color: var(--alerte);
+}
+
+ion-footer {
+  ion-toolbar {
+    --background: var(--papier);
+    --padding-start: var(--e4);
+    --padding-end: var(--e4);
+    border-top: 1px solid var(--trait);
+  }
+
+  ion-button {
+    max-width: 460px;
+    margin: var(--e1) auto;
+  }
+}

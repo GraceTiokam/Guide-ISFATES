@@ -1,0 +1,68 @@
+// Charte graphique : toutes les valeurs partagées de l'application sont ici.
+:root {
+  // Couleurs de base
+  --encre: #14322c;
+  --encre-douce: #4a625b;
+  --brume: #f3f6f4;
+  --papier: #ffffff;
+  --trait: #d3ddd8;
+  --sapin: #1c5c4c;
+  --lichen: #f2b705; // réservé à ce qui appartient à l'utilisateur (son carnet, sa sélection)
+  --alerte: #b3261e;
+
+  // Onglets de couleur des groupes, comme sur la tranche d'un guide d'identification
+  --groupe-oiseaux: #2a6fb0;
+  --groupe-plantes: #3b7d3a;
+  --groupe-insectes: #b85c00;
+  --groupe-champignons: #97457f;
+  --groupe-mammiferes: #7a5230;
+  --groupe-reptiles: #0f7f83;
+  --groupe-arachnides: #a8323e;
+  --groupe-autres: #5d6b66;
+
+  // Espacements (base 4 px) et formes
+  --e1: 4px;
+  --e2: 8px;
+  --e3: 12px;
+  --e4: 16px;
+  --e5: 24px;
+  --e6: 40px;
+  --rayon-photo: 6px;
+  --zone-tactile: 48px;
+  --largeur-page: 1120px;
+  --largeur-lecture: 680px;
+
+  // Échelle typographique
+  --t-petit: 0.875rem;
+  --t-corps: 1.0625rem;
+  --t-sous-titre: 1.25rem;
+  --t-titre: clamp(1.75rem, 1.4rem + 1.8vw, 2.5rem);
+
+  // Raccordement au thème Ionic
+  --ion-font-family: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --ion-background-color: var(--brume);
+  --ion-background-color-rgb: 243, 246, 244;
+  --ion-text-color: var(--encre);
+  --ion-text-color-rgb: 20, 50, 44;
+  --ion-border-color: var(--trait);
+  --ion-toolbar-background: var(--brume);
+  --ion-toolbar-border-color: transparent;
+  --ion-item-background: transparent;
+  --ion-tab-bar-background: var(--papier);
+  --ion-tab-bar-color: var(--encre-douce);
+  --ion-tab-bar-color-selected: var(--encre);
+
+  --ion-color-primary: #1c5c4c;
+  --ion-color-primary-rgb: 28, 92, 76;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #195143;
+  --ion-color-primary-tint: #336c5e;
+
+  --ion-color-danger: #b3261e;
+  --ion-color-danger-rgb: 179, 38, 30;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #9e211a;
+  --ion-color-danger-tint: #bb3c35;
+}

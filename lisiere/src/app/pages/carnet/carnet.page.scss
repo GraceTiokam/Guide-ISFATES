@@ -1,0 +1,38 @@
+section {
+  margin-top: var(--e5);
+}
+
+li {
+  border-bottom: 1px solid var(--trait);
+}
+
+a {
+  display: grid;
+  grid-template-columns: 40px 72px 1fr;
+  align-items: center;
+  gap: var(--e3);
+  padding-block: var(--e3);
+  color: inherit;
+  text-decoration: none;
+}
+
+time {
+  display: grid;
+  justify-items: center;
+  line-height: 1.1;
+
+  strong {
+    font-size: 1.625rem;
+  }
+}
+
+app-photo-carnet {
+  --onglet-largeur: 7px;
+}
+
+.resume {
+  display: grid;
+  min-width: 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}

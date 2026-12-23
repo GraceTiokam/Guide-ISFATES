@@ -1,0 +1,57 @@
+ion-searchbar {
+  --background: var(--papier);
+  --border-radius: 8px;
+  --box-shadow: inset 0 0 0 1px var(--encre-douce);
+  --placeholder-color: var(--encre-douce);
+  --placeholder-opacity: 1;
+  padding: var(--e2) 0 var(--e4);
+}
+
+button {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.resultats {
+  li {
+    border-bottom: 1px solid var(--trait);
+  }
+
+  button {
+    width: 100%;
+    padding: var(--e2) 0;
+  }
+}
+
+.attente {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  padding-block: var(--e2);
+
+  ion-skeleton-text {
+    flex: 0 0 50%;
+    height: 20px;
+
+    &:first-child {
+      flex: 0 0 56px;
+      height: 56px;
+    }
+  }
+}
+
+.exemples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--e4);
+
+  button {
+    min-height: var(--zone-tactile);
+    padding: 0;
+    color: var(--sapin);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}

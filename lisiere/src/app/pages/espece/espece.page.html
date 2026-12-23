@@ -1,0 +1,143 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="retour" aria-label="Retour" />
+    </ion-buttons>
+    <ion-title>Fiche espèce</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page fiche">
+    @if (fiche(); as f) {
+      @switch (f.statut) {
+        @case ('chargement') {
+          <div class="photo" aria-busy="true"><ion-skeleton-text animated class="attente" /></div>
+          <div class="texte"><ion-skeleton-text animated class="attente-titre" /></div>
+        }
+        @case ('erreur') {
+          <app-message-etat
+            titre="La fiche n’a pas pu être chargée"
+            [texte]="f.message"
+            action="Réessayer"
+            [erreur]="true"
+            (agir)="reessayer()"
+          />
+        }
+      }
+    }
+
+    <ng-container *appSiPret="fiche(); let espece">
+      <figure class="photo">
+        <app-photo-espece
+          [url]="espece.photo?.url ?? null"
+          [groupe]="espece.groupe"
+          [alt]="espece.nom"
+        />
+        @if (espece.photo; as photo) {
+          <figcaption class="discret">Photo : {{ photo.credit }}</figcaption>
+        }
+      </figure>
+
+      <div class="texte">
+        <header>
+          <h1>{{ espece.nom }}</h1>
+          <p class="nom-latin">{{ espece.nomLatin }}</p>
+          <p class="groupe" [style.--couleur]="'var(--groupe-' + espece.groupe + ')'">
+            {{ nomGroupe(espece.groupe) }}
+          </p>
+        </header>
+
+        @if (mesObservations(); as miennes) {
+          @if (miennes.length) {
+            <a class="mienne" [routerLink]="['/carnet/observation', miennes[0].id]">
+              Dans votre carnet, vue le {{ miennes[0].date | date: 'd MMMM y' }}
+            </a>
+          }
+        }
+
+        <p>
+          @if (espece.famille; as famille) {
+            Famille : {{ famille }}<br />
+          }
+          <a [href]="lienWikipedia(espece.nomLatin)" target="_blank" rel="noopener">
+            Chercher sur Wikipédia
+          </a>
+        </p>
+
+        <section>
+          <h2>
+            @if (nomLieu(); as nom) {
+              Quand l’observer à {{ lieux.rayonKm() }} km autour de {{ nom }}
+            } @else {
+              Quand l’observer près de chez vous
+            }
+          </h2>
+          @if (!lieux.lieu()) {
+            <p>
+              Choisissez d’abord un lieu dans l’onglet <a routerLink="/autour">Autour</a> pour voir
+              les mois favorables.
+            </p>
+          } @else if (presence(); as p) {
+            @switch (p.statut) {
+              @case ('chargement') {
+                <ion-skeleton-text animated class="attente-graphique" />
+              }
+              @case ('erreur') {
+                <app-message-etat
+                  titre="Les observations locales n’ont pas pu être chargées"
+                  [texte]="p.message"
+                  action="Réessayer"
+                  [erreur]="true"
+                  (agir)="reessayer()"
+                />
+              }
+              @case ('vide') {
+                <p>Aucune observation confirmée dans ce rayon. Vous seriez la première personne.</p>
+              }
+            }
+          }
+          <app-saison *appSiPret="presence(); let donnees" [valeurs]="donnees.saison" />
+        </section>
+
+        <section *appSiPret="presence(); let donnees">
+          <h2>Derniers signalements</h2>
+          <ul class="liste-nue">
+            @for (signalement of donnees.signalements; track signalement.id) {
+              <li>
+                <a [href]="signalement.url" target="_blank" rel="noopener" class="signalement">
+                  <span class="vignette">
+                    @if (signalement.photoUrl; as url) {
+                      <img appPhotoSecours [src]="url" alt="" loading="lazy" />
+                    }
+                  </span>
+                  <span>
+                    <strong>{{ (signalement.date | date: 'd MMMM y') ?? 'Date inconnue' }}</strong>
+                    <span class="discret">{{ signalement.lieu }}</span>
+                  </span>
+                  <span class="discret distance">
+                    @if (signalement.distance !== null) {
+                      à {{ signalement.distance | distance }}
+                    } @else {
+                      lieu masqué
+                    }
+                  </span>
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+      </div>
+    </ng-container>
+  </div>
+</ion-content>
+
+@if (fiche().statut === 'pret') {
+  <ion-footer>
+    <ion-toolbar>
+      <ion-button expand="block" routerLink="/saisie" [queryParams]="{ espece: id() }">
+        Noter une observation
+      </ion-button>
+    </ion-toolbar>
+  </ion-footer>
+}

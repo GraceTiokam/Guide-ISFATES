@@ -1,0 +1,57 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Carnet</ion-title>
+    @if (mois().length) {
+      <ion-buttons slot="end">
+        <ion-button fill="solid" color="primary" (click)="noter()">Noter</ion-button>
+      </ion-buttons>
+    }
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page page--lecture">
+    <h1>Vos observations</h1>
+
+    @for (groupe of mois(); track groupe.debut) {
+      @if ($first) {
+        <p class="discret">
+          {{ carnet.observations().length | i18nPlural: plurielObservations }},
+          {{ carnet.idsEspeces().size | i18nPlural: plurielEspeces }}
+        </p>
+      }
+      <section>
+        <h2>{{ groupe.debut | date: 'MMMM y' | titlecase }}</h2>
+        <ul class="liste-nue">
+          @for (observation of groupe.observations; track observation.id) {
+            <li>
+              <a [routerLink]="['/carnet/observation', observation.id]">
+                <time [attr.datetime]="observation.date">
+                  <strong>{{ observation.date | date: 'd' }}</strong>
+                  <span class="discret">{{ observation.date | date: 'EEE' }}</span>
+                </time>
+                <app-photo-carnet [observation]="observation" />
+                <span class="resume">
+                  <strong>{{ observation.espece.nom }}</strong>
+                  @if (observation.nombre > 1) {
+                    <span>{{ observation.nombre }} individus</span>
+                  }
+                  @if (observation.lieuDit) {
+                    <span class="discret">{{ observation.lieuDit }}</span>
+                  }
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+      </section>
+    } @empty {
+      <app-message-etat
+        titre="Votre carnet est vide"
+        texte="Notez une première rencontre : une mésange à la fenêtre, un champignon au bord du chemin. Tout reste sur cet appareil, même sans connexion."
+        action="Noter une observation"
+        (agir)="noter()"
+      />
+    }
+  </div>
+</ion-content>

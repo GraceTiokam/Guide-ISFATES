@@ -1,0 +1,143 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Lisière</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/autour/a-propos" aria-label="À propos de Lisière">
+        <ion-icon slot="icon-only" name="information-circle-outline" />
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (lieux.lieu(); as lieu) {
+    <div class="page">
+      <h1>
+        <button type="button" class="lieu" (click)="choixLieuOuvert.set(true)">
+          {{ lieu.nom }}
+          <ion-icon name="chevron-down-outline" aria-hidden="true" />
+          <span class="hors-ecran">, changer de lieu</span>
+        </button>
+      </h1>
+
+      <div class="reglages">
+        <ion-select
+          label="Période"
+          labelPlacement="stacked"
+          interface="popover"
+          [(ngModel)]="periode"
+        >
+          <ion-select-option value="mois">En {{ maintenant | date: 'MMMM' }}</ion-select-option>
+          <ion-select-option value="annee">Toute l’année</ion-select-option>
+        </ion-select>
+        <ion-select
+          label="Rayon"
+          labelPlacement="stacked"
+          interface="popover"
+          [ngModel]="lieux.rayonKm()"
+          (ngModelChange)="lieux.changerRayon($event)"
+        >
+          @for (rayon of rayons; track rayon) {
+            <ion-select-option [value]="rayon">{{ rayon }} km</ion-select-option>
+          }
+        </ion-select>
+      </div>
+
+      <app-filtre-groupes [(groupe)]="groupe" />
+
+      @if (etat(); as e) {
+        @switch (e.statut) {
+          @case ('chargement') {
+            <p class="bilan discret" role="status">Recherche des espèces…</p>
+            <div class="planche" aria-hidden="true">
+              @for (i of [1, 2, 3, 4, 5, 6, 7]; track i) {
+                <ion-skeleton-text animated class="attente" />
+              }
+            </div>
+          }
+          @case ('erreur') {
+            <app-message-etat
+              titre="Les espèces n’ont pas pu être chargées"
+              [texte]="e.message"
+              action="Réessayer"
+              [erreur]="true"
+              (agir)="reessayer()"
+            />
+          }
+          @case ('vide') {
+            <app-message-etat
+              titre="Rien de signalé ici avec ces réglages"
+              texte="Augmentez le rayon, ou regardez tous les groupes sur l’année entière."
+              action="Tout afficher sur l’année"
+              (agir)="elargir()"
+            />
+          }
+        }
+      }
+
+      <ng-container *appSiPret="etat(); let page">
+        <p class="bilan discret" role="status">
+          {{ page.total | i18nPlural: pluriel }}, des plus courantes aux plus rares
+        </p>
+        <ul class="planche liste-nue">
+          @for (espece of page.especes; track espece.id) {
+            <li>
+              <a [routerLink]="['/autour/espece', espece.id]">
+                <app-photo-espece [url]="espece.photoUrl" [groupe]="espece.groupe" />
+                <strong>{{ espece.nom }}</strong>
+                <span class="nom-latin">{{ espece.nomLatin }}</span>
+                <span class="discret">
+                  @if (carnet.idsEspeces().has(espece.id)) {
+                    <span class="note">Dans votre carnet</span>
+                  } @else {
+                    Vue {{ espece.nombreObservations | number }} fois
+                  }
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+        <ion-infinite-scroll
+          [disabled]="page.especes.length >= page.total"
+          (ionInfinite)="chargerSuite($event)"
+        >
+          <ion-infinite-scroll-content loadingSpinner="crescent" />
+        </ion-infinite-scroll>
+      </ng-container>
+    </div>
+  } @else {
+    <div class="page accueil">
+      <h1>Quelles espèces vivent autour de vous ?</h1>
+      <p>
+        Lisière montre les animaux, les plantes et les champignons observés près d’un lieu, et garde
+        la trace de vos propres rencontres.
+      </p>
+      <app-choix-lieu />
+      <p class="discret">
+        Votre position sert à interroger la base iNaturalist. Elle n’est enregistrée que sur cet
+        appareil.
+      </p>
+    </div>
+  }
+
+  <ion-modal
+    [isOpen]="choixLieuOuvert()"
+    [initialBreakpoint]="0.75"
+    [breakpoints]="[0, 0.75, 1]"
+    (didDismiss)="choixLieuOuvert.set(false)"
+  >
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Changer de lieu</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="choixLieuOuvert.set(false)">Fermer</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <app-choix-lieu (termine)="choixLieuOuvert.set(false)" />
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

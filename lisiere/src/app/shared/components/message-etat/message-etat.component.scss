@@ -1,0 +1,15 @@
+.message {
+  display: grid;
+  justify-items: start;
+  gap: var(--e2);
+  max-width: 46ch;
+  padding-block: var(--e5);
+
+  &--erreur h2 {
+    color: var(--alerte);
+  }
+
+  ion-button {
+    margin: var(--e2) 0 0;
+  }
+}

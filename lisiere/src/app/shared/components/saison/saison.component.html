@@ -1,0 +1,25 @@
+<p class="valeur" aria-live="polite">
+  <strong>{{ moisChoisi().nom | titlecase }}</strong>
+  @if (moisChoisi().valeur) {
+    {{ moisChoisi().valeur | number }}
+    {{ moisChoisi().valeur > 1 ? 'observations' : 'observation' }}
+  } @else {
+    aucune observation
+  }
+</p>
+
+<div class="graphique" role="group" aria-label="Observations par mois">
+  @for (barre of barres(); track barre.nom; let i = $index) {
+    <button
+      type="button"
+      [class.choisi]="i === choisi()"
+      [attr.aria-pressed]="i === choisi()"
+      [attr.aria-label]="barre.nom + ' : ' + barre.valeur"
+      (click)="choisi.set(i)"
+      (mouseenter)="choisi.set(i)"
+    >
+      <span class="piste"><span class="barre" [style.height.%]="barre.hauteur"></span></span>
+      <span class="initiale">{{ barre.nom.charAt(0) | titlecase }}</span>
+    </button>
+  }
+</div>

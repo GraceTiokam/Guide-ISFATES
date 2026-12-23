@@ -1,0 +1,54 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/carnet" aria-label="Retour" />
+    </ion-buttons>
+    <ion-title>Observation</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page page--lecture">
+    @if (observation(); as o) {
+      <app-photo-carnet [observation]="o" />
+
+      <h1>{{ o.espece.nom }}</h1>
+      <p class="nom-latin">{{ o.espece.nomLatin }}</p>
+
+      <dl>
+        <dt>Date</dt>
+        <dd>{{ o.date | date: 'EEEE d MMMM y' }}</dd>
+        <dt>Nombre</dt>
+        <dd>{{ o.nombre }}</dd>
+        @if (o.lieuDit) {
+          <dt>Lieu</dt>
+          <dd>{{ o.lieuDit }}</dd>
+        }
+        @if (o.coordonnees; as c) {
+          <dt>Position</dt>
+          <dd>{{ c | coordonnees }}</dd>
+        }
+        @if (o.note) {
+          <dt>Note</dt>
+          <dd class="note">{{ o.note }}</dd>
+        }
+      </dl>
+
+      <a [routerLink]="['/carnet/espece', o.espece.id]">Voir la fiche de l’espèce</a>
+
+      <div class="actions">
+        <ion-button [routerLink]="['/saisie', o.id]">Modifier</ion-button>
+        <ion-button fill="clear" color="danger" (click)="confirmerSuppression()">
+          Supprimer
+        </ion-button>
+      </div>
+    } @else {
+      <app-message-etat
+        titre="Observation introuvable"
+        texte="Elle a peut-être été supprimée de ce carnet."
+        action="Revenir au carnet"
+        (agir)="retourCarnet()"
+      />
+    }
+  </div>
+</ion-content>

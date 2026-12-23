@@ -1,0 +1,129 @@
+@use '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+@use '@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css';
+@use '@ionic/angular/css/core.css';
+@use '@ionic/angular/css/normalize.css';
+@use '@ionic/angular/css/structure.css';
+@use '@ionic/angular/css/typography.css';
+@use '@ionic/angular/css/padding.css';
+@use 'variables';
+
+body {
+  font-size: var(--t-corps);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--t-titre);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--t-sous-titre);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+a {
+  color: var(--sapin);
+}
+
+:focus-visible {
+  outline: 3px solid var(--sapin);
+  outline-offset: 2px;
+}
+
+// Les noms scientifiques s'écrivent en italique, par convention.
+.nom-latin {
+  color: var(--encre-douce);
+  font-size: var(--t-petit);
+  font-style: italic;
+}
+
+.discret {
+  color: var(--encre-douce);
+  font-size: var(--t-petit);
+}
+
+.page {
+  max-width: var(--largeur-page);
+  margin-inline: auto;
+  padding: var(--e4) var(--e4) var(--e6);
+}
+
+.page--lecture {
+  max-width: var(--largeur-lecture);
+}
+
+.liste-nue {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hors-ecran {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+ion-button {
+  min-height: var(--zone-tactile);
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+  --border-radius: 8px;
+  --box-shadow: none;
+}
+
+ion-back-button {
+  --color: var(--encre);
+  min-width: var(--zone-tactile);
+}
+
+ion-header.header-md,
+ion-footer.footer-md {
+  box-shadow: none;
+}
+
+ion-title {
+  font-weight: 700;
+}
+
+ion-buttons ion-button {
+  height: 44px;
+  min-height: 44px;
+
+  &::part(native) {
+    border-radius: 8px;
+  }
+}
+
+ion-toast {
+  // Laisse la navigation du bas accessible pendant l'affichage du message.
+  height: calc(100% - 64px);
+  --background: var(--encre);
+  --color: var(--papier);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

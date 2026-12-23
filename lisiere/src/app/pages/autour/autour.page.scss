@@ -1,0 +1,98 @@
+.lieu {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  min-height: var(--zone-tactile);
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  ion-icon {
+    flex: none;
+    font-size: 0.7em;
+  }
+}
+
+.reglages {
+  display: flex;
+  gap: var(--e5);
+  max-width: 420px;
+  margin-bottom: var(--e2);
+
+  ion-select {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 56px;
+    --highlight-color-focused: var(--sapin);
+  }
+}
+
+.bilan {
+  margin-block: var(--e4) var(--e3);
+}
+
+// La première espèce, la plus observée, occupe toute la largeur sur téléphone.
+.planche {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e5) var(--e3);
+
+  > :first-child {
+    grid-column: span 2;
+    --format: 16 / 10;
+  }
+
+  a {
+    display: grid;
+    color: inherit;
+    line-height: 1.35;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  app-photo-espece {
+    margin-bottom: var(--e2);
+  }
+}
+
+.attente {
+  aspect-ratio: var(--format, 1);
+  height: auto;
+  margin: 0;
+  border-radius: var(--rayon-photo);
+}
+
+.note {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--lichen);
+  color: var(--encre);
+  font-weight: 650;
+}
+
+.accueil {
+  display: grid;
+  gap: var(--e4);
+  max-width: var(--largeur-lecture);
+  padding-top: var(--e5);
+
+  h1 {
+    max-width: 14ch;
+    font-size: clamp(2.25rem, 1.6rem + 3.2vw, 3.25rem);
+  }
+}
+
+@media (min-width: 600px) {
+  .planche {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+
+    > :first-child {
+      grid-column: auto;
+      --format: 1;
+    }
+  }
+}

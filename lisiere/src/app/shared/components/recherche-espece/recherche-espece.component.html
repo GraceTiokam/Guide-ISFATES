@@ -1,0 +1,55 @@
+<ion-searchbar
+  [(ngModel)]="texte"
+  [debounce]="0"
+  placeholder="Nom français ou latin"
+  inputmode="search"
+  enterkeyhint="search"
+  aria-label="Nom de l’espèce"
+/>
+
+@if (etat(); as e) {
+  @switch (e.statut) {
+    @case ('chargement') {
+      <ul class="liste-nue" aria-label="Recherche en cours" aria-busy="true">
+        @for (i of [1, 2, 3, 4]; track i) {
+          <li class="attente">
+            <ion-skeleton-text animated />
+            <ion-skeleton-text animated />
+          </li>
+        }
+      </ul>
+    }
+    @case ('erreur') {
+      <app-message-etat
+        titre="La recherche a échoué"
+        [texte]="e.message"
+        action="Réessayer"
+        [erreur]="true"
+        (agir)="reessayer()"
+      />
+    }
+    @case ('vide') {
+      <app-message-etat
+        titre="Aucune espèce trouvée"
+        texte="Vérifiez l’orthographe, ou essayez un nom plus court : « mésange » plutôt que « petite mésange du jardin »."
+      />
+    }
+  }
+
+  <ul class="liste-nue resultats" *appSiPret="e; let especes">
+    @for (espece of especes; track espece.id) {
+      <li>
+        <button type="button" (click)="choisie.emit(espece)">
+          <app-ligne-espece [espece]="espece" />
+        </button>
+      </li>
+    }
+  </ul>
+} @else {
+  <p class="discret">Par exemple</p>
+  <div class="exemples">
+    @for (exemple of exemples; track exemple) {
+      <button type="button" (click)="texte.set(exemple)">{{ exemple }}</button>
+    }
+  </div>
+}

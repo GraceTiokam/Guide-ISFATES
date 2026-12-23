@@ -1,0 +1,45 @@
+.bande {
+  display: flex;
+  gap: var(--e1);
+  margin-inline: calc(-1 * var(--e4));
+  padding: var(--e1) var(--e4);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+button {
+  --couleur: var(--encre);
+  flex: none;
+  min-height: var(--zone-tactile);
+  padding: 0 var(--e3);
+  border-bottom: 4px solid var(--couleur);
+  border-radius: 6px 6px 0 0;
+  background: transparent;
+  color: var(--encre);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+
+  &[aria-pressed='true'] {
+    background: var(--couleur);
+    color: var(--papier);
+    font-weight: 650;
+  }
+
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+@media (min-width: 768px) {
+  .bande {
+    flex-wrap: wrap;
+  }
+}

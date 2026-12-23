@@ -1,0 +1,157 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/carnet" aria-label="Retour" />
+    </ion-buttons>
+    <ion-title>{{ id() ? 'Modifier l’observation' : 'Nouvelle observation' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page page--lecture">
+    @if (introuvable()) {
+      <app-message-etat
+        titre="Observation introuvable"
+        texte="Elle a peut-être été supprimée de ce carnet."
+      />
+    } @else {
+      <form id="saisie" [formGroup]="formulaire" (ngSubmit)="enregistrer()" novalidate>
+        @let champs = formulaire.controls;
+
+        <div class="champ">
+          @if (champs.espece.value; as choisie) {
+            <app-ligne-espece [espece]="choisie" />
+            <ion-button fill="clear" (click)="rechercheOuverte.set(true)">
+              Changer d’espèce
+            </ion-button>
+          } @else {
+            <ion-button expand="block" fill="outline" (click)="rechercheOuverte.set(true)">
+              Choisir l’espèce
+            </ion-button>
+            @if (champs.espece.touched) {
+              <p class="erreur" role="alert">Choisissez l’espèce observée.</p>
+            }
+          }
+        </div>
+
+        <div class="duo">
+          <ion-input
+            formControlName="date"
+            type="date"
+            label="Date"
+            labelPlacement="stacked"
+            fill="outline"
+            [max]="aujourdhui"
+            [errorText]="
+              champs.date.hasError('futur')
+                ? 'La date ne peut pas être dans le futur.'
+                : 'Indiquez la date.'
+            "
+          />
+          <ion-input
+            formControlName="nombre"
+            type="number"
+            inputmode="numeric"
+            label="Nombre d’individus"
+            labelPlacement="stacked"
+            fill="outline"
+            [min]="1"
+            [max]="9999"
+            errorText="Entrez un nombre entier entre 1 et 9999."
+          />
+        </div>
+
+        <ion-input
+          formControlName="lieuDit"
+          label="Lieu (facultatif)"
+          labelPlacement="stacked"
+          fill="outline"
+          placeholder="Plan d’eau, près du ponton"
+          [maxlength]="80"
+        />
+
+        <div class="champ">
+          @if (champs.coordonnees.value; as c) {
+            <p>
+              Position : {{ c | coordonnees }}
+              @if (c.precision) {
+                <span class="discret">à {{ c.precision }} m près</span>
+              }
+            </p>
+            <ion-button fill="clear" (click)="changerCoordonnees(null)">
+              Retirer la position
+            </ion-button>
+          } @else {
+            <ion-button fill="outline" [disabled]="localisation()" (click)="ajouterPosition()">
+              @if (localisation()) {
+                <ion-spinner name="crescent" aria-label="Localisation en cours" />
+              } @else {
+                Ajouter ma position
+              }
+            </ion-button>
+          }
+          @if (erreurPosition(); as message) {
+            <p class="erreur" role="alert">{{ message }}</p>
+          }
+        </div>
+
+        <div class="champ">
+          @if (apercu(); as adresse) {
+            <img [src]="adresse" alt="Photo de l’observation" class="apercu" />
+            <ion-button fill="clear" (click)="retirerPhoto()">Retirer la photo</ion-button>
+          } @else {
+            <div class="actions-photo">
+              <ion-button fill="outline" (click)="ajouterPhoto('appareil')">
+                Prendre une photo
+              </ion-button>
+              <ion-button fill="clear" (click)="ajouterPhoto('galerie')">
+                Choisir une image
+              </ion-button>
+            </div>
+          }
+          @if (erreurPhoto(); as message) {
+            <p class="erreur" role="alert">{{ message }}</p>
+          }
+        </div>
+
+        <ion-textarea
+          formControlName="note"
+          label="Note (facultatif)"
+          labelPlacement="stacked"
+          fill="outline"
+          placeholder="Comportement, météo, détail qui vous a frappé"
+          [rows]="4"
+          [autoGrow]="true"
+          [counter]="true"
+          [maxlength]="500"
+        />
+      </form>
+    }
+  </div>
+
+  <ion-modal [isOpen]="rechercheOuverte()" (didDismiss)="rechercheOuverte.set(false)">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Choisir l’espèce</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="rechercheOuverte.set(false)">Fermer</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <app-recherche-espece (choisie)="choisirEspece($event)" />
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>
+
+@if (!introuvable()) {
+  <ion-footer>
+    <ion-toolbar>
+      <ion-button expand="block" [disabled]="enregistrement()" (click)="enregistrer()">
+        Enregistrer l’observation
+      </ion-button>
+    </ion-toolbar>
+  </ion-footer>
+}

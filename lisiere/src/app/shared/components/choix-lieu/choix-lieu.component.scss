@@ -1,0 +1,46 @@
+:host {
+  display: grid;
+  gap: var(--e4);
+  max-width: 460px;
+}
+
+ion-button {
+  margin: 0;
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: var(--e2);
+
+  ion-button {
+    height: 56px;
+  }
+}
+
+ion-input {
+  --background: var(--papier);
+  --border-color: var(--encre-douce);
+  --border-radius: 8px;
+}
+
+.erreur {
+  color: var(--alerte);
+}
+
+li {
+  border-bottom: 1px solid var(--trait);
+}
+
+li button {
+  display: grid;
+  width: 100%;
+  min-height: var(--zone-tactile);
+  padding: var(--e2) 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}

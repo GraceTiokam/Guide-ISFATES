@@ -1,0 +1,58 @@
+<ion-button expand="block" [disabled]="localisation()" (click)="utiliserPosition()">
+  @if (localisation()) {
+    <ion-spinner name="crescent" aria-label="Localisation en cours" />
+  } @else {
+    Utiliser ma position
+  }
+</ion-button>
+@if (erreurPosition(); as message) {
+  <p class="erreur" role="alert">{{ message }}</p>
+}
+
+<form [formGroup]="formulaire" (ngSubmit)="chercher()" novalidate>
+  <ion-input
+    formControlName="commune"
+    label="Ou une commune"
+    labelPlacement="stacked"
+    fill="outline"
+    placeholder="Metz, Sarrebruck…"
+    autocomplete="off"
+    enterkeyhint="search"
+    errorText="Saisissez au moins deux lettres."
+  />
+  <ion-button type="submit" fill="outline">Chercher</ion-button>
+</form>
+
+@if (resultats(); as etat) {
+  @switch (etat.statut) {
+    @case ('chargement') {
+      <ion-spinner name="crescent" aria-label="Recherche en cours" />
+    }
+    @case ('erreur') {
+      <app-message-etat
+        titre="La recherche a échoué"
+        [texte]="etat.message"
+        action="Réessayer"
+        [erreur]="true"
+        (agir)="chercher()"
+      />
+    }
+    @case ('vide') {
+      <app-message-etat
+        titre="Aucune commune trouvée"
+        texte="Vérifiez l’orthographe, ou cherchez une ville voisine plus grande."
+      />
+    }
+  }
+
+  <ul class="liste-nue" *appSiPret="etat; let lieux">
+    @for (lieu of lieux; track $index) {
+      <li>
+        <button type="button" (click)="choisir(lieu)">
+          <strong>{{ lieu.nom }}</strong>
+          <span class="discret">{{ lieu.detail }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+}
