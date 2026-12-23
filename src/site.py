@@ -303,7 +303,7 @@ PAGES = [
       sections=[], special="calendar"),
     P(key="a-propos", rubric="aide", tool=True,
       slug={"fr": "a-propos", "de": "ueber"},
-      title={"fr": "À propos et mentions légales", "de": "Über den Leitfaden und Impressum"},
+      title={"fr": "À propos du guide", "de": "Über den Leitfaden"},
       nav={"fr": "À propos, signaler une erreur", "de": "Über uns, Fehler melden"},
       desc={"fr": "But du guide, signalement d’erreurs, données et crédits.", "de": "Zweck des Leitfadens, Fehler melden, Daten und Bildnachweise."},
       sections=["a-propos"]),
