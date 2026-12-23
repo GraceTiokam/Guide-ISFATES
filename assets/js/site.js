@@ -39,10 +39,10 @@
     $$('.mainnav .nav-item.open').forEach(function (li) {
       if (li === except) return;
       li.classList.remove('open');
-      li.querySelector('.nav-btn').setAttribute('aria-expanded', 'false');
+      li.querySelector('button.nav-btn').setAttribute('aria-expanded', 'false');
     });
   }
-  $$('.mainnav .nav-btn').forEach(function (btn) {
+  $$('.mainnav button.nav-btn').forEach(function (btn) {
     var li = btn.parentElement;
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
@@ -91,7 +91,7 @@
     menuBtn.addEventListener('click', openDrawer);
     drawer.querySelector('.drawer-close').addEventListener('click', function () { closeDrawer(); });
     drawer.addEventListener('click', function (e) { if (e.target === drawer) closeDrawer(); });
-    $$('.drawer .nav-btn').forEach(function (btn) {
+    $$('.drawer button.nav-btn').forEach(function (btn) {
       var li = btn.parentElement;
       if (li.classList.contains('current')) { li.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
       btn.addEventListener('click', function () {
@@ -228,7 +228,7 @@
     });
   });
   var selTab = tabs.filter(function (tb) { return tb.getAttribute('aria-selected') === 'true'; })[0];
-  if (selTab) tabs.forEach(function (tb) { tb.tabIndex = tb === selTab ? 0 : -1; });
+  if (selTab) { selectTab(selTab); revealTarget(location.hash); }
 
   /* ---------- Visionneuse (infographies) ---------- */
   var zoomImgs = $$('img[data-zoom]');
@@ -351,7 +351,8 @@
     res.sort(function (a, b) { return b.score - a.score; });
     sSel = 0;
     if (!res.length) {
-      sList.innerHTML = '<li class="search-empty">' + esc(t('Aucun résultat pour « ' + sInput.value + ' ». Essaie un seul mot ou un sigle.', 'Keine Treffer für „' + sInput.value + '“. Versuche es mit einem einzelnen Wort oder einer Abkürzung.')) + '</li>';
+      sList.innerHTML = '<li class="search-empty">' + esc(t('Aucun résultat pour « ' + sInput.value + ' ». Essaie un seul mot ou un sigle.', 'Keine Treffer für „' + sInput.value + '“. Versuche es mit einem einzelnen Wort oder einer Abkürzung.')) +
+        '<br><a href="' + BASE + t('fr/contacts/', 'de/kontakte/') + '">' + t('Voir les contacts', 'Kontakte ansehen') + '</a> · <a href="' + BASE + t('fr/faq/', 'de/faq/') + '">' + t('Voir la FAQ', 'FAQ ansehen') + '</a></li>';
       sStatus.textContent = t('Aucun résultat', 'Keine Treffer');
       return;
     }

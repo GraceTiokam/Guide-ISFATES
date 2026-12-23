@@ -13,14 +13,28 @@ GLOSSARY = [
      "Portal „Étrangers en France“, auf dem du dein VLS-TS innerhalb von 3 Monaten nach der Ankunft validierst und später deinen Aufenthaltstitel verlängerst.", "metz-demarches"),
     ("Anmeldung", "Déclaration de ton adresse à Sarrebruck, à faire dans les deux semaines suivant ton emménagement.",
      "Anmeldung deiner Adresse in Saarbrücken, innerhalb von zwei Wochen nach dem Einzug.", "saar-installation"),
+    ("Aufenthaltserlaubnis", "Titre de séjour allemand. À demander après l’Anmeldung, au moins un mois avant la fin du visa.",
+     "Deutscher Aufenthaltstitel. Nach der Anmeldung zu beantragen, mindestens einen Monat vor Ablauf des Visums.", "saar-installation"),
+    ("Ausländerbehörde", "Service des étrangers en Allemagne. Dans la Sarre, il se trouve à Lebach.",
+     "Zuständig für Aufenthaltstitel. Im Saarland sitzt sie in Lebach.", "saar-installation"),
+    ("AVI", "Attestation de virement irrévocable : somme bloquée sur un compte puis versée chaque mois, l’un des moyens de prouver tes ressources pour le visa français.",
+     "Attestation de virement irrévocable: gesperrter Betrag, der monatlich ausgezahlt wird; eine Möglichkeit, deine Mittel für das französische Visum nachzuweisen.", "france-visas"),
+    ("CROUS", "Organisme public français chargé des résidences étudiantes, des restaurants universitaires et des bourses.",
+     "Französische Einrichtung für Wohnheime, Mensen und Stipendien.", "metz-logement"),
+    ("RIB", "Relevé d’identité bancaire : le document qui donne ton IBAN, demandé par ameli, la CAF ou ton employeur.",
+     "Relevé d’identité bancaire: Dokument mit deiner IBAN, das ameli, CAF oder Arbeitgeber verlangen.", "metz-banque"),
+    ("UE", "Deux sens : Union européenne (« étudiant hors UE ») ou unité d’enseignement, un groupe de cours qui rapporte des crédits ECTS.",
+     "Zwei Bedeutungen im Französischen: Europäische Union („hors UE“) oder unité d’enseignement, ein Modul mit ECTS-Credits.", "contingent"),
+    ("Visale", "Garantie gratuite d’Action Logement qui remplace un garant pour louer un logement en France.",
+     "Kostenlose Bürgschaft von Action Logement, die in Frankreich eine Bürgin oder einen Bürgen ersetzt.", "metz-logement"),
     ("CAF", "Caisse d’allocations familiales : organisme des aides sociales en France, à contacter après avoir trouvé ton logement.",
      "Caisse d’allocations familiales: zuständig für Sozialleistungen in Frankreich, nach der Wohnungssuche zu kontaktieren.", "metz-demarches"),
     ("Carte Vitale", "Carte de l’assurance maladie française. Elle facilite la prise en charge et le remboursement des soins ; tu la commandes depuis ton compte ameli une fois ton numéro de sécurité sociale attribué.",
      "Karte der französischen Krankenversicherung. Sie erleichtert die Kostenübernahme und Erstattung von Behandlungen; du bestellst sie über dein ameli-Konto, sobald dir eine Sozialversicherungsnummer zugeteilt wurde.", "sante"),
     ("C2S", "Complémentaire santé solidaire : mutuelle accessible si tu es éligible selon tes ressources.",
      "Complémentaire santé solidaire: Zusatzversicherung, falls du je nach Einkommen berechtigt bist.", "metz-demarches"),
-    ("CCSS", "Centre commun de la sécurité sociale (Luxembourg), auprès duquel tu dois t’affilier à ton arrivée.",
-     "Centre commun de la sécurité sociale (Luxemburg), bei dem du dich bei deiner Ankunft anmelden musst.", "faq"),
+    ("CCSS", "Centre commun de la sécurité sociale (Luxembourg), auprès duquel tu dois t’affilier à ton arrivée si tu n’es pas déjà couvert·e.",
+     "Centre commun de la sécurité sociale (Luxemburg), bei dem du dich nach der Ankunft anmelden musst, wenn du nicht schon versichert bist.", "faq"),
     ("Contingent", "Parcours dans lequel tu es inscrit·e administrativement (français ou allemand). Il détermine notamment tes années dans le pays partenaire et le pays de ton stage de fin d’études.",
      "Studienverlauf, in dem du administrativ eingeschrieben bist (französisch oder deutsch). Er bestimmt u. a. deine Jahre im Partnerland und das Land deines Abschlusspraktikums.", "contingent"),
     ("CPAM / ameli", "Caisse primaire d’assurance maladie, qui gère la Sécurité sociale étudiante en France ; ameli est son site et son compte en ligne.",
@@ -83,12 +97,18 @@ CALENDAR = [
          "31. Mai: Ende der Bachelor-Bewerbung im Portal der htw saar, auch für das HITAS-Programm.", "compte-htw", "deadline"),
         ("15 juin : date limite de candidature aux Masters du DFHI qui commencent au semestre d’hiver.",
          "15. Juni: Bewerbungsfrist für die DFHI-Master mit Start im Wintersemester.", "master", "deadline"),
+        ("À vérifier : le DFHI décide des admissions après le test de langue de mi-juillet, donc après la période de paiement Campus France. Demande à l’ISFATES quel document il envoie à Campus France et à quelle date.",
+         "Zu prüfen: Das DFHI entscheidet erst nach dem Sprachtest Mitte Juli über die Zulassung, also nach dem Zahlungszeitraum von Campus France. Frag das ISFATES, welches Schreiben es wann an Campus France schickt.", "campus-france", "info"),
         ("Paiement des frais de procédure chez TLS Contact : généralement entre le 15 mai et le 30 juin. Tu as 72 heures après l’autorisation de paiement pour prendre rendez-vous.",
          "Zahlung der Verfahrensgebühren bei TLS Contact: in der Regel zwischen dem 15. Mai und dem 30. Juni. Nach der Zahlungsfreigabe hast du 72 Stunden, um einen Termin zu buchen.", "tls", "info"),
         ("Après l’entretien Campus France : e-mail de fin d’instruction dans un délai maximum de 15 jours ouvrables.",
          "Nach dem Gespräch bei Campus France: E-Mail zum Abschluss der Prüfung innerhalb von höchstens 15 Werktagen.", "tls", "info"),
         ("Ensuite : formulaire France-Visas, puis dépôt de la demande de visa au rendez-vous attribué par TLS Contact (un seul rendez-vous).",
          "Danach: Formular bei France-Visas, dann Abgabe des Visumantrags am von TLS Contact zugeteilten Termin (nur ein Termin).", "france-visas", "info"),
+    ]),
+    ("Juillet", "Juli", [
+        ("Mi-juillet, en général : test de langue interne du DFHI (français et anglais). L’admission est décidée ensuite.",
+         "Meist Mitte Juli: interner Sprachtest des DFHI (Französisch und Englisch). Danach fällt die Entscheidung über die Zulassung.", "compte-htw", "info"),
     ]),
     ("Vacances entre la L1 et la L2", "Ferien zwischen L1 und L2", [
         ("Visa pour l’Allemagne : fais ta demande pendant ces vacances. Compte environ 4 semaines à partir du rendez-vous, parfois plus.",
@@ -107,6 +127,8 @@ CALENDAR = [
          "Frankreich: Validiere dein VLS-TS online innerhalb von 3 Monaten nach deiner Einreise.", "metz-demarches", "deadline"),
         ("Allemagne : Anmeldung dans les deux semaines suivant ton emménagement.",
          "Deutschland: Anmeldung innerhalb von zwei Wochen nach dem Einzug.", "saar-installation", "deadline"),
+        ("Allemagne : demande ton titre de séjour (Aufenthaltserlaubnis) au moins un mois avant la fin de ton visa.",
+         "Deutschland: Beantrage deine Aufenthaltserlaubnis mindestens einen Monat vor Ablauf des Visums.", "saar-installation", "deadline"),
         ("Luxembourg : déclaration d’arrivée à la commune, dans les 3 jours selon Guichet.lu pour les ressortissants de pays tiers (à vérifier).",
          "Luxemburg: Anmeldung bei der Gemeinde, laut Guichet.lu für Drittstaatsangehörige innerhalb von 3 Tagen (zu prüfen).", "lux-visa", "deadline"),
     ]),
@@ -123,7 +145,7 @@ CALENDAR = [
 ]
 
 DURATIONS = [
-    ("uni-assist (VPD) : en général 4 à 6 semaines de traitement ; demande-le au moins 8 semaines avant la fin des candidatures.", "uni-assist (VPD): in der Regel 4 bis 6 Wochen Bearbeitungszeit; mindestens 8 Wochen vor Bewerbungsschluss beantragen.", "uni-assist"),
+    ("uni-assist (VPD) : 4 à 6 semaines selon uni-assist, 6 à 8 selon le DFHI ; demande-le au moins 8 semaines avant la fin des candidatures.", "uni-assist (VPD): 4 bis 6 Wochen laut uni-assist, 6 bis 8 laut DFHI; mindestens 8 Wochen vor Bewerbungsschluss beantragen.", "uni-assist"),
     ("Visa pour la France : souvent 4 à 8 semaines, sans garantie.", "Visum für Frankreich: oft 4 bis 8 Wochen, ohne Garantie.", "visa"),
     ("Master : commence tes recherches environ un an avant la fin de ton Bachelor.", "Master: Beginne deine Suche etwa ein Jahr vor dem Ende deines Bachelors.", "master"),
 ]
@@ -133,6 +155,7 @@ L = {
            "intro": "Les dates ci-dessous sont celles citées dans le guide. Elles peuvent changer d’une année à l’autre : vérifie-les toujours auprès de l’organisme concerné.",
            "gl_intro": "Les sigles et mots allemands ou français que tu croiseras dans le guide. Chaque définition renvoie à la page où le sujet est traité.",
            "legend": "Comment lire le guide", "must": "Obligatoire", "must_d": "Démarche imposée : tu ne peux pas y échapper.", "obl": "Attention", "obl_d": "Risque ou point sensible à surveiller.",
+           "reco": "Recommandé par l’organisme", "reco_d": "Conseil d’une administration ou d’un établissement, nommé dans l’encadré.",
            "info": "À savoir", "info_d": "Information complémentaire pour comprendre une démarche.",
            "ok": "Conseil", "ok_d": "Astuce d’ancien·ne·s étudiant·e·s.",
            "ver": "À vérifier", "ver_d": "Information qui change souvent ou à confirmer auprès de l’organisme.",
@@ -141,6 +164,7 @@ L = {
            "intro": "Die folgenden Termine stammen aus dem Leitfaden. Sie können sich von Jahr zu Jahr ändern: Prüfe sie immer bei der zuständigen Stelle.",
            "gl_intro": "Die Abkürzungen und deutschen oder französischen Begriffe, denen du im Leitfaden begegnest. Jede Erklärung verweist auf die Seite zum Thema.",
            "legend": "So liest du den Leitfaden", "must": "Pflicht", "must_d": "Vorgeschriebener Schritt, den du erledigen musst.", "obl": "Achtung", "obl_d": "Risiko oder heikler Punkt.",
+           "reco": "Von der Stelle empfohlen", "reco_d": "Rat einer Behörde oder Hochschule, die im Kasten genannt wird.",
            "info": "Gut zu wissen", "info_d": "Zusätzliche Information, um einen Schritt zu verstehen.",
            "ok": "Tipp", "ok_d": "Tipp von ehemaligen Studierenden.",
            "ver": "Zu prüfen", "ver_d": "Angabe, die sich oft ändert oder bei der Stelle bestätigt werden muss.",
@@ -188,9 +212,10 @@ def legend(lang, icon):
     return ('<section class="home-sec legend-sec" aria-labelledby="lg-t"><div class="wrap"><h2 id="lg-t">%s</h2><ul class="legend">'
             '<li class="lg-must">%s<b>%s</b><span>%s</span></li>'
             '<li class="lg-warn">%s<b>%s</b><span>%s</span></li>'
+            '<li class="lg-reco">%s<b>%s</b><span>%s</span></li>'
             '<li class="lg-info">%s<b>%s</b><span>%s</span></li>'
             '<li class="lg-ok">%s<b>%s</b><span>%s</span></li>'
             '<li class="lg-ver">%s<b>%s</b><span>%s</span></li>'
             '</ul><p class="small">%s %s</p></div></section>') % (
-        l["legend"], icon("alert"), l["must"], l["must_d"], icon("warn"), l["obl"], l["obl_d"], icon("bulb"), l["info"], l["info_d"],
+        l["legend"], icon("alert"), l["must"], l["must_d"], icon("warn"), l["obl"], l["obl_d"], icon("school"), l["reco"], l["reco_d"], icon("bulb"), l["info"], l["info_d"],
         icon("check"), l["ok"], l["ok_d"], icon("search"), l["ver"], l["ver_d"], icon("check"), l["save"])
