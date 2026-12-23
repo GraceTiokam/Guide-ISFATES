@@ -817,3 +817,14 @@ table.fees tr.sum>*{background:var(--yellow-soft);font-weight:800;border-top:2px
 .p404 h1 span{display:block;font-size:.65em;color:var(--ink-2)}
 .p404 img{margin-inline:auto}
 @media print{.fiche{break-inside:avoid}}
+/* Affiche du parcours, groupes Facebook, crédits photos regroupés */
+.parcours{display:grid;gap:var(--s6);grid-template-columns:minmax(0,1fr);align-items:start}
+.parcours .figure{margin:0 auto;max-width:460px}
+@media (min-width:900px){.parcours{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.fb-list{list-style:none;margin:var(--s3) 0 0;padding:0;display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr))}
+.fb-list li{margin:0}
+.fb-list a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 var(--s4);background:#fff;border:2px solid var(--ink);border-radius:var(--r-sm);font:700 1rem/1.2 var(--head);color:var(--ink);text-decoration:none}
+.fb-list a:hover{background:var(--ink);color:#fff}
+.credits{margin-top:var(--s8);font-size:.85rem;color:var(--ink-2)}
+.credits summary{cursor:pointer;min-height:32px}
+@media (max-width:767px){.f-meta{justify-content:flex-start;padding-right:64px}}
