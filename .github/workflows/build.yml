@@ -1,0 +1,71 @@
+# Génère fr/, de/ et les index à chaque modification des sources, puis met le site à jour.
+name: Générer le site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "images/**"
+      - "build.py"
+      - "tools/webp.py"
+      - "tools/requirements.txt"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # committer les pages générées
+  pages: write      # relancer la publication
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - run: pip install --quiet -r tools/requirements.txt
+
+      - name: Convertir les images ajoutées ou remplacées
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            git diff -z --name-only --diff-filter=AM "$BEFORE" HEAD -- 'images/*.jpg' 'images/*.png' > /tmp/images
+            if [ -s /tmp/images ]; then xargs -0 python3 tools/webp.py < /tmp/images; fi
+          fi
+
+      - name: Générer les pages
+        run: python3 build.py
+
+      - name: Enregistrer les pages générées
+        id: save
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Les pages sont déjà à jour."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Régénérer les pages du site"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Un push fait par une action ne déclenche pas toujours la publication : on la demande.
+      - name: Publier
+        if: steps.save.outputs.changed == 'true' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
