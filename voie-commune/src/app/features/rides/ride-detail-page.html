@@ -1,0 +1,109 @@
+<div class="page">
+  @let ride = this.ride();
+  @let details = this.details();
+  @if (ride && details) {
+    <h1 class="visually-hidden">Trajet vers {{ details.destination }}</h1>
+
+    <div class="layout">
+      <div class="main">
+        <app-route-sign [from]="ride.from" [to]="ride.to" [departure]="ride.departure" />
+
+        <ol class="itinerary">
+          <li>
+            <time [attr.datetime]="ride.departure">{{ ride.departure | date: 'HH:mm' }}</time>
+            <div>
+              <h2>{{ ride.meetingPoint }}</h2>
+              <p>Point de rendez-vous, départ {{ ride.departure | timeUntil: now() }}</p>
+            </div>
+          </li>
+          <li>
+            <time>{{ details.arrival | date: 'HH:mm' }}</time>
+            <div>
+              <h2>{{ details.destination }}</h2>
+              <p>Arrivée estimée, hors embouteillages</p>
+            </div>
+          </li>
+        </ol>
+
+        @if (ride.note) {
+          <section>
+            <h2>Le mot du conducteur</h2>
+            <p class="note">{{ ride.note }}</p>
+          </section>
+        }
+      </div>
+
+      <aside aria-label="Réservation">
+        <p class="price">{{ ride.price | currency }}</p>
+        <p class="price-hint">par passager, à régler sur place</p>
+
+        <div class="car">
+          <app-seat-map [seats]="ride.seats" [taken]="ride.passengers.length" />
+          <div>
+            <p class="seats-left">{{ details.seatsLeft | i18nPlural: seatLabels }}</p>
+            <ul>
+              <li>{{ ride.driver === user ? 'Toi' : ride.driver }}, au volant</li>
+              @for (passenger of ride.passengers; track passenger) {
+                <li>{{ passenger === user ? 'Toi' : passenger }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div class="actions">
+          @if (details.hasLeft) {
+            <p>Ce trajet est déjà parti.</p>
+          } @else {
+            @switch (details.status) {
+              @case ('open') {
+                <button type="button" class="btn btn--primary" (click)="rideService.book(ride.id)">
+                  Réserver une place
+                </button>
+              }
+              @case ('booked') {
+                <button
+                  type="button"
+                  class="btn btn--danger"
+                  appConfirmClick
+                  #cancel="confirmClick"
+                  (confirmed)="rideService.cancelBooking(ride.id)"
+                >
+                  {{ cancel.armed() ? 'Confirmer l’annulation' : 'Annuler ma réservation' }}
+                </button>
+              }
+              @case ('full') {
+                <p>Plus de place dans cette voiture.</p>
+                <a
+                  class="btn"
+                  routerLink="/trajets"
+                  [queryParams]="{ vers: ride.to, libres: true }"
+                >
+                  Voir les autres trajets vers {{ details.destination }}
+                </a>
+              }
+              @case ('own') {
+                <a class="btn btn--primary" [routerLink]="['/trajets', ride.id, 'modifier']">
+                  Modifier
+                </a>
+                <button
+                  type="button"
+                  class="btn btn--danger"
+                  appConfirmClick
+                  #deletion="confirmClick"
+                  (confirmed)="remove()"
+                >
+                  {{ deletion.armed() ? 'Confirmer la suppression' : 'Supprimer le trajet' }}
+                </button>
+              }
+            }
+          }
+        </div>
+      </aside>
+    </div>
+  } @else {
+    <app-empty-state title="Ce trajet n’existe pas ou plus">
+      <p>Son conducteur l’a peut-être supprimé.</p>
+      <a class="btn btn--primary" routerLink="/trajets">Voir les trajets à venir</a>
+    </app-empty-state>
+  }
+</div>

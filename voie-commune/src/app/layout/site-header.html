@@ -1,0 +1,19 @@
+<header class="header">
+  <a class="brand" routerLink="/trajets">
+    <img src="favicon.svg" alt="" width="36" height="36" />
+    Voie commune
+  </a>
+
+  <nav aria-label="Navigation principale">
+    <a routerLink="/trajets" routerLinkActive="is-active" ariaCurrentWhenActive="page">Trajets</a>
+    <a routerLink="/mes-trajets" routerLinkActive="is-active" ariaCurrentWhenActive="page">
+      Mes trajets
+      @if (myRideCount() > 0) {
+        <span class="count">{{ myRideCount() }}</span>
+      }
+    </a>
+    <a routerLink="/publier" routerLinkActive="is-active" ariaCurrentWhenActive="page">Publier</a>
+  </nav>
+
+  <p class="user"><span class="visually-hidden">Profil : </span>{{ user }}</p>
+</header>

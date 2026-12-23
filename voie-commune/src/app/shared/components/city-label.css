@@ -1,0 +1,22 @@
+:host {
+  display: inline-flex;
+  gap: 0.4em;
+  align-items: center;
+  white-space: nowrap;
+}
+
+abbr {
+  display: inline-grid;
+  place-items: center;
+  width: 2.1em;
+  height: 1.45em;
+  padding-top: 0.15em;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: max(0.6em, 0.7rem);
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+}

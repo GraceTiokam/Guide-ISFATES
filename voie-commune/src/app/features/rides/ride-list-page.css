@@ -1,0 +1,24 @@
+.gantry {
+  margin-block: var(--space-5) var(--space-6);
+}
+
+.result-count {
+  margin-top: var(--space-5);
+  color: var(--ink-soft);
+}
+
+section {
+  margin-top: var(--space-5);
+}
+
+h2 {
+  margin-bottom: var(--space-3);
+}
+
+h2::first-letter {
+  text-transform: uppercase;
+}
+
+app-empty-state {
+  margin-top: var(--space-5);
+}

@@ -1,0 +1,28 @@
+<div class="beam" aria-hidden="true"></div>
+
+<div class="panels" role="group" aria-label="Destination">
+  <button
+    type="button"
+    class="sign panel"
+    [attr.aria-pressed]="selected() === ''"
+    (click)="selectedChange.emit('')"
+  >
+    <span class="name">Toutes directions</span>
+    <span class="count">{{ rides().length }}<span class="visually-hidden"> trajets</span></span>
+  </button>
+
+  @for (destination of destinations(); track destination.id) {
+    <button
+      type="button"
+      class="sign panel"
+      [class.is-empty]="destination.rideCount === 0"
+      [attr.aria-pressed]="selected() === destination.id"
+      (click)="selectedChange.emit(destination.id)"
+    >
+      <app-city-label class="name" [cityId]="destination.id" />
+      <span class="count"
+        >{{ destination.rideCount }}<span class="visually-hidden"> trajets</span></span
+      >
+    </button>
+  }
+</div>

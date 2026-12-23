@@ -1,0 +1,12 @@
+<label [for]="controlId()">{{ label() }}</label>
+<ng-content />
+<p class="message" [id]="controlId() + '-message'">
+  @let feedback = field()();
+  @if (feedback.touched() && feedback.errors().length > 0) {
+    <span class="error">{{
+      feedback.errors()[0].message ?? 'Cette valeur n’est pas valide.'
+    }}</span>
+  } @else {
+    {{ hint() }}
+  }
+</p>

@@ -1,0 +1,110 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21rem;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.main {
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* Itinéraire : une chaussée verticale relie les deux étapes. */
+.itinerary li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: var(--space-7);
+}
+
+.itinerary li:not(:last-child) {
+  padding-bottom: var(--space-7);
+}
+
+.itinerary li::before,
+.itinerary li::after {
+  content: '';
+  position: absolute;
+  left: calc(4.5rem + var(--space-7) / 2);
+  transform: translateX(-50%);
+}
+
+.itinerary li:not(:last-child)::before {
+  top: 0.75rem;
+  bottom: -0.75rem;
+  width: 0.75rem;
+  background: repeating-linear-gradient(var(--paper) 0 10px, transparent 10px 20px) center / 2px
+    100% no-repeat var(--steel-dark);
+}
+
+.itinerary li::after {
+  top: 0.1rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 4px solid var(--steel-dark);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.itinerary time {
+  font-size: var(--text-lg);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.itinerary p {
+  color: var(--ink-soft);
+}
+
+.note {
+  max-width: 60ch;
+  margin-top: var(--space-2);
+}
+
+aside {
+  padding: var(--space-5);
+  border-radius: var(--radius-sign);
+  background: var(--paper);
+}
+
+.price {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.price-hint {
+  color: var(--ink-soft);
+}
+
+.car {
+  display: flex;
+  gap: var(--space-5);
+  align-items: center;
+  margin-block: var(--space-5);
+  padding-block: var(--space-5);
+  border-block: 2px dashed var(--line);
+}
+
+app-seat-map {
+  --seat: 1.4rem;
+
+  flex: none;
+}
+
+.seats-left {
+  font-weight: 700;
+}
+
+.actions {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (max-width: 54rem) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

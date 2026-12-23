@@ -1,0 +1,35 @@
+<button type="button" class="skip-link" (click)="skipToContent(main)">Aller au contenu</button>
+
+<app-site-header [myRideCount]="rideService.asDriver().length + rideService.asPassenger().length" />
+
+<main #main tabindex="-1">
+  @switch (rideService.status()) {
+    @case ('loading') {
+      <p class="page" role="status">Chargement des trajets…</p>
+    }
+    @case ('error') {
+      <div class="page">
+        <app-empty-state title="Les trajets n’ont pas pu être chargés">
+          <p>Vérifie ta connexion, puis relance le chargement.</p>
+          <button type="button" class="btn btn--primary" (click)="rideService.load()">
+            Réessayer
+          </button>
+        </app-empty-state>
+      </div>
+    }
+    @case ('ready') {
+      <router-outlet />
+    }
+  }
+</main>
+
+<footer class="footer">
+  <div class="footer-content">
+    <p>Projet universitaire WEB3. Trajets et personnes fictifs, enregistrés dans ce navigateur.</p>
+    <button type="button" class="reset" (click)="rideService.reset()">
+      Rétablir les données d’exemple
+    </button>
+  </div>
+</footer>
+
+<app-toast />

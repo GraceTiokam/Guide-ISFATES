@@ -1,0 +1,16 @@
+section {
+  margin-top: var(--space-6);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+header p {
+  color: var(--ink-soft);
+}

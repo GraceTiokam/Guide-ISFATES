@@ -1,0 +1,51 @@
+<div class="page">
+  <h1>Mes trajets</h1>
+
+  <section>
+    <header>
+      <h2>Au volant</h2>
+      @if (toReceive() > 0) {
+        <p>{{ toReceive() | currency }} à recevoir de tes passagers</p>
+      }
+    </header>
+    <ul class="ride-list">
+      @for (ride of rideService.asDriver(); track ride.id) {
+        <li><app-ride-row [ride]="ride" [showDate]="true" /></li>
+      } @empty {
+        <li>
+          <app-empty-state title="Tu ne proposes aucun trajet">
+            <p>Une place libre dans ta voiture ? Publie ton prochain départ.</p>
+            <a class="btn btn--primary" routerLink="/publier">Publier un trajet</a>
+          </app-empty-state>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section>
+    <header>
+      <h2>En passager</h2>
+      @if (toPay() > 0) {
+        <p>{{ toPay() | currency }} à régler sur place</p>
+      }
+    </header>
+    <ul class="ride-list">
+      @for (ride of rideService.asPassenger(); track ride.id) {
+        <li>
+          <app-ride-row
+            [ride]="ride"
+            [showDate]="true"
+            (cancelBooking)="rideService.cancelBooking($event)"
+          />
+        </li>
+      } @empty {
+        <li>
+          <app-empty-state title="Aucune place réservée">
+            <p>Choisis ta destination et réserve en un clic.</p>
+            <a class="btn btn--primary" routerLink="/trajets">Voir les trajets</a>
+          </app-empty-state>
+        </li>
+      }
+    </ul>
+  </section>
+</div>

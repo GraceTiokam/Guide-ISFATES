@@ -1,0 +1,48 @@
+/* Overpass descend de Highway Gothic, l'écriture des panneaux autoroutiers. */
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/overpass-latin-wght-normal.woff2') format('woff2');
+}
+
+:root {
+  /* Couleurs, reprises de la signalisation */
+  --sign-blue: #0a4da2;
+  --sign-blue-deep: #073a7d;
+  --sign-blue-wash: #e3ecf8;
+  --road-red: #b8101d;
+  --road-red-wash: #fbe9ea;
+  --lane-yellow: #ffc800;
+  --go-green: #006b45;
+  --steel: #8794a1;
+  --steel-dark: #5a6774;
+  --ink: #14212e;
+  --ink-soft: #4b5a68;
+  --line: #c9d2da;
+  --concrete: #e9edf1;
+  --paper: #ffffff;
+
+  /* Échelle typographique */
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: clamp(2rem, 1.5rem + 2.2vw, 3rem);
+
+  /* Espacements, multiples de 4 px */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  --radius-control: 6px;
+  --radius-sign: 12px;
+  --page-width: 72rem;
+  --transition: 160ms ease-out;
+}

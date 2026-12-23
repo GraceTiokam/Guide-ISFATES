@@ -1,0 +1,23 @@
+<div role="group" aria-label="Places proposées">
+  <button
+    type="button"
+    class="btn"
+    aria-label="Retirer une place"
+    [disabled]="value() <= (min() ?? 1)"
+    (click)="step(-1)"
+  >
+    −
+  </button>
+  <output>{{ value() }}</output>
+  <button
+    #add
+    type="button"
+    class="btn"
+    aria-label="Ajouter une place"
+    [disabled]="value() >= (max() ?? value() + 1)"
+    (click)="step(1)"
+  >
+    +
+  </button>
+</div>
+<app-seat-map [seats]="value()" [taken]="taken()" />

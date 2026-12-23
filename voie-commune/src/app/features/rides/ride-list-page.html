@@ -1,0 +1,53 @@
+<div class="page">
+  <h1>Où vas-tu ?</h1>
+  <p class="page-intro">
+    Les trajets proposés par les étudiants entre la Lorraine, la Sarre et le Luxembourg.
+  </p>
+
+  <app-destination-gantry
+    class="gantry"
+    [rides]="ridesToAnywhere()"
+    [selected]="filters().to"
+    (selectedChange)="updateQuery({ vers: $event })"
+  />
+
+  <app-ride-filter-bar
+    [filters]="filters()"
+    (fromChange)="updateQuery({ de: $event })"
+    (textChange)="updateQuery({ q: $event })"
+    (onlyFreeChange)="updateQuery({ libres: $event })"
+  />
+
+  <p class="result-count" role="status">{{ results().length | i18nPlural: resultLabels }}</p>
+
+  @for (group of days(); track group.day) {
+    <section>
+      <h2>{{ group.day | date: 'EEEE d MMMM' }}</h2>
+      <ul class="ride-list">
+        @for (ride of group.rides; track ride.id) {
+          <li>
+            <app-ride-row
+              [ride]="ride"
+              (book)="rideService.book($event)"
+              (cancelBooking)="rideService.cancelBooking($event)"
+            />
+          </li>
+        }
+      </ul>
+    </section>
+  } @empty {
+    @if (rideService.upcoming().length > 0) {
+      <app-empty-state title="Aucun trajet ne correspond à ces critères">
+        <p>Élargis la recherche, ou propose toi-même ce trajet.</p>
+        <button type="button" class="btn btn--primary" (click)="clearFilters()">
+          Effacer les filtres
+        </button>
+      </app-empty-state>
+    } @else {
+      <app-empty-state title="Aucun départ prévu">
+        <p>Publie le premier trajet : il apparaîtra ici aussitôt.</p>
+        <a class="btn btn--primary" routerLink="/publier">Publier un trajet</a>
+      </app-empty-state>
+    }
+  }
+</div>

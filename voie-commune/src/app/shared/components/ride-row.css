@@ -1,0 +1,151 @@
+:host {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) 11rem 5rem 8rem;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  transition: background-color var(--transition);
+}
+
+:host:hover {
+  background: var(--sign-blue-wash);
+}
+
+.times {
+  display: grid;
+  line-height: 1.2;
+}
+
+.start {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.date {
+  font-weight: 700;
+}
+
+.end,
+.meta,
+.seats {
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+h3 {
+  font-size: var(--text-lg);
+}
+
+h3 a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  align-items: center;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Le lien couvre toute la ligne ; les boutons repassent au-dessus. */
+h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+h3 a:hover {
+  color: var(--sign-blue);
+}
+
+h3 a:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+h3 a:focus-visible::after {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+}
+
+h3 svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: var(--sign-blue);
+  stroke-width: 3.5;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+  margin-top: var(--space-2);
+}
+
+.until {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.booked {
+  color: var(--go-green);
+  font-weight: 700;
+}
+
+.seats {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.is-full {
+  color: var(--road-red);
+  font-weight: 700;
+}
+
+.price {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.action {
+  position: relative;
+  display: grid;
+}
+
+@media (max-width: 60rem) {
+  :host {
+    grid-template-areas:
+      'times trip trip'
+      'seats seats price'
+      'action action action';
+    grid-template-columns: 6rem minmax(0, 1fr) auto;
+    gap: var(--space-3) var(--space-4);
+    padding: var(--space-4);
+  }
+
+  .times {
+    grid-area: times;
+    align-self: start;
+  }
+
+  .trip {
+    grid-area: trip;
+  }
+
+  .seats {
+    grid-area: seats;
+  }
+
+  .price {
+    grid-area: price;
+  }
+
+  .action {
+    grid-area: action;
+  }
+}

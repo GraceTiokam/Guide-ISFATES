@@ -1,0 +1,13 @@
+:host {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding: var(--space-6) var(--space-5);
+  border: 2px dashed var(--steel);
+  border-radius: var(--radius-sign);
+  color: var(--ink-soft);
+}
+
+h2 {
+  color: var(--ink);
+}

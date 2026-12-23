@@ -1,0 +1,65 @@
+<div class="times">
+  @if (showDate()) {
+    <span class="date">{{ ride().departure | date: 'EEE d MMM' }}</span>
+  }
+  <time class="start" [attr.datetime]="ride().departure">{{
+    ride().departure | date: 'HH:mm'
+  }}</time>
+  <span class="end">arrivée {{ arrival() | date: 'HH:mm' }}</span>
+</div>
+
+<div class="trip">
+  <h3>
+    <a [routerLink]="['/trajets', ride().id]">
+      <app-city-label [cityId]="ride().from" />
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" /></svg>
+      <span class="visually-hidden">vers</span>
+      <app-city-label [cityId]="ride().to" />
+    </a>
+  </h3>
+  <p class="meta">
+    @for (road of roads(); track road) {
+      <span class="road">{{ road }}</span>
+    }
+    <span>{{ status() === 'own' ? 'Tu conduis' : 'Avec ' + ride().driver }}</span>
+    <span class="until">{{ ride().departure | timeUntil: now() }}</span>
+    @if (status() === 'booked') {
+      <span class="booked">Ta place est réservée</span>
+    }
+  </p>
+</div>
+
+<div class="seats">
+  <app-seat-map [seats]="ride().seats" [taken]="ride().passengers.length" />
+  <span [class.is-full]="seatsLeft() === 0">{{ seatsLeft() | i18nPlural: seatLabels }}</span>
+</div>
+
+<p class="price">{{ ride().price | currency }}</p>
+
+<div class="action">
+  @switch (status()) {
+    @case ('open') {
+      <button type="button" class="btn btn--primary" (click)="book.emit(ride().id)">
+        Réserver
+      </button>
+    }
+    @case ('booked') {
+      <button
+        type="button"
+        class="btn btn--danger"
+        appConfirmClick
+        #confirm="confirmClick"
+        (confirmed)="cancelBooking.emit(ride().id)"
+      >
+        {{ confirm.armed() ? 'Confirmer' : 'Annuler' }}
+        <span class="visually-hidden">&nbsp;la réservation</span>
+      </button>
+    }
+    @case ('own') {
+      <a class="btn" [routerLink]="['/trajets', ride().id, 'modifier']">Modifier</a>
+    }
+    @case ('full') {
+      <button type="button" class="btn" disabled>Complet</button>
+    }
+  }
+</div>

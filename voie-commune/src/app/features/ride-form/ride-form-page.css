@@ -1,0 +1,89 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: var(--space-6);
+  align-items: start;
+  margin-top: var(--space-5);
+}
+
+form {
+  padding: var(--space-5);
+  border-radius: var(--radius-sign);
+  background: var(--paper);
+}
+
+fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-5);
+  min-width: 0;
+  margin: 0 0 var(--space-5);
+  padding: 0 0 var(--space-4);
+  border: 0;
+  border-bottom: 2px dashed var(--line);
+}
+
+legend {
+  margin-bottom: var(--space-3);
+  padding: 0;
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.notice {
+  margin-bottom: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--sign-blue-wash);
+}
+
+.seats {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+}
+
+.seats-label {
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+aside {
+  position: sticky;
+  top: var(--space-4);
+}
+
+aside h2 {
+  margin-bottom: var(--space-3);
+}
+
+@media (max-width: 60rem) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* L'aperçu passe en tête : il reste visible pendant la saisie. */
+  aside {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 34rem) {
+  fieldset {
+    grid-template-columns: 1fr;
+  }
+
+  .actions .btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,9 @@
+<!-- La zone reste dans la page : un lecteur d'écran annonce ainsi son nouveau contenu. -->
+<div role="status">
+  @if (notifications.message$ | async; as message) {
+    <p class="toast">
+      {{ message }}
+      <button type="button" (click)="notifications.dismiss()">Fermer</button>
+    </p>
+  }
+</div>

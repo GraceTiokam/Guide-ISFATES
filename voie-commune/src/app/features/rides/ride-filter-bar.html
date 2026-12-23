@@ -1,0 +1,33 @@
+<div class="field">
+  <label for="filter-from">Au départ de</label>
+  <select #from id="filter-from" class="control" (change)="selectFrom(from.value)">
+    <option value="" [selected]="filters().from === ''">Toutes les villes</option>
+    @for (city of cities; track city.id) {
+      <option [value]="city.id" [selected]="filters().from === city.id">{{ city.name }}</option>
+    }
+  </select>
+</div>
+
+<div class="field">
+  <label for="filter-text">Lieu, conducteur ou mot-clé</label>
+  <input
+    #text
+    id="filter-text"
+    class="control"
+    type="search"
+    placeholder="Technopôle, Lukas, valise…"
+    autocomplete="off"
+    [value]="filters().text"
+    (input)="typedText.next(text.value)"
+  />
+</div>
+
+<label class="checkbox">
+  <input
+    #free
+    type="checkbox"
+    [checked]="filters().onlyFree"
+    (change)="onlyFreeChange.emit(free.checked)"
+  />
+  Avec des places libres
+</label>

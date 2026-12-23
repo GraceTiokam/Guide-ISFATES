@@ -1,0 +1,110 @@
+<div class="page">
+  @if (canEdit()) {
+    <h1>{{ isEditing() ? 'Modifier le trajet' : 'Publier un trajet' }}</h1>
+
+    <div class="layout">
+      <form [formRoot]="rideForm">
+        <fieldset>
+          <legend>Le parcours</legend>
+          <app-form-row label="Départ" controlId="from" [field]="rideForm.from">
+            <select id="from" class="control" [formField]="rideForm.from">
+              <option value="">Choisir une ville</option>
+              @for (city of cities; track city.id) {
+                <option [value]="city.id">{{ city.name }}</option>
+              }
+            </select>
+          </app-form-row>
+          <app-form-row label="Destination" controlId="to" [field]="rideForm.to">
+            <select id="to" class="control" [formField]="rideForm.to">
+              <option value="">Choisir une ville</option>
+              @for (city of cities; track city.id) {
+                <option [value]="city.id">{{ city.name }}</option>
+              }
+            </select>
+          </app-form-row>
+          @for (reason of rideForm.from().disabledReasons(); track $index) {
+            <p class="wide notice">{{ reason.message }}</p>
+          }
+          <app-form-row
+            class="wide"
+            label="Point de rendez-vous"
+            controlId="meetingPoint"
+            hint="Un lieu facile à trouver, même tôt le matin."
+            [field]="rideForm.meetingPoint"
+          >
+            <input
+              id="meetingPoint"
+              class="control"
+              type="text"
+              autocomplete="off"
+              [formField]="rideForm.meetingPoint"
+            />
+          </app-form-row>
+        </fieldset>
+
+        <fieldset>
+          <legend>Le départ</legend>
+          <app-form-row label="Date" controlId="date" [field]="rideForm.date">
+            <input id="date" class="control" type="date" [formField]="rideForm.date" />
+          </app-form-row>
+          <app-form-row label="Heure" controlId="time" [field]="rideForm.time">
+            <input id="time" class="control" type="time" [formField]="rideForm.time" />
+          </app-form-row>
+        </fieldset>
+
+        <fieldset>
+          <legend>À bord</legend>
+          <div class="seats">
+            <span class="seats-label">Places proposées</span>
+            <app-seat-picker [taken]="bookedSeats()" [formField]="rideForm.seats" />
+          </div>
+          <app-form-row
+            label="Participation par passager, en euros"
+            controlId="price"
+            [hint]="priceHint()"
+            [field]="rideForm.price"
+          >
+            <input
+              id="price"
+              class="control"
+              type="number"
+              inputmode="decimal"
+              step="0.5"
+              [formField]="rideForm.price"
+            />
+          </app-form-row>
+          <app-form-row
+            class="wide"
+            label="Mot aux passagers (facultatif)"
+            controlId="note"
+            [hint]="rideForm.note().value().length + ' sur 200 caractères'"
+            [field]="rideForm.note"
+          >
+            <textarea id="note" class="control" rows="3" [formField]="rideForm.note"></textarea>
+          </app-form-row>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="btn btn--primary" [disabled]="rideForm().submitting()">
+            {{ isEditing() ? 'Enregistrer les modifications' : 'Publier le trajet' }}
+          </button>
+          <a class="btn" routerLink="/mes-trajets">Abandonner</a>
+        </div>
+      </form>
+
+      <aside aria-label="Aperçu du trajet">
+        <h2>Aperçu</h2>
+        <app-route-sign
+          [from]="rideForm.from().value()"
+          [to]="rideForm.to().value()"
+          [departure]="previewDeparture()"
+        />
+      </aside>
+    </div>
+  } @else {
+    <app-empty-state title="Tu ne peux pas modifier ce trajet">
+      <p>Il a été supprimé, ou il est proposé par quelqu’un d’autre.</p>
+      <a class="btn btn--primary" routerLink="/mes-trajets">Voir mes trajets</a>
+    </app-empty-state>
+  }
+</div>

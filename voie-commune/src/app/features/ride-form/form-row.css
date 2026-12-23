@@ -1,0 +1,21 @@
+:host {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+}
+
+label {
+  font-weight: 700;
+}
+
+/* Hauteur réservée : l'apparition d'une erreur ne décale pas la page. */
+.message {
+  min-height: 1.3rem;
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.error {
+  color: var(--road-red);
+  font-weight: 600;
+}

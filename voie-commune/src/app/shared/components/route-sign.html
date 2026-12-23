@@ -1,0 +1,31 @@
+<p class="from">
+  @if (from(); as city) {
+    <app-city-label [cityId]="city" />
+  } @else {
+    Ville de départ
+  }
+</p>
+
+<p class="to">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" /></svg>
+  <span class="visually-hidden">vers</span>
+  @if (to(); as city) {
+    <app-city-label [cityId]="city" />
+  } @else {
+    <span>Destination</span>
+  }
+</p>
+
+@if (link(); as road) {
+  <p class="road-info">
+    @for (name of road.roads; track name) {
+      <span class="road">{{ name }}</span>
+    }
+    <span>{{ road.distanceKm | number }} km</span>
+    <span>{{ road.durationMin | duration }}</span>
+  </p>
+}
+
+@if (departure(); as date) {
+  <p class="departure">{{ date | date: "EEEE d MMMM 'à' HH:mm" }}</p>
+}

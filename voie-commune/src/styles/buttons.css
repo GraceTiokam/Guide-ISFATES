@@ -1,0 +1,61 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--sign-blue);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: var(--sign-blue);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
+}
+
+.btn:hover {
+  background: var(--sign-blue-wash);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  border-color: var(--line);
+  background: var(--concrete);
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--sign-blue);
+  color: var(--paper);
+}
+
+.btn--primary:hover {
+  border-color: var(--sign-blue-deep);
+  background: var(--sign-blue-deep);
+}
+
+.btn--danger {
+  border-color: var(--road-red);
+  color: var(--road-red);
+}
+
+.btn--danger:hover {
+  background: var(--road-red-wash);
+}
+
+/* Posé par ConfirmClickDirective entre le premier et le second clic. */
+.btn--danger.is-armed {
+  background: var(--road-red);
+  color: var(--paper);
+}

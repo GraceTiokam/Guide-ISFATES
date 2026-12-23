@@ -1,0 +1,57 @@
+:host {
+  --seat: 0.8rem;
+
+  display: inline-grid;
+  grid-template-areas:
+    'driver . front'
+    'rear-left rear-middle rear-right';
+  grid-template-columns: repeat(3, var(--seat));
+  gap: calc(var(--seat) * 0.45) calc(var(--seat) * 0.2);
+  padding: calc(var(--seat) * 0.95) calc(var(--seat) * 0.4) calc(var(--seat) * 0.6);
+  border: 2px solid var(--steel-dark);
+  border-radius: calc(var(--seat) * 0.95) calc(var(--seat) * 0.95) calc(var(--seat) * 0.55)
+    calc(var(--seat) * 0.55);
+  background: linear-gradient(var(--steel) 0 0) center calc(var(--seat) * 0.4) / 70% 2px no-repeat
+    var(--paper);
+}
+
+.seat {
+  width: var(--seat);
+  height: var(--seat);
+  border: 2px solid transparent;
+  border-radius: 30%;
+  transition: background-color var(--transition);
+}
+
+.driver {
+  grid-area: driver;
+  background: var(--steel);
+}
+
+.front {
+  grid-area: front;
+}
+
+.rear-left {
+  grid-area: rear-left;
+}
+
+.rear-middle {
+  grid-area: rear-middle;
+}
+
+.rear-right {
+  grid-area: rear-right;
+}
+
+.taken {
+  background: var(--sign-blue);
+}
+
+.free {
+  border-color: var(--go-green);
+}
+
+.unavailable {
+  background: var(--concrete);
+}

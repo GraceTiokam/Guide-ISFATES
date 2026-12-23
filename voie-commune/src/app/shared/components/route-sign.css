@@ -1,0 +1,40 @@
+:host {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.from {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.to {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.to svg {
+  flex: none;
+  width: 0.9em;
+  height: 0.9em;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 3.5;
+}
+
+.road-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  font-weight: 600;
+}
+
+.departure::first-letter {
+  text-transform: uppercase;
+}

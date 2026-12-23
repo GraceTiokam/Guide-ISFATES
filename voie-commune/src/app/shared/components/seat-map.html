@@ -1,0 +1,4 @@
+<span class="seat driver"></span>
+@for (seat of cells(); track seat.position) {
+  <span class="seat" [class]="[seat.position, seat.state]"></span>
+}

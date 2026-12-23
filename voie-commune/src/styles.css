@@ -1,0 +1,6 @@
+/* Styles globaux. Le style propre à un composant vit dans son fichier .css. */
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/buttons.css';
+@import './styles/forms.css';
+@import './styles/signs.css';
