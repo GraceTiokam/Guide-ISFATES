@@ -15,6 +15,13 @@ serveur, un double-clic sur un fichier ne suffit pas.
 
 Modifier un texte
 -----------------
+Sur github.com : modifier le fichier dans src/sections/ (FR et DE) et
+enregistrer dans main. L’action « Générer le site » (.github/workflows/build.yml)
+crée les pages et les publie en quelques minutes. Ensuite, sur son ordinateur,
+toujours commencer par « git pull ».
+
+Sur son ordinateur :
+
 Ne jamais modifier fr/ ni de/ à la main : ces dossiers sont régénérés.
 
 1. Ouvrir le fragment concerné dans src/sections/ (un fichier par sujet,
