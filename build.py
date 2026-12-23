@@ -32,7 +32,7 @@ FICHE = _load("fiches")
 BASE_URL = "https://gracetiokam.github.io/Guide-ISFATES/"
 LANGS = ("fr", "de")
 OTHER = {"fr": "de", "de": "fr"}
-ASSET_V = "3"
+ASSET_V = "4"
 
 T = {
     "fr": {
@@ -41,7 +41,7 @@ T = {
         "switch": "Deutsch", "switch_lbl": "Diese Seite auf Deutsch",
         "on_page": "Sur cette page", "in_rubric": "Dans cette rubrique",
         "prev": "Page précédente", "next": "Page suivante", "prev_s": "Étape précédente", "next_s": "Étape suivante",
-        "back": "Retour au parcours", "pager": "Page précédente et page suivante", "checked": "Dernière vérification",
+        "back": "Retour au parcours", "pager": "Page précédente et page suivante", "checked": "Dernière vérification", "src_read": "Source officielle relue en", "src_unread": "Source non encore vérifiée : confirme auprès de l’organisme", "reviewed": "Page revue en",
         "disclaimer": "Informations données à titre indicatif : vérifie montants, délais et procédures sur les sites officiels avant chaque démarche.",
         "breadcrumb": "Fil d’Ariane", "mainnav": "Navigation principale",
         "footer_nav": "Plan du site", "tools": "Outils", "top": "Haut de page",
@@ -57,7 +57,7 @@ T = {
         "switch": "Français", "switch_lbl": "Cette page en français",
         "on_page": "Auf dieser Seite", "in_rubric": "In diesem Bereich",
         "prev": "Vorherige Seite", "next": "Nächste Seite", "prev_s": "Vorherige Etappe", "next_s": "Nächste Etappe",
-        "back": "Zurück zur Übersicht", "pager": "Vorherige und nächste Seite", "checked": "Zuletzt geprüft",
+        "back": "Zurück zur Übersicht", "pager": "Vorherige und nächste Seite", "checked": "Zuletzt geprüft", "src_read": "Offizielle Quelle gelesen im", "src_unread": "Quelle noch nicht geprüft: Frag bei der zuständigen Stelle nach", "reviewed": "Seite durchgesehen im",
         "disclaimer": "Angaben ohne Gewähr: Beträge, Fristen und Verfahren vor jedem Schritt auf den offiziellen Websites prüfen.",
         "breadcrumb": "Brotkrumennavigation", "mainnav": "Hauptnavigation",
         "footer_nav": "Seitenübersicht", "tools": "Werkzeuge", "top": "Nach oben",
@@ -182,8 +182,8 @@ def fix_style(st):
         st = rx.sub(rep, st)
     return st.strip().strip(";").strip()
 
-CALLOUT = {"fr": {"must": "Obligatoire", "warn": "Attention", "info": "À savoir", "ok": "Conseil"},
-           "de": {"must": "Pflicht", "warn": "Achtung", "info": "Gut zu wissen", "ok": "Tipp"}}
+CALLOUT = {"fr": {"must": "Obligatoire", "warn": "Attention", "reco": "Recommandé par l’organisme", "info": "À savoir", "ok": "Conseil"},
+           "de": {"must": "Pflicht", "warn": "Achtung", "reco": "Von der Stelle empfohlen", "info": "Gut zu wissen", "ok": "Tipp"}}
 
 def localize(soup, lang):
     other = OTHER[lang]
@@ -246,7 +246,7 @@ def rewrite(soup, lang, frm, page_key):
             sys.exit("Compteur sans liste : %s" % c["data-count-for"])
         c.string = "0 / %d" % len(lst.select("input[type=checkbox]"))
     for co in soup.select(".callout"):
-        kind = next((k for k in ("warn", "info", "ok") if k in co["class"]), "must")
+        kind = next((k for k in ("warn", "reco", "info", "ok") if k in co["class"]), "must")
         box = next((c for c in co.find_all(["p", "div"], recursive=False)), None)
         if box is not None:
             lab = soup.new_tag("strong", attrs={"class": "co-l"})
@@ -357,6 +357,11 @@ def nav_html(lang, frm, cur_key, drawer=False):
                 items += '<li class="grp"><span class="grp-h">%s %s</span><ul><li><a href="%s"%s>%s</a></li></ul></li>' % (
                     icon("transfer"), esc(cp["nav"][lang]), page_url("changer-pays", lang, frm),
                     ' aria-current="page"' if cur_key == "changer-pays" else "", esc(cp["title"][lang]))
+        if members is None and len(pages) == 1:
+            out.append('<li class="nav-item%s"><a class="nav-btn nav-direct" href="%s"%s>%s</a></li>' % (
+                " current" if is_cur else "", page_url(pages[0]["key"], lang, frm),
+                ' aria-current="page"' if pages[0]["key"] == cur_key else "", esc(label)))
+            continue
         pid = "%s-%s" % ("d" if drawer else "n", g)
         wide = " wide" if members else ""
         out.append(
@@ -387,13 +392,14 @@ def footer_html(lang, frm):
         '<p class="f-areas">Management <span class="dot o"></span> %s <span class="dot b"></span> %s</p></div>'
         '<nav class="f-nav" aria-label="%s">%s</nav>'
         '<p class="f-note">%s %s</p>'
-        '<p class="f-meta"><span>%s%s %s</span> <a href="https://www.dfhi-isfates.eu" rel="noopener" target="_blank">www.dfhi-isfates.eu %s</a> <a class="f-cr" href="%s#credits-photos">%s</a></p>'
+        '<p class="f-meta"><span>%s%s %s</span> <a href="https://www.dfhi-isfates.eu" rel="noopener" target="_blank">www.dfhi-isfates.eu %s</a> <a class="f-cr" href="%s#credits-photos">%s</a> <a class="f-cr" href="%s#signaler">%s</a></p>'
         '</div></footer>'
     ) % (page_url("home", lang, frm), root, esc(CFG.SITE[lang]["name"]),
          "Ingénierie" if lang == "fr" else "Ingenieurwesen", "Informatique" if lang == "fr" else "Informatik",
          t["footer_nav"], "".join(cols), icon("alert"), esc(t["disclaimer"]),
          t["checked"], " :" if lang == "fr" else ":", CFG.LAST_CHECK[lang], icon("ext"),
-         page_url("contacts", lang, frm), "Crédits photos" if lang == "fr" else "Bildnachweise")
+         page_url("contacts", lang, frm), "Crédits photos" if lang == "fr" else "Bildnachweise",
+         page_url("a-propos", lang, frm), "Signaler une erreur" if lang == "fr" else "Fehler melden")
 
 def layout(lang, frm, key, title, desc, main_html, alt_key=None):
     t = T[lang]
@@ -511,6 +517,16 @@ def search_extra(key, lang):
     return " ".join([FICHE.KEYWORDS.get(key, "")] + [f[k][i] for k in ("what", "when", "where", "docs", "cost", "result") if k in f]
                     + [a[i + 1] for a in FICHE.AUDIENCE.get(key, [])]).strip()
 
+def checked_line(key, lang):
+    """Coche verte seulement quand la source officielle a été relue."""
+    f, t = FICHE.FICHES.get(key), T[lang]
+    sep = " :" if lang == "fr" else ":"
+    if f and f.get("checked") and not f.get("partial"):
+        return '<p class="checked ok">%s %s%s %s</p>' % (icon("check"), t["src_read"], sep, f["checked"][lang])
+    if f and not f.get("checked"):
+        return '<p class="checked">%s %s</p>' % (icon("search"), t["src_unread"])
+    return '<p class="checked">%s %s%s %s</p>' % (icon("cal"), t["reviewed"], sep, page_checked(key)[lang])
+
 def page_checked(key):
     f = FICHE.FICHES.get(key, {})
     return CFG.LAST_CHECK if f.get("partial") else f.get("checked", CFG.LAST_CHECK)
@@ -624,10 +640,9 @@ def render_page(p, lang):
         cc = RUB[p["rubric"]][4]
         kicker = '<p class="page-k">%s %s</p>' % (flag(cc) if cc else icon(RUB[p["rubric"]][3]), esc(RUB[p["rubric"]][1][lang]))
     header = ('<header class="page-h%s"><div class="wrap ph-in"><div class="ph-text">%s%s<h1>%s</h1>%s'
-              '%s<p class="checked">%s %s%s %s</p></div>%s</div></header>') % (
+              '%s%s</div>%s</div></header>') % (
         " has-photo" if hero else "", breadcrumb(lang, frm, p), kicker, esc(p["title"][lang]),
-        '<p class="page-lead">%s</p>' % lead_txt if lead_txt else "", audience_html(p["key"], lang), icon("check"), t["checked"], " :" if lang == "fr" else ":",
-        page_checked(p["key"])[lang], hero)
+        '<p class="page-lead">%s</p>' % lead_txt if lead_txt else "", audience_html(p["key"], lang), checked_line(p["key"], lang), hero)
     # sommaire
     toc_html = ""
     if len(toc) > 1:
@@ -645,7 +660,7 @@ def render_page(p, lang):
         side += '<div class="side-block toc"><h2 class="side-h">%s</h2>%s</div>' % (t["on_page"], toc_html)
     mtoc = ('<details class="m-toc"><summary>%s %s</summary>%s</details>' % (icon("menu"), t["on_page"], toc_html)) if toc_html else ""
     extra = ""
-    if p.get("hub") and len(rp) > 1:
+    if p.get("hub") and len(rp) > 1 and p["key"] != "candidature":
         extra = '<section class="sec hub-next"><h2>%s</h2>%s</section>' % (
             esc(RUB[p["rubric"]][1][lang]), rubric_cards(lang, frm, p["rubric"], exclude=p["key"]))
     if p.get("special") == "glossary":
@@ -671,7 +686,11 @@ def render_page(p, lang):
         " has-side" if side else "", fiche_html(p["key"], lang) + mtoc, heading_levels("".join(parts), not multi), extra, pager(lang, frm, p),
         '<aside class="side" aria-label="%s">%s</aside>' % (t["on_page"], side) if side else ""))
     desc = (BeautifulSoup(lead_txt, "html.parser").get_text(" ", strip=True) if lead_txt else p["desc"][lang])
-    desc = shorten(re.sub(r"\s+", " ", desc))
+    desc = re.sub(r"\s+", " ", desc)
+    if len(desc) < 90:
+        desc += (" Guide pratique ISFATES-DFHI pour les étudiants hors UE à Metz, Sarrebruck et Luxembourg."
+                 if lang == "fr" else " Praktischer ISFATES-DFHI-Leitfaden für Nicht-EU-Studierende in Metz, Saarbrücken und Luxemburg.")
+    desc = shorten(desc)
     return layout(lang, frm, p["key"], p["title"][lang], desc, main)
 
 # --------------------------------------------------------------------------
@@ -680,13 +699,13 @@ def render_page(p, lang):
 JOURNEYS = [
     ("candidature", "clipboard", {"fr": "Avant le départ", "de": "Vor der Abreise"},
      {"fr": "Je prépare ma candidature", "de": "Ich bereite meine Bewerbung vor"},
-     {"fr": "Admis·e en L1 et encore dans ton pays : les étapes 1 à 4.", "de": "Zugelassen für das 1. Jahr und noch im Heimatland: Etappen 1 bis 4."}),
+     {"fr": "Choisir ton contingent, puis les étapes 1 à 4.", "de": "Kontingent wählen, danach Etappen 1 bis 4."}),
     ("visa-france", "passport", {"fr": "Préparation administrative", "de": "Behördliche Vorbereitung"},
      {"fr": "Je demande mon visa", "de": "Ich beantrage mein Visum"},
      {"fr": "Campus France, entretien, France-Visas : les étapes 5 à 9.", "de": "Campus France, Gespräch, France-Visas: Etappen 5 bis 9."}),
     ("metz", "plane", {"fr": "Arrivée en France", "de": "Ankunft in Frankreich"},
      {"fr": "J’arrive à Metz", "de": "Ich komme in Metz an"},
-     {"fr": "Les 9 étapes des premières semaines, dans l’ordre.", "de": "Die 9 Schritte der ersten Wochen, der Reihe nach."}),
+     {"fr": "Les 9 démarches des premières semaines, dans l’ordre.", "de": "Die 9 Schritte der ersten Wochen, der Reihe nach."}),
     ("metz-demarches", "home", {"fr": "Installation", "de": "Einrichten"},
      {"fr": "Je fais mes démarches", "de": "Ich erledige die Behördengänge"},
      {"fr": "Valider le visa, assurance maladie, CAF.", "de": "Visum validieren, Krankenversicherung, CAF."}),
@@ -722,7 +741,7 @@ def render_home(lang):
     ) % (flag("fr") + flag("de") + flag("lu"), "Metz · Saarbrücken · Luxembourg",
          esc(CFG.SITE[lang]["name"]),
          ("Le guide pratique pour toi, étudiant·e hors Union européenne : de l’inscription à l’installation."
-          if lang == "fr" else "Der praktische Leitfaden für dich als Studierende·r aus einem Nicht-EU-Land: von der Bewerbung bis zur Ankunft."),
+          if lang == "fr" else "Der praktische Leitfaden für dich als Studierende·r aus einem Nicht-EU-Land: von der Bewerbung bis zum Einleben."),
          icon("search"), t["search_ph"].rstrip("…").rstrip(" …"), page_url("calendrier", lang, frm), icon("cal"),
          esc(BY_KEY["calendrier"]["nav"][lang]), root)
     jr = []
@@ -755,7 +774,13 @@ def render_home(lang):
     welcome = ('<section class="home-sec welcome" aria-labelledby="ab-t"><div class="wrap wl-in">'
                '<img src="%simages/studierende_maskottchen.jpg" alt="" width="921" height="474" loading="lazy" decoding="async">'
                '<div><h2 id="ab-t">%s</h2>%s</div></div></section>') % (root, esc(ab_title), abody.decode_contents())
-    main = hero + journeys + rubrics + tools + legend + welcome
+    scope = ('<div class="wrap home-scope"><div class="callout info"><span class="ic">%s</span><p><strong class="co-l">%s</strong>%s</p></div></div>' % (
+        icon("globe"), CALLOUT[lang]["info"],
+        ('Le visa français est détaillé pour le <b>Cameroun</b>. Tu viens d’un autre pays ? <a href="%s#autre-pays">Voici par où commencer</a>.'
+         if lang == "fr" else
+         'Das französische Visum wird für <b>Kamerun</b> im Detail beschrieben. Du kommst aus einem anderen Land? <a href="%s#autre-pays">Hier fängst du an</a>.')
+        % page_url("visa-france", lang, frm)))
+    main = hero + scope + journeys + rubrics + tools + legend + welcome
     SEARCH[lang].append({"u": lang + "/", "t": CFG.SITE[lang]["name"], "p": T[lang]["home"],
                          "x": text_of(abody)})
     return layout(lang, frm, "home", CFG.SITE[lang]["name"],
@@ -778,8 +803,10 @@ def render_root():
     js = (
         "(function(){var m=%s;var l=null;try{l=localStorage.getItem('isf-lang')}catch(e){}"
         "var q=new URLSearchParams(location.search).get('lang');if(q)l=q;"
-        "if(l!=='fr'&&l!=='de'){l=/^fr/i.test(navigator.language||'')?'fr':'de'}"
-        "var h=decodeURIComponent(location.hash.slice(1));var t=m[h]?m[h][l]:l+'/';location.replace(t)})();"
+        "if(l!=='fr'&&l!=='de'){var n=(navigator.language||'').slice(0,2).toLowerCase();l=n==='fr'||n==='de'?n:null}"
+        "var h=decodeURIComponent(location.hash.slice(1));function u(x){return m[h]?m[h][x]:x+'/'}"
+        "if(l){location.replace(u(l));return}"
+        "document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[hreflang]').forEach(function(a){a.href=u(a.hreflang)})})})();"
     ) % json.dumps(m, separators=(",", ":"), ensure_ascii=False)
     return (
         '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
